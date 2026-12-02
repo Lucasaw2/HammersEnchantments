@@ -19,7 +19,8 @@ Main: **Armor, Tools, and Weapons** — also: **Magic**, **Miscellaneous** (ench
 - `docs/screenshots/hammer_outline.png` – the 5x5 outline preview
 - `docs/screenshots/hammer_mining.png` – 5x5 mining, obsidian kept by the safety rule, drops and XP
 - `docs/screenshots/creative_tab_en.png` / `creative_tab_fr.png` – creative tab and Ascension Tome tooltip
-- `docs/screenshots/book_description_fr.png` – enchantment description on a book (French)
+- `docs/screenshots/book_*.png` – English descriptions on enchanted books (Vein Miner, Auto Smelt, Magnetism, Lumberjack, Last Stand, Wall Grip, Crushing, Endurance, Vampirism)
+- `docs/screenshots/book_description_fr.png` / `creative_tab_fr.png` – French versions (optional)
 - `docs/screenshots/nightwalker_off.png` + `nightwalker_on.png` – Nightwalker in a dark room
 
 ## Licence

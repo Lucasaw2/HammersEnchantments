@@ -16,8 +16,8 @@ A **vanilla+** NeoForge mod for Minecraft **26.3** that combines:
 | Hammer area preview | 5x5 mining (the obsidian is kept) |
 |---|---|
 | ![Outline](docs/screenshots/hammer_outline.png) | ![Mining](docs/screenshots/hammer_mining.png) |
-| **Ascension Tomes** | **Enchantment descriptions (French)** |
-| ![Tomes](docs/screenshots/creative_tab_en.png) | ![Book](docs/screenshots/book_description_fr.png) |
+| **Ascension Tomes** | **Enchantment descriptions on books** |
+| ![Tomes](docs/screenshots/creative_tab_en.png) | ![Book](docs/screenshots/book_auto_smelt.png) |
 
 ## Hammers
 

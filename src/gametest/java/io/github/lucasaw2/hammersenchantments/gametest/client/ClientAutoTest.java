@@ -66,6 +66,8 @@ public final class ClientAutoTest {
     private static final List<String> REPORT = new ArrayList<>();
     private static final List<String> CHAT_KEYS = new ArrayList<>();
     private static final List<String> CHAT_LOG = new ArrayList<>();
+    private static final List<String> BOOKS = List.of("vein_miner", "auto_smelt", "magnetism", "lumberjack", "last_stand", "wall_grip", "crushing", "endurance", "vampirism");
+    private static final java.util.Map<String, Integer> BOOK_LEVELS = java.util.Map.of("vein_miner", 3, "auto_smelt", 1, "magnetism", 3, "lumberjack", 3, "last_stand", 3, "wall_grip", 2, "crushing", 1, "endurance", 3, "vampirism", 3);
     private static boolean worldRequested;
     private static int ticksInWorld;
     private static int wait;
@@ -389,13 +391,23 @@ public final class ClientAutoTest {
         step("creative tab en", 20, () -> {
             command("gamemode creative");
             command("item replace entity @s armor.feet with minecraft:air");
-            command("give @s minecraft:enchanted_book[stored_enchantments={\"hammersenchantments:vein_miner\":3}]");
+            command("clear @s");
+            for (String book : BOOKS) {
+                command("give @s minecraft:enchanted_book[stored_enchantments={\"hammersenchantments:" + book + "\":" + BOOK_LEVELS.get(book) + "}]");
+            }
             openScreen();
         });
         step("select tab en", 10, () -> selectTab(HammersEnchantments.TAB.get(), 29));
         shot("05_creative_tab_tome_tooltip_en");
         step("hover hammer", 10, () -> hoverSlot(17));
         shot("06_creative_tab_hammer_tooltip_en");
+        // English description of a few enchanted books (hotbar of the creative "Survival Inventory" tab)
+        step("inventory en", 10, () -> selectTab(BuiltInRegistries.CREATIVE_MODE_TAB.getValueOrThrow(CreativeModeTabs.INVENTORY), -1));
+        for (int i = 0; i < BOOKS.size(); i++) {
+            int slot = i;
+            step("hover book " + BOOKS.get(i), 3, () -> hoverHotbar(slot));
+            shot(String.format("10_book_en_%02d_%s", i + 1, BOOKS.get(i)));
+        }
         step("switch to french", 400, () -> {
             Minecraft mc = Minecraft.getInstance();
             mc.gui.setScreen(null);
@@ -423,6 +435,12 @@ public final class ClientAutoTest {
             } catch (IOException e) {
                 HammersEnchantments.LOGGER.error("[AutoTest] cannot write report", e);
             }
+        });
+        step("back to english", 5, () -> {
+            // So that the next run starts in English again
+            Minecraft mc = Minecraft.getInstance();
+            mc.options.languageCode = "en_us";
+            mc.options.save();
         });
         step("quit", 0, () -> Minecraft.getInstance().stop());
     }

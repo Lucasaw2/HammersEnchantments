@@ -44,7 +44,7 @@ public class DrawLogo {
             b.setColor(new Color(0xFFD75E));
             b.drawString(title, x, 154);
             b.setFont(new Font("Segoe UI", Font.BOLD, 26));
-            String subtitle = "3x3 hammers  -  44 vanilla+ enchantments  -  NeoForge";
+            String subtitle = "3x3 to 5x5x5 hammers  -  44 vanilla+ enchantments  -  NeoForge";
             int sw = b.getFontMetrics().stringWidth(subtitle);
             b.setColor(new Color(0xEFE4C8));
             b.drawString(subtitle, (1200 - sw) / 2, 200);
