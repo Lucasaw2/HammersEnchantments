@@ -28,6 +28,16 @@ upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the
 * The durability tooltip now shows the remaining durability instead of the damage taken.
 * New tooltip line: sneak to mine a single block.
 
+### Added
+* 44 new enchantments (data-driven JSON + Java effects), see `docs/ENCHANTMENTS.md`. Hammers accept them like pickaxes.
+* Hammer-only enchantments: Crushing, Disposal, Selective.
+* Ascension Tome: rare loot item raising one enchantment above its maximum in an anvil (max 2 per item).
+* Fortune and Looting give +15 % XP per level (configurable).
+* Enchantment descriptions on enchanted books (compatible with Enchantment Descriptions).
+* Translations: English, French, Italian, Spanish, German.
+* New logo and banner.
+* Automated tests: 58 GameTests (`runGameTestServer`) and a self-playing client test (`runClientAutoTest`).
+
 ---
 
 # Original Just Hammers changelog

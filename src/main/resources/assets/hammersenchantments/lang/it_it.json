@@ -36,9 +36,8 @@
   "hammersenchantments.tooltip.size": "Scava un'area di %sx%sx%s",
   "hammersenchantments.tooltip.sneak": "Accovacciati per scavare un solo blocco",
   "hammersenchantments.tooltip.durability_warning": "La durabilità del martello sta per arrivare a 0%!",
-  "hammersenchantments.tooltip.ascension_tome.raises": "Aumenta %s di un livello, anche oltre il massimo",
-  "hammersenchantments.tooltip.ascension_tome.how": "Combinalo in un'incudine con un oggetto che ha già questo incantesimo (max %s tomi per oggetto)",
-  "hammersenchantments.tooltip.ascension_tome.cost": "Costa %s livelli",
+  "hammersenchantments.tooltip.ascension_tome.raises": "+1 livello, anche oltre il massimo",
+  "hammersenchantments.tooltip.ascension_tome.how": "Incudine · %s livelli · max %s per oggetto",
   "hammersenchantments.tooltip.ascensions": "Ascensioni: %s/%s",
   "hammersenchantments.message.last_stand": "Ultima difesa!",
 

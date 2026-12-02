@@ -5,7 +5,7 @@ import java.util.Map;
 
 /**
  * Draws the 16x16 Ascension Tome texture (original pixel art for this mod).
- * Run: java tools/DrawAscensionTome.java src/main/resources/assets/hammersenchantments/textures/item/ascension_tome.png
+ * Run: java tools/DrawAscensionTome.java docs/art/ascension_tome_logo.png (used by the logo and banner)
  */
 public class DrawAscensionTome {
     // . transparent, O outline, S spine, C cover, H cover highlight, D cover shadow,

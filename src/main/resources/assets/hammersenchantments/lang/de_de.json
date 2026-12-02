@@ -36,9 +36,8 @@
   "hammersenchantments.tooltip.size": "Baut einen Bereich von %sx%sx%s ab",
   "hammersenchantments.tooltip.sneak": "Schleichen, um einen einzelnen Block abzubauen",
   "hammersenchantments.tooltip.durability_warning": "Haltbarkeit des Hammers fast bei 0 %!",
-  "hammersenchantments.tooltip.ascension_tome.raises": "Erhöht %s um eine Stufe, auch über das Maximum hinaus",
-  "hammersenchantments.tooltip.ascension_tome.how": "Im Amboss mit einem Gegenstand kombinieren, der diese Verzauberung bereits hat (max. %s Foliant(en) pro Gegenstand)",
-  "hammersenchantments.tooltip.ascension_tome.cost": "Kostet %s Level",
+  "hammersenchantments.tooltip.ascension_tome.raises": "+1 Stufe, auch über das Maximum hinaus",
+  "hammersenchantments.tooltip.ascension_tome.how": "Amboss · %s Level · max. %s pro Gegenstand",
   "hammersenchantments.tooltip.ascensions": "Aufstiege: %s/%s",
   "hammersenchantments.message.last_stand": "Letztes Gefecht!",
 

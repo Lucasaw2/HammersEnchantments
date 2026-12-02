@@ -29,13 +29,9 @@ public class AscensionTomeItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-        Holder<Enchantment> target = Ascension.target(stack);
-        if (target != null) {
-            tooltip.accept(Component.translatable("hammersenchantments.tooltip.ascension_tome.raises", target.value().description()).withStyle(ChatFormatting.LIGHT_PURPLE));
-        }
+        // The enchantment is already in the item name: keep the tooltip to two short lines
+        tooltip.accept(Component.translatable("hammersenchantments.tooltip.ascension_tome.raises").withStyle(ChatFormatting.LIGHT_PURPLE));
         tooltip.accept(Component.translatable("hammersenchantments.tooltip.ascension_tome.how",
-                ModConfigs.getInt(ModConfigs.ASCENSION_MAX_PER_ITEM)).withStyle(ChatFormatting.GRAY));
-        tooltip.accept(Component.translatable("hammersenchantments.tooltip.ascension_tome.cost",
-                ModConfigs.getInt(ModConfigs.ASCENSION_XP_COST)).withStyle(ChatFormatting.DARK_GRAY));
+                ModConfigs.getInt(ModConfigs.ASCENSION_XP_COST), ModConfigs.getInt(ModConfigs.ASCENSION_MAX_PER_ITEM)).withStyle(ChatFormatting.GRAY));
     }
 }

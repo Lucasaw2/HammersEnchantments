@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "hammersenchantments:item/ascension_tome"
+    "layer0": "minecraft:item/enchanted_book",
+    "layer1": "hammersenchantments:item/ascension_tome_overlay"
   }
 }

@@ -9,6 +9,7 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "${mod_authors}"
 credits = "${mod_credits}"
+iconFile = "logo.png"
 displayURL = "https://github.com/Lucasaw2/HammersEnchantments"
 description = '''
 Vanilla+ hammers that mine 3x3 up to 5x5x5, plus a pack of hand-made, hardcore-friendly enchantments.

@@ -221,9 +221,23 @@ public final class ToolEffects {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Pre event) {
-        Player player = event.getEntity();
-        magnetism(player);
-        movement(player);
+        magnetism(event.getEntity());
+    }
+
+    /** After the vanilla movement of this tick, so nothing overrides the change before the next move. */
+    @SubscribeEvent
+    public static void onPlayerTickEnd(PlayerTickEvent.Post event) {
+        movement(event.getEntity());
+    }
+
+    /** True when the player is in contact with a solid block on a side (not only when pushing into it). */
+    private static boolean touchesWall(Player player) {
+        if (player.horizontalCollision) {
+            return true;
+        }
+        var box = player.getBoundingBox();
+        var sides = new net.minecraft.world.phys.AABB(box.minX - 0.05D, box.minY + 0.1D, box.minZ - 0.05D, box.maxX + 0.05D, box.maxY - 0.1D, box.maxZ + 0.05D);
+        return !player.level().noCollision(player, sides);
     }
 
     /**
@@ -261,7 +275,7 @@ public final class ToolEffects {
         Vec3 motion = player.getDeltaMovement();
 
         int wallGrip = level(player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET), ModEnchantments.WALL_GRIP);
-        if (wallGrip > 0 && player.horizontalCollision && !player.onGround() && !player.isShiftKeyDown()
+        if (wallGrip > 0 && !player.onGround() && touchesWall(player) && !player.isShiftKeyDown()
                 && !player.isFallFlying() && !player.getAbilities().flying && motion.y < 0) {
             double maxFall = wallGrip >= 2 ? 0.06D : 0.15D;
             if (motion.y < -maxFall) {

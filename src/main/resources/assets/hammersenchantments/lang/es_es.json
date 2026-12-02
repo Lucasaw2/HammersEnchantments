@@ -36,9 +36,8 @@
   "hammersenchantments.tooltip.size": "Pica un área de %sx%sx%s",
   "hammersenchantments.tooltip.sneak": "Agáchate para picar un solo bloque",
   "hammersenchantments.tooltip.durability_warning": "¡La durabilidad del martillo está cerca de 0!",
-  "hammersenchantments.tooltip.ascension_tome.raises": "Sube %s un nivel, incluso por encima del máximo",
-  "hammersenchantments.tooltip.ascension_tome.how": "Combínalo en un yunque con un objeto que ya tenga este encantamiento (máx. %s tomos por objeto)",
-  "hammersenchantments.tooltip.ascension_tome.cost": "Cuesta %s niveles",
+  "hammersenchantments.tooltip.ascension_tome.raises": "+1 nivel, incluso por encima del máximo",
+  "hammersenchantments.tooltip.ascension_tome.how": "Yunque · %s niveles · máx. %s por objeto",
   "hammersenchantments.tooltip.ascensions": "Ascensiones: %s/%s",
   "hammersenchantments.message.last_stand": "¡Última resistencia!",
 

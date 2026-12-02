@@ -36,9 +36,8 @@
   "hammersenchantments.tooltip.size": "Mines a %sx%sx%s area",
   "hammersenchantments.tooltip.sneak": "Sneak to mine a single block",
   "hammersenchantments.tooltip.durability_warning": "Hammer durability nearing 0%!",
-  "hammersenchantments.tooltip.ascension_tome.raises": "Raises %s by one level, even above the maximum",
-  "hammersenchantments.tooltip.ascension_tome.how": "Combine it in an anvil with an item that already has this enchantment (max %s tomes per item)",
-  "hammersenchantments.tooltip.ascension_tome.cost": "Costs %s levels",
+  "hammersenchantments.tooltip.ascension_tome.raises": "+1 level, even above the max",
+  "hammersenchantments.tooltip.ascension_tome.how": "Anvil · %s levels · max %s per item",
   "hammersenchantments.tooltip.ascensions": "Ascensions: %s/%s",
   "hammersenchantments.message.last_stand": "Last Stand!",
 

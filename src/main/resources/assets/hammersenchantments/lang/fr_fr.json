@@ -36,9 +36,8 @@
   "hammersenchantments.tooltip.size": "Mine une zone de %sx%sx%s",
   "hammersenchantments.tooltip.sneak": "Accroupi : mine un seul bloc",
   "hammersenchantments.tooltip.durability_warning": "La durabilité du marteau approche 0 % !",
-  "hammersenchantments.tooltip.ascension_tome.raises": "Monte %s d'un niveau, même au-delà du maximum",
-  "hammersenchantments.tooltip.ascension_tome.how": "À combiner à l'enclume avec un objet qui a déjà cet enchantement (max %s tomes par objet)",
-  "hammersenchantments.tooltip.ascension_tome.cost": "Coûte %s niveaux",
+  "hammersenchantments.tooltip.ascension_tome.raises": "+1 niveau, même au-delà du max",
+  "hammersenchantments.tooltip.ascension_tome.how": "Enclume · %s niveaux · max %s par objet",
   "hammersenchantments.tooltip.ascensions": "Ascensions : %s/%s",
   "hammersenchantments.message.last_stand": "Dernier rempart !",
 
