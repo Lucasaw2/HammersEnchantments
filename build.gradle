@@ -74,6 +74,25 @@ neoForge {
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime
+    gametestRuntimeClasspath.extendsFrom localRuntime
+}
+
+repositories {
+    // JEI (optional integration: one entry per Ascension Tome in the item list)
+    maven {
+        url = 'https://maven.blamejared.com'
+        content {
+            includeGroup 'mezz.jei'
+            includeGroup 'net.mezzdev.config'
+        }
+    }
+}
+
+dependencies {
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    // Full JEI only in dev runs (runClient, runClientAutoTest), never required by the mod
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    gametestCompileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
 }
 
 // Fills ${...} placeholders in src/main/templates (neoforge.mods.toml)

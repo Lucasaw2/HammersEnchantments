@@ -35,6 +35,7 @@ upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the
 * Fortune and Looting give +15 % XP per level (configurable).
 * Enchantment descriptions on enchanted books (compatible with Enchantment Descriptions).
 * Translations: English, French, Italian, Spanish, German.
+* Optional JEI integration: one entry per Ascension Tome in the item list (EMI will follow once it exists for 26.x).
 * New logo and banner.
 * Automated tests: 58 GameTests (`runGameTestServer`) and a self-playing client test (`runClientAutoTest`).
 

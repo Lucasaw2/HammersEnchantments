@@ -314,6 +314,23 @@ public final class ClientAutoTest {
             check(ok == tested.size() && errors.isEmpty(), "/enchant accepted " + ok + " / " + tested.size() + " enchantments" + (errors.isEmpty() ? "" : ", errors: " + errors));
         });
 
+        // JEI (installed in dev runs): one entry per Ascension Tome
+        step("check jei", 5, () -> {
+            if (!net.neoforged.fml.ModList.get().isLoaded("jei")) {
+                info("JEI not installed, skipped");
+                return;
+            }
+            var runtime = io.github.lucasaw2.hammersenchantments.compat.jei.JeiCompat.runtime();
+            if (runtime == null) {
+                fail("JEI runtime not available");
+                return;
+            }
+            long tomes = runtime.getIngredientManager().getAllItemStacks().stream()
+                    .filter(stack -> stack.is(io.github.lucasaw2.hammersenchantments.ascension.Ascension.TOME.get())).count();
+            int expected = io.github.lucasaw2.hammersenchantments.ascension.Ascension.ascendable(Minecraft.getInstance().level.registryAccess()).size();
+            check(tomes == expected && tomes > 1, "JEI shows " + tomes + " Ascension Tomes (one per enchantment: " + expected + ")");
+        });
+
         // 3. Nightwalker brightness in a dark room
         step("dark room", 60, () -> {
             command("time set midnight");
