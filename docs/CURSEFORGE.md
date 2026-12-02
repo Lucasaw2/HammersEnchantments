@@ -44,6 +44,8 @@ GNU General Public License v3.0 (GPL-3.0) — required because the hammers are a
 
 ## Description (paste in the description editor, Markdown mode)
 
+> The ready-to-paste version, with screenshots included, is in `docs/curseforge-description.md`.
+
 ![Hammers & Enchantments](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/banner.png)
 
 **Hammers & Enchantments** brings two things to vanilla+ survival (and especially hardcore):

@@ -1,0 +1,65 @@
+![Hammers & Enchantments](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/banner.png)
+
+**Hammers & Enchantments** brings two things to vanilla+ survival (and especially hardcore): hammers where every block counts, and 44 hand-made enchantments.
+
+### ⛏️ Hammers that respect your enchantments
+Mine **3x3, 3x3x3, 5x5, 5x5x3 or 5x5x5** areas with stone, iron, gold, diamond and netherite hammers.
+Unlike most hammer mods, **every block of the area is mined exactly like a block you mine by hand**:
+
+- **XP for every block** (mine 9 coal ores, get 9 times the XP)
+- **Fortune, Silk Touch, Unbreaking and every enchantment** apply to each block — vanilla or modded
+- Block protection mods, statistics and hunger work as usual
+- **Sneak** to mine a single block
+- **Safety rule**: aiming at stone won't one-shot the obsidian next to it (aim at the obsidian to mine it)
+- Chests and furnaces are never destroyed by the area, and hammers never break (they stop at 1 durability)
+
+Hammer-only enchantments: **Crushing** (cobblestone → gravel → sand), **Disposal** (no more cobblestone spam), **Selective** (only the block you aim at).
+
+![Hammer outline](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/hammer_outline.png)
+
+![5x5 mining, the obsidian is kept](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/hammer_mining.png)
+
+### ✨ 44 vanilla+ enchantments
+Balanced for hardcore, available in the enchanting table, from villagers and in loot (the strongest ones are treasure only).
+
+| Category | Enchantments |
+|---|---|
+| Melee | Vampirism, Executioner, Frostbite, Momentum, Reaper, Stagger, Retaliation, Precision |
+| Ranged | Hunter's Mark, Ricochet, Longshot, Frostshot, Salvage, Quickdraw, Steady Aim |
+| Armour | Last Stand, Second Wind, Molten Skin, Frostguard, Cushioning, Steadfast, Vitality, Recovery, Featherstep, Surefooted, Delicate Touch |
+| Tools | Vein Miner, Auto Smelt, Magnetism, Replenish, Excavator, Lumberjack, Bountiful Harvest, Sifting, Endurance |
+| Movement | Trailblazer, Wall Grip, Nightwalker, Glider |
+| Shield & trident | Counterguard, Undertow |
+| Hammers | Crushing, Disposal, Selective |
+
+Highlights:
+- **Vein Miner** finds modded ores too (common `#c:ores` tag, ore families, and ore-like block names)
+- **Auto Smelt** gives you the **furnace XP** and works with **Fortune**
+- **Magnetism** pulls items smoothly, like XP orbs
+- **Lumberjack** only fells natural trees — your log cabin is safe
+- **Last Stand** buys you a few seconds when you're about to die (long cooldown)
+- **Recovery** is automatically disabled in hardcore worlds
+- **Fortune and Looting** now also give **+15% XP per level**
+
+Every enchanted book shows a short description (compatible with *Enchantment Descriptions*):
+
+![Auto Smelt description](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/book_auto_smelt.png)
+
+Full list with exact numbers: [ENCHANTMENTS.md](https://github.com/Lucasaw2/HammersEnchantments/blob/main/docs/ENCHANTMENTS.md)
+
+### 📘 Ascension Tome
+A rare tome found in end-game structures (Ancient City, End City, Bastion, Woodland Mansion, Stronghold library).
+In an anvil it raises **one** enchantment of your item by one level, **even above the maximum** (Efficiency V → VI).
+Max **2 tomes per item**. Protection and single-level enchantments can't be raised. Modded structures can be added in the config.
+
+![Ascension Tomes](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/creative_tab_en.png)
+
+### ⚙️ Config & datapacks
+Everything important is configurable (`serverconfig/hammersenchantments-synced.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
+
+### 🌍 Languages
+English, Français, Italiano, Español, Deutsch.
+
+### Credits
+- Hammers are a fork of **[Just Hammers](https://www.curseforge.com/minecraft/mc-mods/just-hammers)** by ErrorMikey / Nanite (GPLv3), hammer textures by Rid.
+- Licence: **GPL-3.0** — source code on [GitHub](https://github.com/Lucasaw2/HammersEnchantments).
