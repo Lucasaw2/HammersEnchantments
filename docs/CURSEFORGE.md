@@ -35,10 +35,11 @@ GNU General Public License v3.0 (GPL-3.0) — required because the hammers are a
 - Optional: Enchantment Descriptions (descriptions are compatible), JEI/EMI (recipes)
 
 ## File upload
-- File: `build/libs/hammers-enchantments-neoforge-1.0.0+mc26.3.jar`
+- File: `build/libs/hammers-enchantments-neoforge-<version>+mc26.3.jar` (not the `-sources` one)
+- Display name: `Hammers & Enchantments <version>`
 - Release type: Release (or Beta for the first version)
 - Game version: 26.3 — Mod loader: NeoForge — Java 25 — Environment: Client & Server
-- Changelog: copy the 1.0.0 section of `CHANGELOG.md`
+- Changelog: copy the section of that version in `CHANGELOG.md`
 
 ---
 
