@@ -5,16 +5,19 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 
 /**
- * Builds the mod logo / CurseForge icon (square) and a wide banner from the mod's own item textures.
- * Run from the repository root:
- *   java tools/DrawLogo.java src/main/resources/logo.png docs/banner.png
+ * Builds the mod logo / CurseForge icon (square) and a wide banner from the item icons as they look in game.
+ * The Ascension Tome is drawn exactly like the in-game item: the vanilla enchanted book (read from the Minecraft jar
+ * given as 3rd argument, never copied into the repository), with the same purple tint as
+ * assets/hammersenchantments/items/ascension_tome.json and the mod's golden overlay on top.
+ * Run from the repository root (after a first Gradle build, which creates the Minecraft jar):
+ *   java tools/DrawLogo.java src/main/resources/logo.png docs/banner.png build/moddev/artifacts/minecraft-patched-26.3.0.119-merged.jar
  */
 public class DrawLogo {
     private static final String TEXTURES = "src/main/resources/assets/hammersenchantments/textures/item/";
 
     public static void main(String[] args) throws Exception {
         BufferedImage hammer = ImageIO.read(new File(TEXTURES + "diamond_destructor_hammer.png"));
-        BufferedImage tome = ImageIO.read(new File("docs/art/ascension_tome_logo.png"));
+        BufferedImage tome = inGameTome(args[2]);
 
         // ---- Square icon 512x512
         BufferedImage icon = new BufferedImage(512, 512, BufferedImage.TYPE_INT_ARGB);
@@ -52,6 +55,36 @@ public class DrawLogo {
             new File(args[1]).getParentFile().mkdirs();
             ImageIO.write(banner, "png", new File(args[1]));
         }
+    }
+
+    /** Same layers and tint as the in-game item model. */
+    private static BufferedImage inGameTome(String minecraftJar) throws Exception {
+        BufferedImage book;
+        try (java.util.zip.ZipFile jar = new java.util.zip.ZipFile(minecraftJar)) {
+            book = ImageIO.read(jar.getInputStream(jar.getEntry("assets/minecraft/textures/item/enchanted_book.png")));
+        }
+        BufferedImage overlay = ImageIO.read(new File(TEXTURES + "ascension_tome_overlay.png"));
+        int tint = 0xB89CFF; // value -4678401 in ascension_tome.json
+        BufferedImage tome = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                int b = book.getRGB(x, y);
+                int out = 0;
+                if ((b >>> 24) != 0) {
+                    int r = ((b >> 16) & 255) * ((tint >> 16) & 255) / 255;
+                    int gr = ((b >> 8) & 255) * ((tint >> 8) & 255) / 255;
+                    int bl = (b & 255) * (tint & 255) / 255;
+                    // In game the enchantment glint adds a purple shimmer on top: add it so the logo looks the same
+                    r = Math.min(255, r + 0x9A * 45 / 100);
+                    gr = Math.min(255, gr + 0x55 * 45 / 100);
+                    bl = Math.min(255, bl + 0xE0 * 45 / 100);
+                    out = (b & 0xFF000000) | (r << 16) | (gr << 8) | bl;
+                }
+                int o = overlay.getRGB(x, y);
+                tome.setRGB(x, y, (o >>> 24) != 0 ? o : out);
+            }
+        }
+        return tome;
     }
 
     private static void background(Graphics2D g, int w, int h) {
