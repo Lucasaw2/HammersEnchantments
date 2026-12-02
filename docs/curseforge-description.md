@@ -34,7 +34,7 @@ Balanced for hardcore, available in the enchanting table, from villagers and in 
 
 Highlights:
 - **Vein Miner** finds modded ores too (common `#c:ores` tag, ore families, and ore-like block names)
-- **Auto Smelt** gives you the **furnace XP** and works with **Fortune**
+- **Auto Smelt** gives the **furnace XP for ores**, works with **Fortune**, and can be turned off with a key (N by default)
 - **Magnetism** pulls items smoothly, like XP orbs
 - **Lumberjack** only fells natural trees — your log cabin is safe
 - **Last Stand** buys you a few seconds when you're about to die (long cooldown)

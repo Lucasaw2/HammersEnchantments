@@ -3,6 +3,7 @@ package io.github.lucasaw2.hammersenchantments.gametest.client;
 import com.mojang.blaze3d.platform.NativeImage;
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import io.github.lucasaw2.hammersenchantments.enchantment.ModEnchantments;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.Screenshot;
@@ -404,6 +405,42 @@ public final class ClientAutoTest {
             check(player.getHealth() >= player.getMaxHealth() - 0.01, "Wall Grip: no fall damage after sliding down 20 blocks (health " + player.getHealth() + ")");
         });
 
+        // 5b. Auto Smelt toggle key (N): press it for real, mine iron ore, press again
+        step("auto smelt setup", 20, () -> {
+            command("gamemode survival");
+            command("item replace entity @s armor.feet with minecraft:air");
+            command("fill 79 -60 82 81 -58 82 minecraft:iron_ore");
+            command("tp @s 80.5 -60 80.5 0 0");
+            command("item replace entity @s weapon.mainhand with minecraft:iron_pickaxe[enchantments={\"hammersenchantments:auto_smelt\":1}]");
+            command("kill @e[type=item]");
+        });
+        step("press toggle (off)", 15, () -> {
+            CHAT_KEYS.clear();
+            KeyMapping.click(io.github.lucasaw2.hammersenchantments.client.ModKeys.TOGGLE_AUTO_SMELT.getKey());
+        });
+        step("mine with auto smelt off", 60, () -> {
+            check(CHAT_KEYS.contains("hammersenchantments.message.auto_smelt_off"), "Toggle key turned Auto Smelt off (message shown)");
+            BlockPos target = new BlockPos(80, -60, 82);
+            Minecraft.getInstance().gameMode.startDestroyBlock(target, Direction.NORTH);
+            miningTarget = target;
+        });
+        step("check raw iron", 5, () -> {
+            check(itemsNear(new BlockPos(80, -60, 82), Items.RAW_IRON) > 0 && itemsNear(new BlockPos(80, -60, 82), Items.IRON_INGOT) == 0,
+                    "Auto Smelt off: iron ore dropped raw iron");
+            command("kill @e[type=item]");
+            command("clear @s minecraft:raw_iron");
+            CHAT_KEYS.clear();
+            KeyMapping.click(io.github.lucasaw2.hammersenchantments.client.ModKeys.TOGGLE_AUTO_SMELT.getKey());
+        });
+        step("mine with auto smelt on", 60, () -> {
+            check(CHAT_KEYS.contains("hammersenchantments.message.auto_smelt_on"), "Toggle key turned Auto Smelt back on (message shown)");
+            BlockPos target = new BlockPos(80, -59, 82);
+            Minecraft.getInstance().gameMode.startDestroyBlock(target, Direction.NORTH);
+            miningTarget = target;
+        });
+        step("check ingot", 5, () -> check(itemsNear(new BlockPos(80, -59, 82), Items.IRON_INGOT) > 0,
+                "Auto Smelt on again: iron ore dropped an iron ingot"));
+
         // 6. Creative tab and tooltips, English then French
         step("creative tab en", 20, () -> {
             command("gamemode creative");
@@ -460,6 +497,16 @@ public final class ClientAutoTest {
             mc.options.save();
         });
         step("quit", 0, () -> Minecraft.getInstance().stop());
+    }
+
+    private static int itemsNear(BlockPos pos, net.minecraft.world.item.Item item) {
+        int count = 0;
+        for (ItemEntity entity : Minecraft.getInstance().level.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(pos).inflate(3))) {
+            if (entity.getItem().is(item)) {
+                count += entity.getItem().getCount();
+            }
+        }
+        return count + Minecraft.getInstance().player.getInventory().countItem(item); // it may already be picked up
     }
 
     // ------------------------------------------------------------------ creative screen helpers

@@ -28,6 +28,8 @@ public final class ToolEnchantmentTests {
         GameTests.add("excavator_digs_3x3", ToolEnchantmentTests::excavator);
         GameTests.add("auto_smelt_gives_ingots_and_xp", ToolEnchantmentTests::autoSmelt);
         GameTests.add("auto_smelt_works_with_fortune", ToolEnchantmentTests::autoSmeltFortune);
+        GameTests.add("auto_smelt_no_xp_from_stone", ToolEnchantmentTests::autoSmeltNoXpFromStone);
+        GameTests.add("auto_smelt_can_be_turned_off", ToolEnchantmentTests::autoSmeltTurnedOff);
         GameTests.add("fortune_gives_more_xp", ToolEnchantmentTests::fortuneXp);
         GameTests.add("crushing_turns_stone_into_gravel", ToolEnchantmentTests::crushing);
         GameTests.add("disposal_deletes_junk_around", ToolEnchantmentTests::disposal);
@@ -134,6 +136,30 @@ public final class ToolEnchantmentTests {
         HammersEnchantments.LOGGER.info("[GameTest] Auto Smelt + Fortune III: 9 iron ores -> {} ingots, {} XP", ingots, xp);
         check(helper, ingots >= 12, "Fortune did not multiply the smelted ingots: " + ingots);
         check(helper, xp >= ingots / 3, "Smelting XP does not follow the number of ingots: " + xp + " XP for " + ingots);
+        helper.succeed();
+    }
+
+    /** With Auto Smelt turned off (toggle key), iron ore drops raw iron again. */
+    static void autoSmeltTurnedOff(GameTestHelper helper) {
+        wall(helper, Blocks.IRON_ORE.defaultBlockState(), 3, 1);
+        ServerPlayer player = playerLookingAtCenter(helper, enchanted(helper, HammerItems.IRON_HAMMER.get(), ModEnchantments.AUTO_SMELT, 1));
+        player.setData(io.github.lucasaw2.hammersenchantments.enchantment.ModAttachments.AUTO_SMELT_DISABLED, true);
+        mineCenter(helper, player);
+        int raw = countDrops(helper, Items.RAW_IRON);
+        int ingots = countDrops(helper, Items.IRON_INGOT);
+        check(helper, raw == 9 && ingots == 0, "Auto Smelt turned off: expected 9 raw iron and no ingot, got " + raw + " raw / " + ingots + " ingots");
+        helper.succeed();
+    }
+
+    /** Stone is smelted too (cobblestone -> stone), but only ores give the furnace XP. */
+    static void autoSmeltNoXpFromStone(GameTestHelper helper) {
+        wall(helper, Blocks.STONE.defaultBlockState(), 3, 1);
+        ServerPlayer player = playerLookingAtCenter(helper, enchanted(helper, HammerItems.IRON_HAMMER.get(), ModEnchantments.AUTO_SMELT, 1));
+        mineCenter(helper, player);
+        int stone = countDrops(helper, Items.STONE);
+        int xp = totalXp(helper);
+        check(helper, stone == 9 && countDrops(helper, Items.COBBLESTONE) == 0, "Expected 9 smelted stone, got " + stone);
+        check(helper, xp == 0, "Smelting stone gave " + xp + " XP, expected 0 (only ores give XP)");
         helper.succeed();
     }
 

@@ -3,6 +3,17 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [1.0.2] – 2026-12-02
+
+### Added
+* Key to turn Auto Smelt on/off for yourself (N by default, Options > Controls > Hammers & Enchantments).
+  The setting is saved per player.
+
+### Changed
+* Auto Smelt: no more flame particles.
+* Auto Smelt: the furnace XP is now only given for ores (vanilla and modded). Smelting other blocks
+  (cobblestone, sand, logs...) still works but gives no XP.
+
 ## [1.0.1] – 2026-12-02
 
 ### Added

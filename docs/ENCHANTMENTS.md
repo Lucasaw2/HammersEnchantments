@@ -55,7 +55,7 @@ effects that cannot be expressed in JSON are implemented in Java.
 | Enchantment | Max | Item | Effect | Notes |
 |---|---|---|---|---|
 | Vein Miner | III | Pickaxes, hammers | Sneak: mine the whole connected vein (8/16/32 blocks), drops gathered | Detects modded ores (#c:ores, ids) |
-| Auto Smelt | I | Mining tools | Drops are smelted, furnace XP is given; works with Fortune | Incompatible with Silk Touch |
+| Auto Smelt | I | Mining tools | Drops are smelted; ores also give the furnace XP; works with Fortune. Toggle key (N by default) | Incompatible with Silk Touch |
 | Magnetism | III | Mining tools | Items on the ground fly smoothly to you (3/5/7 blocks) | |
 | Replenish | I | Hoes | Mature crops are replanted | |
 | Excavator | I | Shovels | Digs 3x3 (sneak for one block) | |

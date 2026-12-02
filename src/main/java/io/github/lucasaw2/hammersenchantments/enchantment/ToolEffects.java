@@ -2,8 +2,8 @@ package io.github.lucasaw2.hammersenchantments.enchantment;
 
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import io.github.lucasaw2.hammersenchantments.mining.AreaMining;
+import io.github.lucasaw2.hammersenchantments.mining.VeinMiner;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -72,7 +72,7 @@ public final class ToolEffects {
             }
         }
 
-        if (level(tool, ModEnchantments.AUTO_SMELT) > 0) {
+        if (level(tool, ModEnchantments.AUTO_SMELT) > 0 && isAutoSmeltEnabled(event.getBreaker())) {
             autoSmelt(event, level);
         }
 
@@ -88,8 +88,25 @@ public final class ToolEffects {
         }
     }
 
-    /** Auto Smelt: smelts the drops like a furnace and gives the furnace XP too. */
+    /** False when the player turned Auto Smelt off with its key. */
+    public static boolean isAutoSmeltEnabled(net.minecraft.world.entity.@org.jspecify.annotations.Nullable Entity breaker) {
+        return !(breaker instanceof Player player && player.getData(ModAttachments.AUTO_SMELT_DISABLED));
+    }
+
+    /** Called when the player presses the toggle key: flips the setting and tells the player. */
+    public static void toggleAutoSmelt(ServerPlayer player) {
+        boolean disabled = !player.getData(ModAttachments.AUTO_SMELT_DISABLED);
+        player.setData(ModAttachments.AUTO_SMELT_DISABLED, disabled);
+        player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(
+                disabled ? "hammersenchantments.message.auto_smelt_off" : "hammersenchantments.message.auto_smelt_on"));
+    }
+
+    /**
+     * Auto Smelt: smelts the drops like a furnace. The furnace XP is only given when the mined block is an ore
+     * (same detection as Vein Miner, so modded ores count): smelting cobblestone, sand or logs gives no XP.
+     */
     private static void autoSmelt(BlockDropsEvent event, ServerLevel level) {
+        boolean givesXp = VeinMiner.isOre(event.getState());
         float xp = 0;
         boolean smelted = false;
         for (ItemEntity drop : event.getDrops()) {
@@ -111,15 +128,13 @@ public final class ToolEffects {
             smelted = true;
         }
 
-        if (smelted) {
+        if (smelted && givesXp) {
             // Same rounding as the furnace: whole part + a chance for the fraction
             int whole = Mth.floor(xp);
             if (level.getRandom().nextFloat() < xp - whole) {
                 whole++;
             }
             event.setDroppedExperience(event.getDroppedExperience() + whole);
-            BlockPos pos = event.getPos();
-            level.sendParticles(ParticleTypes.FLAME, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, 4, 0.25D, 0.25D, 0.25D, 0.01D);
         }
     }
 
