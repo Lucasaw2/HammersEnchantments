@@ -31,6 +31,7 @@
   "itemGroup.hammersenchantments": "Hammers & Enchantments",
   "hammersenchantments.tooltip.durability_warning": "Hammer durability nearing 0%!",
   "hammersenchantments.tooltip.size": "Mines a %sx%sx%s area",
+  "hammersenchantments.tooltip.sneak": "Sneak to mine a single block",
   "tag.block.hammersenchantments.hammer_no_smashy": "Hammers Cannot Break This Block",
   "tag.item.hammersenchantments.hammer": "Hammers"
 }

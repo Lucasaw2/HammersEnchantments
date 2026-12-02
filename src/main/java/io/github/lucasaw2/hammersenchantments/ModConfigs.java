@@ -3,7 +3,12 @@ package io.github.lucasaw2.hammersenchantments;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Config files: client = config/hammersenchantments-client.toml, gameplay = <world>/serverconfig/hammersenchantments-synced.toml
+ * Config files:
+ * <ul>
+ *     <li>client: config/hammersenchantments-client.toml</li>
+ *     <li>gameplay (decided by the server, sent to players): &lt;world&gt;/serverconfig/hammersenchantments-synced.toml.
+ *     Copy it to defaultconfigs/ in a modpack to apply it to every new world.</li>
+ * </ul>
  */
 public final class ModConfigs {
     public static final ModConfigSpec CLIENT_SPEC;
@@ -11,17 +16,31 @@ public final class ModConfigs {
 
     // Client
     public static final ModConfigSpec.BooleanValue DISABLED_DURABILITY_TOOLTIP;
+    public static final ModConfigSpec.BooleanValue SHOW_ENCHANTMENT_DESCRIPTIONS;
 
-    // Common
+    // Hammers
     public static final ModConfigSpec.DoubleValue DURABILITY_REPAIR_PERCENTAGE;
     public static final ModConfigSpec.DoubleValue DURABILITY_REPAIR_PERCENTAGE_NETHERITE;
     public static final ModConfigSpec.BooleanValue ALLOW_HAMMER_BREAKING;
+    public static final ModConfigSpec.BooleanValue HARDNESS_SAFETY;
+
+    // Enchantments
+    public static final ModConfigSpec.IntValue VEIN_MINER_BASE_BLOCKS;
+    public static final ModConfigSpec.BooleanValue VEIN_MINER_NAME_DETECTION;
+    public static final ModConfigSpec.IntValue LUMBERJACK_BASE_BLOCKS;
+    public static final ModConfigSpec.BooleanValue RECOVERY_DISABLED_IN_HARDCORE;
+    public static final ModConfigSpec.BooleanValue NIGHTWALKER_DISABLED_IN_HARDCORE;
+    public static final ModConfigSpec.IntValue ASCENSION_MAX_PER_ITEM;
+    public static final ModConfigSpec.IntValue ASCENSION_XP_COST;
 
     static {
         var client = new ModConfigSpec.Builder();
         DISABLED_DURABILITY_TOOLTIP = client
                 .comment("Set to true to disable the durability tooltip on hammers")
                 .define("disabledDurabilityTooltip", false);
+        SHOW_ENCHANTMENT_DESCRIPTIONS = client
+                .comment("Show a short description of this mod's enchantments in item tooltips")
+                .define("showEnchantmentDescriptions", true);
         CLIENT_SPEC = client.build();
 
         var common = new ModConfigSpec.Builder();
@@ -35,17 +54,54 @@ public final class ModConfigs {
         ALLOW_HAMMER_BREAKING = common
                 .comment("Set to true to allow hammers to break when running out of durability")
                 .define("allowHammerBreaking", false);
+        HARDNESS_SAFETY = common
+                .comment("Safety rule: blocks much harder than the targeted block are not broken around it",
+                        "(aiming at stone keeps the obsidian next to it; aiming at obsidian still mines all the obsidian).",
+                        "Also applies to the Excavator enchantment.")
+                .define("hardnessSafety", true);
+        common.pop();
+
+        common.push("enchantments");
+        VEIN_MINER_BASE_BLOCKS = common
+                .comment("Vein Miner: extra blocks mined at level I (doubled at each level: 8 / 16 / 32 by default)")
+                .defineInRange("veinMinerBaseBlocks", 8, 1, 256);
+        VEIN_MINER_NAME_DETECTION = common
+                .comment("Vein Miner: also treat blocks whose id looks like an ore (xxx_ore, ore_xxx) as ores, for mods that forget the #c:ores tag")
+                .define("veinMinerNameDetection", true);
+        LUMBERJACK_BASE_BLOCKS = common
+                .comment("Lumberjack: extra logs felled at level I (doubled at each level: 16 / 32 / 64 by default)")
+                .defineInRange("lumberjackBaseBlocks", 16, 1, 512);
+        RECOVERY_DISABLED_IN_HARDCORE = common
+                .comment("Recovery has no effect in hardcore worlds")
+                .define("recoveryDisabledInHardcore", true);
+        NIGHTWALKER_DISABLED_IN_HARDCORE = common
+                .comment("Nightwalker has no effect in hardcore worlds")
+                .define("nightwalkerDisabledInHardcore", false);
+        ASCENSION_MAX_PER_ITEM = common
+                .comment("Ascension Tome: how many tomes can be applied to the same item")
+                .defineInRange("ascensionMaxPerItem", 2, 0, 10);
+        ASCENSION_XP_COST = common
+                .comment("Ascension Tome: experience level cost in the anvil")
+                .defineInRange("ascensionXpCost", 25, 1, 39);
         common.pop();
         COMMON_SPEC = common.build();
     }
 
     /** Reads a synced value, falling back to its default when no world is loaded (main menu, tooltips...). */
     public static boolean get(ModConfigSpec.BooleanValue value) {
-        return COMMON_SPEC.isLoaded() ? value.getAsBoolean() : value.getDefault();
+        return isLoaded(value) ? value.getAsBoolean() : value.getDefault();
     }
 
     public static double get(ModConfigSpec.DoubleValue value) {
-        return COMMON_SPEC.isLoaded() ? value.getAsDouble() : value.getDefault();
+        return isLoaded(value) ? value.getAsDouble() : value.getDefault();
+    }
+
+    public static int getInt(ModConfigSpec.IntValue value) {
+        return isLoaded(value) ? value.getAsInt() : value.getDefault();
+    }
+
+    private static boolean isLoaded(ModConfigSpec.ConfigValue<?> value) {
+        return value == DISABLED_DURABILITY_TOOLTIP || value == SHOW_ENCHANTMENT_DESCRIPTIONS ? CLIENT_SPEC.isLoaded() : COMMON_SPEC.isLoaded();
     }
 
     private ModConfigs() {

@@ -12,7 +12,21 @@ upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the
   (NeoForge 26.3.0.119, ModDevGradle 2.0.149, Java 25).
 * Removed the dependency on **Nanite Library**: registries, config and creative tab now use NeoForge APIs directly
   (`DeferredRegister`, `ModConfigSpec`). One single jar to install.
-* Config files are now `hammersenchantments-common.toml` / `hammersenchantments-client.toml`.
+* Gameplay config is now a NeoForge SYNCED config (`<world>/serverconfig/hammersenchantments-synced.toml`, decided by
+  the server and sent to players); client config is `hammersenchantments-client.toml`.
+
+### Changed – hammer mining engine (rewritten)
+* Every extra block is now broken through the exact same server code as a block mined by hand
+  (`ServerPlayerGameMode#destroyBlock`). As a result, for **each** block of the area:
+  * XP is dropped like vanilla, including enchantment modifiers. **Fixed:** Silk Touch hammers no longer give ore XP.
+  * Fortune, Silk Touch, Unbreaking and every vanilla / modded enchantment apply.
+  * Break events, block protection mods, statistics and hunger work exactly like vanilla.
+* New **safety rule** (config `hardnessSafety`, on by default): blocks much harder than the targeted block are not broken
+  around it (aiming at stone keeps the obsidian next to it; aiming at obsidian still mines all the obsidian).
+* The block outline preview uses the same rules as the server, so it always shows exactly what will break.
+* Particles are shown for every broken block of the area.
+* The durability tooltip now shows the remaining durability instead of the damage taken.
+* New tooltip line: sneak to mine a single block.
 
 ---
 
