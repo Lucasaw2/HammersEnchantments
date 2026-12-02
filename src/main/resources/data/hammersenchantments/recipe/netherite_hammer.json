@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "minecraft:netherite_ingot",
+    "b": "minecraft:stick"
+  },
+  "pattern": [
+    "aba",
+    " ba",
+    " b "
+  ],
+  "result": {
+    "id": "hammersenchantments:netherite_hammer"
+  }
+}

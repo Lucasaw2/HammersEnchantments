@@ -21,3 +21,8 @@ classes/
 .DS_Store
 
 .architectury-transformer/
+
+# NeoForge dev runs
+runs/
+run/
+repo/

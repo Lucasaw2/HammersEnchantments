@@ -1,191 +1,111 @@
 plugins {
     id 'java-library'
-    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT' apply(false)
-    id 'net.neoforged.moddev' version '2.0.147' apply(false)
-    id "me.modmuss50.mod-publish-plugin" version "2.2.0"
-    id "dev.nanite.nanite-plugin" version "0.1.0-SNAPSHOT"
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.149'
 }
 
 tasks.named('wrapper', Wrapper).configure {
     distributionType = Wrapper.DistributionType.BIN
 }
 
-nanite {
-    changelog {
-        file = file("./CHANGELOG.md")
+version = "${mod_version}+mc${minecraft_version}"
+group = mod_group_id
+
+base {
+    archivesName = 'hammers-enchantments-neoforge'
+}
+
+// Minecraft 26.3 runs on Java 25
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+// Automated in-game tests (GameTests). Kept out of the released jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
     }
 }
 
-allprojects {
-    apply plugin: 'idea'
-    apply plugin: 'java-library'
-    apply plugin: 'maven-publish'
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo(sourceSets.gametest)
 
-    version = naniteUtils.createModVersion()
-    group = 'pro.mikey.mods'
+    runs {
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+        }
 
-    tasks.withType(JavaCompile).configureEach {
-        options.encoding = 'UTF-8'
-        options.release = 25
+        client {
+            client()
+            sourceSet = sourceSets.gametest
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
     }
 
-    idea {
-        module {
-            downloadSources = true
-            downloadJavadoc = true
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
         }
     }
 }
 
-subprojects {
-    base {
-        archivesName = "${archives_base_name}-$project.name"
-    }
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
 
-    repositories {
-        maven {
-            url = uri("https://modmaven.dev/")
-            content {
-                includeGroup "mezz.jei"
-            }
-        }
-        exclusiveContent {
-            forRepository {
-                maven {
-                    url = uri("https://maven.nanite.dev/releases")
-                }
-            }
-            filter {
-                includeGroup "dev.nanite.mods"
-            }
-        }
-    }
-
-    dependencies {
-        api "dev.nanite.mods:nanite-library-${project.name}:${nanite_version}"
-    }
-
-    if (project.name != "common") {
-        dependencies {
-            api project(":common")
-        }
-
-        jar {
-            from project(":common").sourceSets.main.output
-        }
-    }
-
-    def replaceProperties = [
-            mod_id: mod_id,
-            minecraft_version_range_maven: minecraft_version_range_maven,
-            minecraft_version_range_semver: minecraft_version_range_semver,
-            neoforge_version: neoforge_version,
-            neoforge_version_range: neoforge_version_range,
-            fabric_loader_version: fabric_loader_version,
-            fabric_api_version: fabric_api_version,
-            fabric_api_version_range: fabric_api_version_range,
-            version: version,
+// Fills ${...} placeholders in src/main/templates (neoforge.mods.toml)
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : project.version,
+            mod_authors            : mod_authors,
+            mod_credits            : mod_credits,
     ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
 
-    processResources {
-        inputs.properties replaceProperties
-
-        filesMatching(["META-INF/neoforge.mods.toml", "fabric.mod.json", "META-INF/mods.toml"]) {
-            expand replaceProperties
-        }
-    }
-
-    publishing {
-        publications {
-            register("maven${project.name.capitalize()}", MavenPublication) {
-                artifactId = "${rootProject.archives_base_name}-${project.name}"
-                from components.java
-            }
-        }
-
-        repositories {
-            def token = providers.environmentVariable("NANITE_TOKEN");
-            if (token.isPresent()) {
-                maven {
-                    url "https://maven.nanite.dev/releases"
-                    credentials {
-                        username = "nanite"
-                        password = providers.environmentVariable("NANITE_TOKEN").get()
-                    }
-                }
-            }
-        }
-    }
+def licenceFileName = "LICENSE_${mod_id}"
+tasks.named('jar', Jar) {
+    // GPLv3: ship the licence inside the jar
+    from('LICENSE') { rename { licenceFileName } }
 }
 
-tasks.named("publishMods") {
-    dependsOn tasks.named("createChangelog")
+java {
+    withSourcesJar()
 }
 
-publishMods {
-    dryRun = providers.environmentVariable("CURSE_TOKEN").getOrNull() == null
-    changelog = tasks.named("createChangelog").flatMap { it.outputFile }.map { it.asFile.text }
-    version = project.version
-    type = STABLE
-
-    def createOptions = { String modLoader ->
-        publishOptions {
-            file = project.provider { project(":$modLoader").tasks.jar }.flatMap { it.archiveFile }
-            displayName = "Just Hammers ${modLoader.capitalize()} ${mod_version}"
-            modLoaders.add(modLoader)
-        }
-    }
-
-    def curseForgeOptions = curseforgeOptions {
-        accessToken = providers.environmentVariable("CURSE_TOKEN")
-        projectId = "${curseforge_id}"
-        supported_minecraft_versions.split(",").each {
-            minecraftVersions.add(it.trim())
-        }
-        javaVersions.add(JavaVersion.VERSION_25)
-        client = true
-        server = true
-        requires("nanite-library")
-    }
-
-    def modrinthOptions = modrinthOptions {
-        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
-        projectId = "${modrinth_id}"
-        supported_minecraft_versions.split(",").each {
-            minecraftVersions.add(it.trim())
-        }
-        environment = CLIENT_AND_SERVER
-        requires("nanite-library")
-    }
-
-    curseforge("curseforgeFabric") {
-        from(curseForgeOptions, createOptions("fabric"))
-        requires("fabric-api")
-    }
-
-    curseforge("curseforgeNeoForge") {
-        from(curseForgeOptions, createOptions("neoforge"))
-    }
-
-    modrinth("modrinthFabric") {
-        from(modrinthOptions, createOptions("fabric"))
-        requires("fabric-api")
-    }
-
-    modrinth("modrinthNeoforge") {
-        from(modrinthOptions, createOptions("neoforge"))
-    }
-
-    github {
-        file = project.provider { project(":neoforge").tasks.jar }.flatMap { it.archiveFile }
-        additionalFiles.from project.provider { project(":fabric").tasks.jar }.flatMap { it.archiveFile }
-
-        announcementTitle = "[${minecraft_version}] Just Hammers ${mod_version}"
-
-        repository = "${project.github_repo}"
-        accessToken = providers.environmentVariable("GITHUB_TOKEN")
-        commitish = providers.environmentVariable("GITHUB_SHA").orElse("dryRun")
-        tagName = providers.environmentVariable("GITHUB_REF_NAME").orElse("dryRun")
-    }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
 }
 
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

@@ -1,41 +1,50 @@
-![Just Hammers Header](.github/assets/headers.png)
+![Hammers & Enchantments](docs/justhammers-header.png)
 
-# Just Hammers
+# Hammers & Enchantments
 
-Add hammers to the game that are able to mine in a 3x3, 3x3x3, 5x5x3 and finally a 5x5x5! They're pretty awesome.
+A **vanilla+** NeoForge mod for Minecraft **26.3** that combines:
 
-## Features
+1. **Hammers** that mine 3x3, 3x3x3, 5x5, 5x5x3 and 5x5x5 areas – a fork of
+   [Just Hammers](https://github.com/nanite/JustHammers) by **ErrorMikey / Nanite**, improved so every broken block
+   behaves exactly like a block you mined by hand (XP, Fortune, Silk Touch, every enchantment).
+2. **A pack of new enchantments**, written from scratch and balanced for hardcore survival.
 
-- Mines blocks
-- Breaks blocks
-- Pushes blocks over
-- Move blocks! Get out my way
-- Has a stern talking to the blocks to make them stop blocking your way
-- Yeets blocks
-- Fires blocks into the void...
+> Made for a private hardcore modpack among friends – feedback welcome!
 
-### But for real...
+## Hammers
 
-- Iron, Gold, Diamond, Netherite Hammers
-- Has tiers of all of the above that increase the area of affect. Starting at 3x3x1 all the way up to 5x5x5. Durability scales with the tiers
-- Hammers will not break! They will get to 1 durability and can be repaired in an anvil
+| Tier | Area | Recipe core |
+|------|------|-------------|
+| Hammer | 3x3x1 | – |
+| Impact Hammer | 3x3x3 | Impact Core |
+| Reinforced Hammer | 5x5x1 | Reinforced Core |
+| Reinforced Impact Hammer | 5x5x3 | Reinforced Impact Core |
+| Destructor Hammer | 5x5x5 | Destruction Core |
 
-## Issues
+Available in stone, iron, gold, diamond and netherite. Hold **Shift** to mine a single block.
+Hammers never break: they stop at 1 durability and can be repaired with their material in a crafting grid or anvil.
 
-If you find any issues with the mod, please report them on the projects [Github issues page here](https://github.com/ErrorMikey/JustHammers/issues).
+## Enchantments
 
-### Known issues that need to be addressed
+See [the enchantment list](docs/ENCHANTMENTS.md) (coming soon).
 
-- Vein miner like mods can be used in conjunction with the hammers
-- The AOF can sometimes shift in a strange way due to the way we calculate block breaking and look vectors, this may need addressing
+## Building
 
-## Textures
+Requirements: **Java 25** (Gradle downloads it automatically if missing).
 
-Textures provided by [Rid](https://github.com/Ridanisaurus/)! Amazing as always!
+```
+./gradlew build        # jar in build/libs/
+./gradlew runClient    # test client
+```
 
-## TODO
+## Credits & licence
 
-- [x] Add tool tips to tell people what each hammer does
-- [ ] Add support for rendering larger block outline whilst holding hammer
-- [ ] Add breaking animation to blocks visible that are being broken
-- [ ] Possible upgrades to add things like smelting
+- **Just Hammers** – original hammer code by [ErrorMikey](https://github.com/ErrorMikey) /
+  [Nanite](https://github.com/nanite), licensed GPLv3. This project is a fork of it.
+- **Hammer textures** by [Rid](https://github.com/Ridanisaurus/), from Just Hammers.
+- Some enchantment *ideas* were inspired by the public description of *Enchantments Reforged*. No code, text or
+  asset from that mod is used: every enchantment here is an original implementation.
+- Translations: pt_BR (PrincessStellar), zh_CN (shenyx110), uk_UA – from Just Hammers.
+
+This mod is licensed under the **GNU General Public License v3.0** – see [LICENSE](LICENSE).
+Changes compared to Just Hammers are listed in the [CHANGELOG](CHANGELOG.md).

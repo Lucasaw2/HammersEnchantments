@@ -1,4 +1,23 @@
-# Just Hammers Changelog
+# Hammers & Enchantments – Changelog
+
+All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
+upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
+
+## [1.0.0] – unreleased
+
+### Changed (fork of Just Hammers)
+* Renamed the mod to **Hammers & Enchantments** (mod id `hammersenchantments`, package
+  `io.github.lucasaw2.hammersenchantments`).
+* NeoForge only: removed the Fabric and common sub-projects, single Gradle project based on the NeoForge 26.3 MDK
+  (NeoForge 26.3.0.119, ModDevGradle 2.0.149, Java 25).
+* Removed the dependency on **Nanite Library**: registries, config and creative tab now use NeoForge APIs directly
+  (`DeferredRegister`, `ModConfigSpec`). One single jar to install.
+* Config files are now `hammersenchantments-common.toml` / `hammersenchantments-client.toml`.
+
+---
+
+# Original Just Hammers changelog
+
 
 ## [26.3.0.1]
 

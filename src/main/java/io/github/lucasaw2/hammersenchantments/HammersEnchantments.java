@@ -1,0 +1,56 @@
+package io.github.lucasaw2.hammersenchantments;
+
+import com.mojang.logging.LogUtils;
+import io.github.lucasaw2.hammersenchantments.hammer.HammerItems;
+import io.github.lucasaw2.hammersenchantments.recipe.HammerRecipes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import org.slf4j.Logger;
+
+/**
+ * Main mod class. NeoForge creates it once when the game starts.
+ * <p>
+ * Hammer code is a fork of Just Hammers by ErrorMikey / Nanite (GPLv3).
+ */
+@Mod(HammersEnchantments.MOD_ID)
+public class HammersEnchantments {
+    public static final String MOD_ID = "hammersenchantments";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, MOD_ID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + MOD_ID))
+            .icon(() -> new ItemStack(HammerItems.DIAMOND_FIVE_DESTROY_HAMMER.get()))
+            .displayItems((params, output) -> ITEMS.getEntries().forEach(item -> output.accept(item.get())))
+            .build());
+
+    public HammersEnchantments(IEventBus modBus, ModContainer container) {
+        HammerItems.init();
+        HammerRecipes.init();
+
+        ITEMS.register(modBus);
+        CREATIVE_TABS.register(modBus);
+        RECIPE_SERIALIZERS.register(modBus);
+
+        // SYNCED = gameplay settings decided by the server (per world, in serverconfig/) and sent to every player
+        container.registerConfig(ModConfig.Type.SYNCED, ModConfigs.COMMON_SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, ModConfigs.CLIENT_SPEC);
+    }
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "values": [
+    "hammersenchantments:stone_hammer",
+    "hammersenchantments:iron_hammer",
+    "hammersenchantments:gold_hammer",
+    "hammersenchantments:diamond_hammer",
+    "hammersenchantments:netherite_hammer",
+    "hammersenchantments:stone_impact_hammer",
+    "hammersenchantments:iron_impact_hammer",
+    "hammersenchantments:gold_impact_hammer",
+    "hammersenchantments:diamond_impact_hammer",
+    "hammersenchantments:netherite_impact_hammer",
+    "hammersenchantments:stone_reinforced_hammer",
+    "hammersenchantments:iron_reinforced_hammer",
+    "hammersenchantments:gold_reinforced_hammer",
+    "hammersenchantments:diamond_reinforced_hammer",
+    "hammersenchantments:netherite_reinforced_hammer",
+    "hammersenchantments:stone_reinforced_impact_hammer",
+    "hammersenchantments:iron_reinforced_impact_hammer",
+    "hammersenchantments:gold_reinforced_impact_hammer",
+    "hammersenchantments:diamond_reinforced_impact_hammer",
+    "hammersenchantments:netherite_reinforced_impact_hammer",
+    "hammersenchantments:stone_destructor_hammer",
+    "hammersenchantments:iron_destructor_hammer",
+    "hammersenchantments:gold_destructor_hammer",
+    "hammersenchantments:diamond_destructor_hammer",
+    "hammersenchantments:netherite_destructor_hammer"
+  ]
+}

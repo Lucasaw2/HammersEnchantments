@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "minecraft:diamond_block",
+    "b": "minecraft:stick",
+    "c": "hammersenchantments:reinforced_core"
+  },
+  "pattern": [
+    "aca",
+    " ba",
+    " b "
+  ],
+  "result": {
+    "id": "hammersenchantments:diamond_reinforced_hammer"
+  }
+}

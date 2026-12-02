@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "minecraft:redstone",
+    "b": "hammersenchantments:netherite_hammer",
+    "c": "minecraft:iron_block",
+    "d": "minecraft:gold_block"
+  },
+  "pattern": [
+    "aaa",
+    "cbd",
+    "aaa"
+  ],
+  "result": {
+    "id": "hammersenchantments:impact_core"
+  }
+}

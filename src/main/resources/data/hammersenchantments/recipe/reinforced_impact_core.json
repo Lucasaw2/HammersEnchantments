@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "minecraft:redstone_block",
+    "b": "hammersenchantments:reinforced_core",
+    "c": "minecraft:diamond_block",
+    "d": "minecraft:gold_block"
+  },
+  "pattern": [
+    "aaa",
+    "cbd",
+    "aaa"
+  ],
+  "result": {
+    "id": "hammersenchantments:reinforced_impact_core"
+  }
+}

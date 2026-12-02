@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "minecraft:diamond",
+    "b": "minecraft:stick"
+  },
+  "pattern": [
+    "aba",
+    " ba",
+    " b "
+  ],
+  "result": {
+    "id": "hammersenchantments:diamond_hammer"
+  }
+}

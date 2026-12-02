@@ -1,0 +1,114 @@
+package io.github.lucasaw2.hammersenchantments.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import io.github.lucasaw2.hammersenchantments.hammer.HammerItem;
+import io.github.lucasaw2.hammersenchantments.hammer.HammerTags;
+
+import java.util.Iterator;
+
+public class SelectionOutlineRender {
+
+    public static void render(ClientLevel world, Camera camera, PoseStack poseStack, SubmitNodeCollector collector) {
+        // Get the player
+        if (world == null) {
+            return;
+        }
+
+        var player = Minecraft.getInstance().player;
+        if (player == null) {
+            return;
+        }
+
+        if (player.isShiftKeyDown()) {
+            return;
+        }
+
+        // Get the player's held item
+        var heldItem = player.getMainHandItem();
+        var offHandItem = player.getOffhandItem();
+        if (heldItem.isEmpty() && offHandItem.isEmpty()) {
+            return;
+        }
+
+        // Is the held item a hammer?
+        if (!(heldItem.getItem() instanceof HammerItem) && !(offHandItem.getItem() instanceof HammerItem)) {
+            return;
+        }
+
+        // Raytrace to get the block we're looking at
+        var blockHitResult = Minecraft.getInstance().hitResult;
+        if (blockHitResult == null || blockHitResult.getType() != HitResult.Type.BLOCK) {
+            return;
+        }
+
+        var item = heldItem.getItem() instanceof HammerItem ? heldItem.getItem() : offHandItem.getItem();
+        var itemStack = heldItem.getItem() instanceof HammerItem ? heldItem : offHandItem;
+
+        var hammer = (HammerItem) item;
+
+        // Get the block's position
+        var blockPos = ((BlockHitResult) blockHitResult).getBlockPos();
+        var direction = ((BlockHitResult) blockHitResult).getDirection();
+
+        // Get the block at the pos
+        var block = world.getBlockState(blockPos);
+
+        var toolComponent = itemStack.get(DataComponents.TOOL);
+        if (toolComponent == null) {
+            return;
+        }
+
+        var correctForDrops = toolComponent.isCorrectForDrops(block);
+        if (!correctForDrops || block.is(HammerTags.HAMMER_NO_SMASHY)) {
+            return;
+        }
+
+        var boundingBox = HammerItem.getAreaOfEffect(blockPos, direction, hammer.getRadius(), hammer.getDepth());
+
+        // Transform the pose stack to the camera's position
+        poseStack.pushPose();
+        poseStack.translate(-camera.position().x(), -camera.position().y(), -camera.position().z());
+
+        // Render the outline
+        Iterator<BlockPos> blockPosStream = BlockPos.betweenClosedStream(boundingBox).iterator();
+        while (blockPosStream.hasNext()) {
+            BlockPos pos = blockPosStream.next();
+            if (pos.equals(blockPos)) {
+                continue;
+            }
+
+            BlockState blockState = world.getBlockState(pos);
+            FluidState fluidState = blockState.getFluidState();
+            if (blockState.isAir() || (!fluidState.isEmpty())) {
+                continue;
+            }
+
+            // Get the shame of the block
+            VoxelShape renderShape = blockState.getVisualShape(world, pos, CollisionContext.empty());
+
+            poseStack.pushPose();
+            // Shift the pose stack to the block's position
+            poseStack.translate(pos.getX(), pos.getY(), pos.getZ());
+
+            collector.submitShapeOutline(poseStack, renderShape, RenderTypes.lines(), 0xFF000000, 4f, true);
+//            ShapeRenderer.renderShape(poseStack, consumers.getBuffer(RenderTypes.lines()), renderShape, 0, 0, 0, 0xFF000000, 4f);
+            poseStack.popPose();
+        }
+
+        // Pop the pose stack
+        poseStack.popPose();
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "minecraft:gold_block",
+    "b": "minecraft:stick",
+    "c": "hammersenchantments:impact_core"
+  },
+  "pattern": [
+    "aca",
+    " ba",
+    " b "
+  ],
+  "result": {
+    "id": "hammersenchantments:gold_impact_hammer"
+  }
+}

@@ -1,0 +1,34 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "${mod_license}"
+issueTrackerURL = "https://github.com/Lucasaw2/HammersEnchantments/issues"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+credits = "${mod_credits}"
+displayURL = "https://github.com/Lucasaw2/HammersEnchantments"
+description = '''
+Vanilla+ hammers that mine 3x3 up to 5x5x5, plus a pack of hand-made, hardcore-friendly enchantments.
+
+Hammers are a fork of Just Hammers by ErrorMikey / Nanite (GPLv3): https://github.com/nanite/JustHammers
+'''
+
+[[mixins]]
+config = "${mod_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neo_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
