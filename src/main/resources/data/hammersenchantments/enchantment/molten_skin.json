@@ -1,0 +1,12 @@
+{
+  "description": {"translate": "enchantment.hammersenchantments.molten_skin"},
+  "supported_items": "#minecraft:enchantable/chest_armor",
+  "exclusive_set": "#hammersenchantments:exclusive_set/molten_skin",
+  "weight": 1,
+  "max_level": 2,
+  "min_cost": {"base": 10, "per_level_above_first": 20},
+  "max_cost": {"base": 60, "per_level_above_first": 20},
+  "anvil_cost": 8,
+  "slots": ["chest"],
+  "effects": {"minecraft:post_attack": [{"enchanted": "victim", "affected": "attacker", "effect": {"type": "minecraft:ignite", "duration": {"type": "minecraft:linear", "base": 3, "per_level_above_first": 1}}, "requirements": {"type": "minecraft:all_of", "terms": [{"type": "minecraft:damage_source_properties", "predicate": {"is_direct": true}}, {"type": "minecraft:random_chance", "chance": {"type": "minecraft:enchantment_level", "amount": {"type": "minecraft:linear", "base": 0.15, "per_level_above_first": 0.15}}}]}}]}
+}

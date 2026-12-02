@@ -1,0 +1,12 @@
+{
+  "description": {"translate": "enchantment.hammersenchantments.bountiful_harvest"},
+  "supported_items": "#minecraft:hoes",
+  "exclusive_set": "#hammersenchantments:exclusive_set/bountiful_harvest",
+  "weight": 2,
+  "max_level": 3,
+  "min_cost": {"base": 10, "per_level_above_first": 10},
+  "max_cost": {"base": 40, "per_level_above_first": 10},
+  "anvil_cost": 4,
+  "slots": ["mainhand"],
+  "effects": {}
+}

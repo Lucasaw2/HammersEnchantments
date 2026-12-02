@@ -27,6 +27,7 @@ public final class HammerGameTests {
 
     @SubscribeEvent
     public static void registerFunctions(RegisterEvent event) {
+        GameTests.ensureLoaded();
         event.register(Registries.TEST_FUNCTION, helper -> GameTests.FUNCTIONS.forEach(helper::register));
     }
 
@@ -35,7 +36,7 @@ public final class HammerGameTests {
         GameTests.registerAll(event);
     }
 
-    static {
+    static void init() {
         GameTests.add("hammer_mines_3x3", HammerGameTests::hammerMines3x3);
         GameTests.add("impact_hammer_mines_3x3x3", HammerGameTests::impactHammerMines3x3x3);
         GameTests.add("hammer_shift_mines_one_block", HammerGameTests::shiftMinesOneBlock);

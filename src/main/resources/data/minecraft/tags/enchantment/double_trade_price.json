@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hammersenchantments:vampirism",
+    "hammersenchantments:last_stand",
+    "hammersenchantments:vitality",
+    "hammersenchantments:nightwalker"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:silk_touch",
+    "hammersenchantments:sifting"
+  ]
+}

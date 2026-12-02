@@ -1,0 +1,11 @@
+{
+  "description": {"translate": "enchantment.hammersenchantments.surefooted"},
+  "supported_items": "#minecraft:enchantable/foot_armor",
+  "weight": 2,
+  "max_level": 2,
+  "min_cost": {"base": 5, "per_level_above_first": 10},
+  "max_cost": {"base": 25, "per_level_above_first": 10},
+  "anvil_cost": 2,
+  "slots": ["feet"],
+  "effects": {"minecraft:location_changed": [{"effect": {"type": "minecraft:attribute", "id": "hammersenchantments:enchantment.surefooted", "attribute": "minecraft:movement_efficiency", "amount": {"type": "minecraft:linear", "base": 0.35, "per_level_above_first": 0.35}, "operation": "add_value"}, "requirements": {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:movement_affected_by": {"block": {"blocks": "minecraft:honey_block"}}}}}]}
+}

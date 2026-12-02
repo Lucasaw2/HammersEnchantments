@@ -24,9 +24,19 @@ public final class GameTests {
         FUNCTIONS.put(HammersEnchantments.id(name), test);
     }
 
+    private static boolean loaded;
+
+    /** Declares every test once, before the functions and the test instances are registered. */
+    static synchronized void ensureLoaded() {
+        if (!loaded) {
+            loaded = true;
+            HammerGameTests.init();
+            EnchantmentGameTests.init();
+        }
+    }
+
     static void registerAll(RegisterGameTestsEvent event) {
-        // Make sure every test class has run its static initialiser
-        EnchantmentGameTests.init();
+        ensureLoaded();
 
         Holder<TestEnvironmentDefinition<?>> env = event.registerEnvironment(HammersEnchantments.id("default"));
         FUNCTIONS.keySet().forEach(id -> event.registerTest(id, new FunctionGameTestInstance(

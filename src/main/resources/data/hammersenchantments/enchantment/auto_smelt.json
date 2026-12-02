@@ -1,0 +1,12 @@
+{
+  "description": {"translate": "enchantment.hammersenchantments.auto_smelt"},
+  "supported_items": "#minecraft:enchantable/mining_loot",
+  "exclusive_set": "#hammersenchantments:exclusive_set/auto_smelt",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {"base": 15, "per_level_above_first": 0},
+  "max_cost": {"base": 65, "per_level_above_first": 0},
+  "anvil_cost": 4,
+  "slots": ["mainhand"],
+  "effects": {}
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "hammersenchantments:executioner",
+    "hammersenchantments:precision",
+    "hammersenchantments:momentum"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:silk_touch",
+    "hammersenchantments:auto_smelt",
+    "hammersenchantments:crushing",
+    "hammersenchantments:disposal"
+  ]
+}

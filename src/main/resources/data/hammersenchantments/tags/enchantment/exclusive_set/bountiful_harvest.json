@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:fortune",
+    "hammersenchantments:bountiful_harvest"
+  ]
+}

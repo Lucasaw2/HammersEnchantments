@@ -1,0 +1,11 @@
+{
+  "description": {"translate": "enchantment.hammersenchantments.cushioning"},
+  "supported_items": "#hammersenchantments:enchantable/elytra",
+  "weight": 2,
+  "max_level": 3,
+  "min_cost": {"base": 5, "per_level_above_first": 10},
+  "max_cost": {"base": 25, "per_level_above_first": 10},
+  "anvil_cost": 2,
+  "slots": ["chest"],
+  "effects": {"minecraft:damage_protection": [{"effect": {"type": "minecraft:add", "value": {"type": "minecraft:linear", "base": 5, "per_level_above_first": 5}}, "requirements": {"type": "minecraft:damage_source_properties", "predicate": {"tags": [{"id": "#hammersenchantments:elytra_impact", "expected": true}, {"id": "#minecraft:bypasses_invulnerability", "expected": false}]}}}]}
+}

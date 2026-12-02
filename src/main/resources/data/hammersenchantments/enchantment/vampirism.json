@@ -1,0 +1,12 @@
+{
+  "description": {"translate": "enchantment.hammersenchantments.vampirism"},
+  "supported_items": "#minecraft:enchantable/sharp_weapon",
+  "primary_items": "#minecraft:enchantable/melee_weapon",
+  "weight": 1,
+  "max_level": 3,
+  "min_cost": {"base": 25, "per_level_above_first": 10},
+  "max_cost": {"base": 75, "per_level_above_first": 10},
+  "anvil_cost": 8,
+  "slots": ["mainhand"],
+  "effects": {}
+}
