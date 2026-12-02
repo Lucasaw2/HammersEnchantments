@@ -4,9 +4,13 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "mixins": [
+    "EntityMixin",
+    "ItemStackMixin",
     "ServerPlayerGameModeMixin"
   ],
-  "client": [],
+  "client": [
+    "client.LightmapMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

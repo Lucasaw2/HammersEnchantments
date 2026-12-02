@@ -1,6 +1,9 @@
 package io.github.lucasaw2.hammersenchantments;
 
 import com.mojang.logging.LogUtils;
+import io.github.lucasaw2.hammersenchantments.enchantment.Crushing;
+import io.github.lucasaw2.hammersenchantments.enchantment.ModAttachments;
+import io.github.lucasaw2.hammersenchantments.enchantment.loot.ModLootModifiers;
 import io.github.lucasaw2.hammersenchantments.hammer.HammerItems;
 import io.github.lucasaw2.hammersenchantments.recipe.HammerRecipes;
 import net.minecraft.core.registries.Registries;
@@ -15,6 +18,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import org.slf4j.Logger;
 
 /**
@@ -42,6 +46,9 @@ public class HammersEnchantments {
         HammerRecipes.init();
 
         ITEMS.register(modBus);
+        ModAttachments.ATTACHMENT_TYPES.register(modBus);
+        ModLootModifiers.SERIALIZERS.register(modBus);
+        modBus.addListener(RegisterDataMapTypesEvent.class, event -> event.register(Crushing.DATA_MAP));
         CREATIVE_TABS.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
 

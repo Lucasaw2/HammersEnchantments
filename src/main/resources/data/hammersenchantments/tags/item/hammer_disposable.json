@@ -1,0 +1,8 @@
+{
+  "values": [
+    "minecraft:cobblestone", "minecraft:cobbled_deepslate", "minecraft:stone", "minecraft:deepslate",
+    "minecraft:andesite", "minecraft:diorite", "minecraft:granite", "minecraft:tuff", "minecraft:calcite",
+    "minecraft:dirt", "minecraft:gravel", "minecraft:netherrack", "minecraft:blackstone", "minecraft:basalt",
+    "minecraft:end_stone", "#c:cobblestones"
+  ]
+}

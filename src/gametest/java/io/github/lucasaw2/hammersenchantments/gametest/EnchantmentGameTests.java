@@ -19,6 +19,9 @@ import static io.github.lucasaw2.hammersenchantments.gametest.TestKit.check;
 public final class EnchantmentGameTests {
     static void init() {
         GameTests.add("all_enchantments_load", EnchantmentGameTests::allEnchantmentsLoad);
+        ToolEnchantmentTests.init();
+        CombatEnchantmentTests.init();
+        ArmorEnchantmentTests.init();
     }
 
     /** Every key declared in ModEnchantments has a JSON that the game parsed successfully. */

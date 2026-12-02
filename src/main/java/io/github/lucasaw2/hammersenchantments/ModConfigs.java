@@ -32,6 +32,7 @@ public final class ModConfigs {
     public static final ModConfigSpec.BooleanValue NIGHTWALKER_DISABLED_IN_HARDCORE;
     public static final ModConfigSpec.IntValue ASCENSION_MAX_PER_ITEM;
     public static final ModConfigSpec.IntValue ASCENSION_XP_COST;
+    public static final ModConfigSpec.DoubleValue FORTUNE_LOOTING_XP_BONUS;
 
     static {
         var client = new ModConfigSpec.Builder();
@@ -83,6 +84,9 @@ public final class ModConfigs {
         ASCENSION_XP_COST = common
                 .comment("Ascension Tome: experience level cost in the anvil")
                 .defineInRange("ascensionXpCost", 25, 1, 39);
+        FORTUNE_LOOTING_XP_BONUS = common
+                .comment("Fortune (blocks) and Looting (mobs) give this much more XP per level: 0.15 = +15 % per level, 0 = vanilla")
+                .defineInRange("fortuneLootingXpBonus", 0.15D, 0.0D, 1.0D);
         common.pop();
         COMMON_SPEC = common.build();
     }

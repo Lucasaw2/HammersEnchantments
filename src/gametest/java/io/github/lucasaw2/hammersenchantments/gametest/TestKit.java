@@ -20,19 +20,48 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import com.mojang.authlib.GameProfile;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.golem.IronGolem;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+
 import java.lang.reflect.Field;
+import java.util.UUID;
 
 /** Small helpers shared by all GameTests. Coordinates are relative to the 11x11x11 test arena. */
 public final class TestKit {
     /** Centre of the target wall. The player stands 4 blocks north of it, looking south. */
     public static final BlockPos CENTER = new BlockPos(5, 4, 6);
 
-    private static final Field ORB_COUNT;
+    private static final Field ORB_COUNT = field(ExperienceOrb.class, "count");
+    private static final Field ATTACK_STRENGTH = field(LivingEntity.class, "attackStrengthTicker");
+    static final Field STUCK_SPEED = field(Entity.class, "stuckSpeedMultiplier");
+    private static final Field INVULNERABLE_TIME = field(Entity.class, "invulnerableTime");
 
-    static {
+    /** Removes the short invulnerability after a hit, so the next hit always counts. */
+    public static void resetInvulnerability(Entity entity) {
         try {
-            ORB_COUNT = ExperienceOrb.class.getDeclaredField("count");
-            ORB_COUNT.setAccessible(true);
+            INVULNERABLE_TIME.setInt(entity, 0);
+            if (entity instanceof LivingEntity living) {
+                living.damageCooldownTime = 0;
+            }
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    static Field field(Class<?> owner, String name) {
+        try {
+            Field field = owner.getDeclaredField(name);
+            field.setAccessible(true);
+            return field;
         } catch (NoSuchFieldException e) {
             throw new IllegalStateException(e);
         }
@@ -115,6 +144,47 @@ public final class TestKit {
 
     public static ResourceKey<Enchantment> modEnchantment(String name) {
         return ResourceKey.create(Registries.ENCHANTMENT, HammersEnchantments.id(name));
+    }
+
+    /** A NeoForge fake player (it has a dummy network connection, so effects and packets work). */
+    public static ServerPlayer fakePlayer(GameTestHelper helper, double x, double y, double z) {
+        FakePlayer player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "test-fake"));
+        BlockPos origin = helper.absolutePos(BlockPos.ZERO);
+        player.setPos(origin.getX() + x, origin.getY() + y, origin.getZ() + z);
+        player.setHealth(player.getMaxHealth());
+        return player;
+    }
+
+    public static ItemStack enchanted(GameTestHelper helper, Item item, ResourceKey<Enchantment> key, int level) {
+        ItemStack stack = new ItemStack(item);
+        enchant(helper, stack, key, level);
+        return stack;
+    }
+
+    /** A fully charged melee hit; returns the health the target lost. */
+    public static float melee(Player player, LivingEntity target, ItemStack weapon) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, weapon);
+        // Fake players do not tick, so apply the weapon attack damage by hand (1 = bare hand)
+        double[] damage = {1.0D};
+        weapon.forEachModifier(EquipmentSlot.MAINHAND, (attribute, modifier) -> {
+            if (attribute.equals(Attributes.ATTACK_DAMAGE) && modifier.operation() == AttributeModifier.Operation.ADD_VALUE) {
+                damage[0] += modifier.amount();
+            }
+        });
+        player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(damage[0]);
+        try {
+            ATTACK_STRENGTH.setInt(player, 1000);
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException(e);
+        }
+        resetInvulnerability(target);
+        float before = target.getHealth();
+        player.attack(target);
+        return before - target.getHealth();
+    }
+
+    public static IronGolem golem(GameTestHelper helper, int x, int z) {
+        return helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, new BlockPos(x, 1, z));
     }
 
     public static void check(GameTestHelper helper, boolean condition, String message) {

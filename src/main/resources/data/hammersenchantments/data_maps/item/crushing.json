@@ -1,0 +1,22 @@
+{
+  "values": {
+    "minecraft:stone": { "result": "minecraft:gravel" },
+    "minecraft:cobblestone": { "result": "minecraft:gravel" },
+    "minecraft:cobbled_deepslate": { "result": "minecraft:gravel" },
+    "minecraft:deepslate": { "result": "minecraft:gravel" },
+    "minecraft:andesite": { "result": "minecraft:gravel" },
+    "minecraft:diorite": { "result": "minecraft:gravel" },
+    "minecraft:granite": { "result": "minecraft:gravel" },
+    "minecraft:tuff": { "result": "minecraft:gravel" },
+    "minecraft:gravel": { "result": "minecraft:sand" },
+    "minecraft:sandstone": { "result": "minecraft:sand" },
+    "minecraft:cut_sandstone": { "result": "minecraft:sand" },
+    "minecraft:chiseled_sandstone": { "result": "minecraft:sand" },
+    "minecraft:smooth_sandstone": { "result": "minecraft:sand" },
+    "minecraft:red_sandstone": { "result": "minecraft:red_sand" },
+    "minecraft:cut_red_sandstone": { "result": "minecraft:red_sand" },
+    "minecraft:chiseled_red_sandstone": { "result": "minecraft:red_sand" },
+    "minecraft:smooth_red_sandstone": { "result": "minecraft:red_sand" },
+    "minecraft:stone_bricks": { "result": "minecraft:cracked_stone_bricks" }
+  }
+}

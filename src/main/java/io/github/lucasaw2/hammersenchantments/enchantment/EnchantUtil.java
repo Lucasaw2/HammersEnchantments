@@ -2,6 +2,9 @@ package io.github.lucasaw2.hammersenchantments.enchantment;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,10 +17,13 @@ public final class EnchantUtil {
     }
 
     public static int level(ItemStack stack, ResourceKey<Enchantment> key) {
-        if (stack.isEmpty()) {
-            return 0;
-        }
-        for (Object2IntMap.Entry<Holder<Enchantment>> entry : stack.getEnchantments().entrySet()) {
+        return stack.isEmpty() ? 0 : level((DataComponentGetter) stack, key);
+    }
+
+    /** Works for anything that has components, e.g. the loot "tool" parameter. */
+    public static int level(DataComponentGetter item, ResourceKey<Enchantment> key) {
+        ItemEnchantments enchantments = item.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+        for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.entrySet()) {
             if (entry.getKey().is(key)) {
                 return entry.getIntValue();
             }
