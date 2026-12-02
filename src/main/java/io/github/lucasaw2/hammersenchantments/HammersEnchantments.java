@@ -1,6 +1,7 @@
 package io.github.lucasaw2.hammersenchantments;
 
 import com.mojang.logging.LogUtils;
+import io.github.lucasaw2.hammersenchantments.ascension.Ascension;
 import io.github.lucasaw2.hammersenchantments.enchantment.Crushing;
 import io.github.lucasaw2.hammersenchantments.enchantment.ModAttachments;
 import io.github.lucasaw2.hammersenchantments.enchantment.loot.ModLootModifiers;
@@ -38,15 +39,20 @@ public class HammersEnchantments {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + MOD_ID))
             .icon(() -> new ItemStack(HammerItems.DIAMOND_FIVE_DESTROY_HAMMER.get()))
-            .displayItems((params, output) -> ITEMS.getEntries().forEach(item -> output.accept(item.get())))
+            .displayItems((params, output) -> {
+                ITEMS.getEntries().stream().filter(item -> item != Ascension.TOME).forEach(item -> output.accept(item.get()));
+                Ascension.ascendable(params.holders()).forEach(enchantment -> output.accept(Ascension.tome(enchantment)));
+            })
             .build());
 
     public HammersEnchantments(IEventBus modBus, ModContainer container) {
         HammerItems.init();
+        Ascension.init();
         HammerRecipes.init();
 
         ITEMS.register(modBus);
         ModAttachments.ATTACHMENT_TYPES.register(modBus);
+        Ascension.COMPONENTS.register(modBus);
         ModLootModifiers.SERIALIZERS.register(modBus);
         modBus.addListener(RegisterDataMapTypesEvent.class, event -> event.register(Crushing.DATA_MAP));
         CREATIVE_TABS.register(modBus);

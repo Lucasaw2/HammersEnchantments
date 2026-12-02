@@ -22,6 +22,7 @@ public final class EnchantmentGameTests {
         ToolEnchantmentTests.init();
         CombatEnchantmentTests.init();
         ArmorEnchantmentTests.init();
+        AscensionTests.init();
     }
 
     /** Every key declared in ModEnchantments has a JSON that the game parsed successfully. */

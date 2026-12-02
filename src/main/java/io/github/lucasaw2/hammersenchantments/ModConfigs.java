@@ -33,6 +33,8 @@ public final class ModConfigs {
     public static final ModConfigSpec.IntValue ASCENSION_MAX_PER_ITEM;
     public static final ModConfigSpec.IntValue ASCENSION_XP_COST;
     public static final ModConfigSpec.DoubleValue FORTUNE_LOOTING_XP_BONUS;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> ASCENSION_EXTRA_LOOT_TABLES;
+    public static final ModConfigSpec.DoubleValue ASCENSION_EXTRA_CHANCE;
 
     static {
         var client = new ModConfigSpec.Builder();
@@ -84,6 +86,14 @@ public final class ModConfigs {
         ASCENSION_XP_COST = common
                 .comment("Ascension Tome: experience level cost in the anvil")
                 .defineInRange("ascensionXpCost", 25, 1, 39);
+        ASCENSION_EXTRA_LOOT_TABLES = common
+                .comment("Ascension Tome: extra loot tables (e.g. chests of modded structures) that can contain a tome.",
+                        "Vanilla: Ancient City 4 %, End City 6 %, Bastion treasure 8 %, Woodland Mansion 5 %, Stronghold library 5 %.",
+                        "Example: [\"somemod:chests/dungeon_treasure\"]")
+                .defineList("ascensionExtraLootTables", java.util.List.of(), () -> "modid:chests/example", value -> value instanceof String s && net.minecraft.resources.Identifier.tryParse(s) != null);
+        ASCENSION_EXTRA_CHANCE = common
+                .comment("Ascension Tome: chance per chest for the extra loot tables above")
+                .defineInRange("ascensionExtraChance", 0.05D, 0.0D, 1.0D);
         FORTUNE_LOOTING_XP_BONUS = common
                 .comment("Fortune (blocks) and Looting (mobs) give this much more XP per level: 0.15 = +15 % per level, 0 = vanilla")
                 .defineInRange("fortuneLootingXpBonus", 0.15D, 0.0D, 1.0D);

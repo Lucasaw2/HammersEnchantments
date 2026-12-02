@@ -1,0 +1,10 @@
+{
+  "type": "hammersenchantments:add_ascension_tome",
+  "chances": {
+    "minecraft:chests/ancient_city": 0.04,
+    "minecraft:chests/end_city_treasure": 0.06,
+    "minecraft:chests/bastion_treasure": 0.08,
+    "minecraft:chests/woodland_mansion": 0.05,
+    "minecraft:chests/stronghold_library": 0.05
+  }
+}

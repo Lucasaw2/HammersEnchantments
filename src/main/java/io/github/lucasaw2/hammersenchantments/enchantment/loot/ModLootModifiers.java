@@ -46,6 +46,7 @@ public final class ModLootModifiers {
     public static final Supplier<MapCodec<BountifulHarvest>> BOUNTIFUL_HARVEST = SERIALIZERS.register("bountiful_harvest", () -> BountifulHarvest.CODEC);
     public static final Supplier<MapCodec<Sifting>> SIFTING = SERIALIZERS.register("sifting", () -> Sifting.CODEC);
     public static final Supplier<MapCodec<AddEnchantedBook>> ADD_ENCHANTED_BOOK = SERIALIZERS.register("add_enchanted_book", () -> AddEnchantedBook.CODEC);
+    public static final Supplier<MapCodec<AddAscensionTome>> ADD_ASCENSION_TOME = SERIALIZERS.register("add_ascension_tome", () -> AddAscensionTome.CODEC);
 
     private ModLootModifiers() {
     }
@@ -141,6 +142,42 @@ public final class ModLootModifiers {
             if (context.getRandom().nextFloat() < this.chance) {
                 context.getResolver().get(this.enchantment)
                         .ifPresent(holder -> loot.add(EnchantmentHelper.createBook(new EnchantmentInstance(holder, this.level))));
+            }
+            return loot;
+        }
+
+        @Override
+        public MapCodec<? extends IGlobalLootModifier> codec() {
+            return CODEC;
+        }
+    }
+
+    /** Adds an Ascension Tome for a random enchantment to some chest loot tables (and the ones listed in the config). */
+    public static final class AddAscensionTome extends LootModifier {
+        public static final MapCodec<AddAscensionTome> CODEC = RecordCodecBuilder.mapCodec(instance -> codecStart(instance)
+                .and(Codec.unboundedMap(net.minecraft.resources.Identifier.CODEC, Codec.FLOAT).fieldOf("chances").forGetter(modifier -> modifier.chances))
+                .apply(instance, AddAscensionTome::new));
+
+        private final java.util.Map<net.minecraft.resources.Identifier, Float> chances;
+
+        public AddAscensionTome(Optional<Holder<LootItemCondition>> condition, int priority, java.util.Map<net.minecraft.resources.Identifier, Float> chances) {
+            super(condition, priority);
+            this.chances = chances;
+        }
+
+        
+        protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
+            var table = context.getQueriedLootTableId();
+            float chance = this.chances.getOrDefault(table, 0.0F);
+            if (chance <= 0 && io.github.lucasaw2.hammersenchantments.ModConfigs.ASCENSION_EXTRA_LOOT_TABLES.get().contains(table.toString())) {
+                chance = (float) io.github.lucasaw2.hammersenchantments.ModConfigs.get(io.github.lucasaw2.hammersenchantments.ModConfigs.ASCENSION_EXTRA_CHANCE);
+            }
+            if (chance <= 0 || context.getRandom().nextFloat() >= chance) {
+                return loot;
+            }
+            var candidates = io.github.lucasaw2.hammersenchantments.ascension.Ascension.ascendable(context.getLevel().registryAccess());
+            if (!candidates.isEmpty()) {
+                loot.add(io.github.lucasaw2.hammersenchantments.ascension.Ascension.tome(candidates.get(context.getRandom().nextInt(candidates.size()))));
             }
             return loot;
         }
