@@ -46,8 +46,8 @@ Descriptions in English, French, Italian, Spanish and German, compatible with *E
 
 ## Configuration
 
-- Gameplay (decided by the server): `<world>/serverconfig/hammersenchantments-synced.toml`
-  (copy it to `defaultconfigs/` in a modpack).
+- Gameplay (decided by the server): `config/hammersenchantments-server.toml`
+  (can be overridden per world in `<world>/serverconfig/`).
 - Client: `config/hammersenchantments-client.toml`.
 - Most balance data is in datapack-editable files: enchantments (`data/hammersenchantments/enchantment/`),
   crushing table (`data_maps/item/crushing.json`), tags (`vein_mineable`, `hammer_disposable`,
