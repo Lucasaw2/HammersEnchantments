@@ -20,7 +20,7 @@ public final class ModKeys {
 
     /** Turns Auto Smelt on/off for this player. N by default. */
     public static final KeyMapping TOGGLE_AUTO_SMELT = new KeyMapping("key.hammersenchantments.toggle_auto_smelt",
-            KeyConflictContext.IN_GAME, InputConstants.Type.KEYBOARD, InputConstants.KEY_N, CATEGORY);
+            KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, InputConstants.KEY_N, CATEGORY);
 
     private ModKeys() {
     }

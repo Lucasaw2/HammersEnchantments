@@ -2,7 +2,7 @@
 
 # Hammers & Enchantments
 
-A **vanilla+** NeoForge mod for Minecraft **26.3** that combines:
+A **vanilla+** NeoForge mod for Minecraft **26.2** that combines:
 
 1. **Hammers** that mine 3x3 up to 5x5x5 – a fork of [Just Hammers](https://github.com/nanite/JustHammers)
    by **ErrorMikey / Nanite**, reworked so every block of the area is mined exactly like a block you mine by hand:

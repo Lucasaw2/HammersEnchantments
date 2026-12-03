@@ -58,8 +58,8 @@ public class HammersEnchantments {
         CREATIVE_TABS.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
 
-        // SYNCED = gameplay settings decided by the server (per world, in serverconfig/) and sent to every player
-        container.registerConfig(ModConfig.Type.SYNCED, ModConfigs.COMMON_SPEC);
+        // SERVER = gameplay settings decided by the server (per world, in serverconfig/) and sent to every player
+        container.registerConfig(ModConfig.Type.SERVER, ModConfigs.COMMON_SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, ModConfigs.CLIENT_SPEC);
     }
 

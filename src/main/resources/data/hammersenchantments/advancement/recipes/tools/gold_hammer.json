@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "hammersenchantments:gold_hammer"
+        "recipe": "hammersenchantments:gold_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

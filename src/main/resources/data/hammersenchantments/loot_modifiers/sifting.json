@@ -1,4 +1,5 @@
 {
   "type": "hammersenchantments:sifting",
+  "conditions": [],
   "table": "hammersenchantments:gameplay/sifting"
 }

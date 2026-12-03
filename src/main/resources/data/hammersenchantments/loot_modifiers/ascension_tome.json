@@ -1,5 +1,6 @@
 {
   "type": "hammersenchantments:add_ascension_tome",
+  "conditions": [],
   "chances": {
     "minecraft:chests/ancient_city": 0.04,
     "minecraft:chests/end_city_treasure": 0.06,

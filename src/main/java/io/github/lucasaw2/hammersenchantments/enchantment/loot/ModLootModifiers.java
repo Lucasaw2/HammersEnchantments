@@ -8,7 +8,6 @@ import io.github.lucasaw2.hammersenchantments.enchantment.EnchantUtil;
 import io.github.lucasaw2.hammersenchantments.enchantment.ModEnchantments;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
@@ -31,7 +30,6 @@ import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-import java.util.Optional;
 import java.util.function.Supplier;
 
 /**
@@ -52,7 +50,7 @@ public final class ModLootModifiers {
     }
 
     static int toolLevel(LootContext context, ResourceKey<Enchantment> key) {
-        ItemInstance tool = context.getOptional(LootContextParams.TOOL);
+        ItemInstance tool = context.getOptionalParameter(LootContextParams.TOOL);
         return tool == null ? 0 : EnchantUtil.level(tool, key);
     }
 
@@ -60,15 +58,15 @@ public final class ModLootModifiers {
     public static final class BountifulHarvest extends LootModifier {
         public static final MapCodec<BountifulHarvest> CODEC = RecordCodecBuilder.mapCodec(instance -> codecStart(instance).apply(instance, BountifulHarvest::new));
 
-        public BountifulHarvest(Optional<Holder<LootItemCondition>> condition, int priority) {
-            super(condition, priority);
+        public BountifulHarvest(LootItemCondition[] conditions, int priority) {
+            super(conditions, priority);
         }
 
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
             int level = toolLevel(context, ModEnchantments.BOUNTIFUL_HARVEST);
-            BlockState state = context.getOptional(LootContextParams.BLOCK_STATE);
-            Vec3 origin = context.getOptional(LootContextParams.ORIGIN);
+            BlockState state = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
+            Vec3 origin = context.getOptionalParameter(LootContextParams.ORIGIN);
             if (level <= 0 || state == null || origin == null || loot.isEmpty()
                     || !(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state)
                     || context.getRandom().nextFloat() >= 0.2F * level) {
@@ -96,15 +94,15 @@ public final class ModLootModifiers {
 
         private final ResourceKey<LootTable> table;
 
-        public Sifting(Optional<Holder<LootItemCondition>> condition, int priority, ResourceKey<LootTable> table) {
-            super(condition, priority);
+        public Sifting(LootItemCondition[] conditions, int priority, ResourceKey<LootTable> table) {
+            super(conditions, priority);
             this.table = table;
         }
 
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
             int level = toolLevel(context, ModEnchantments.SIFTING);
-            BlockState state = context.getOptional(LootContextParams.BLOCK_STATE);
+            BlockState state = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
             if (level <= 0 || state == null || !state.is(SIFTABLE) || context.getRandom().nextFloat() >= 0.04F * level) {
                 return loot;
             }
@@ -130,8 +128,8 @@ public final class ModLootModifiers {
         private final int level;
         private final float chance;
 
-        public AddEnchantedBook(Optional<Holder<LootItemCondition>> condition, int priority, ResourceKey<Enchantment> enchantment, int level, float chance) {
-            super(condition, priority);
+        public AddEnchantedBook(LootItemCondition[] conditions, int priority, ResourceKey<Enchantment> enchantment, int level, float chance) {
+            super(conditions, priority);
             this.enchantment = enchantment;
             this.level = level;
             this.chance = chance;
@@ -160,8 +158,8 @@ public final class ModLootModifiers {
 
         private final java.util.Map<net.minecraft.resources.Identifier, Float> chances;
 
-        public AddAscensionTome(Optional<Holder<LootItemCondition>> condition, int priority, java.util.Map<net.minecraft.resources.Identifier, Float> chances) {
-            super(condition, priority);
+        public AddAscensionTome(LootItemCondition[] conditions, int priority, java.util.Map<net.minecraft.resources.Identifier, Float> chances) {
+            super(conditions, priority);
             this.chances = chances;
         }
 

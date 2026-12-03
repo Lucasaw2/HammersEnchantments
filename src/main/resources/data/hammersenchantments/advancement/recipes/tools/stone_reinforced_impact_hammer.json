@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "hammersenchantments:stone_reinforced_impact_hammer"
+        "recipe": "hammersenchantments:stone_reinforced_impact_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

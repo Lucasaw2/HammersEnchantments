@@ -10,7 +10,7 @@ import java.io.File;
  * given as 3rd argument, never copied into the repository), with the same purple tint as
  * assets/hammersenchantments/items/ascension_tome.json and the mod's golden overlay on top.
  * Run from the repository root (after a first Gradle build, which creates the Minecraft jar):
- *   java tools/DrawLogo.java src/main/resources/logo.png docs/banner.png build/moddev/artifacts/minecraft-patched-26.3.0.119-merged.jar
+ *   java tools/DrawLogo.java src/main/resources/logo.png docs/banner.png build/moddev/artifacts/minecraft-patched-26.2.0.95-merged.jar
  */
 public class DrawLogo {
     private static final String TEXTURES = "src/main/resources/assets/hammersenchantments/textures/item/";
