@@ -9,11 +9,11 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.zombie.Husk;
+import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -57,7 +57,6 @@ public final class ArmorEnchantmentTests {
         // Fake players cannot take real damage, so the damage and its event are simulated
         player.setHealth(player.getHealth() - amount);
         DamageContainer container = new DamageContainer(source, amount);
-        container.captureInflictedDamage();
         ArmorEffects.onDamaged(new LivingDamageEvent.Post(player, container));
     }
 
@@ -65,13 +64,13 @@ public final class ArmorEnchantmentTests {
         ServerPlayer player = fakePlayer(helper, 5, 1, 5);
         player.setItemSlot(EquipmentSlot.CHEST, enchanted(helper, Items.IRON_CHESTPLATE, ModEnchantments.LAST_STAND, 3));
         hurt(player, helper.getLevel().damageSources().generic(), 4.0F);
-        check(helper, !player.hasEffect(MobEffects.RESISTANCE), "Last Stand triggered at high health");
+        check(helper, !player.hasEffect(MobEffects.DAMAGE_RESISTANCE), "Last Stand triggered at high health");
         hurt(player, helper.getLevel().damageSources().generic(), 12.0F);
-        var effect = player.getEffect(MobEffects.RESISTANCE);
+        var effect = player.getEffect(MobEffects.DAMAGE_RESISTANCE);
         check(helper, effect != null && effect.getAmplifier() == 0 && effect.getDuration() > 100, "Last Stand III should give 8 s of Resistance I: " + effect);
-        player.removeEffect(MobEffects.RESISTANCE);
+        player.removeEffect(MobEffects.DAMAGE_RESISTANCE);
         hurt(player, helper.getLevel().damageSources().generic(), 1.0F);
-        check(helper, !player.hasEffect(MobEffects.RESISTANCE), "Last Stand ignored its cooldown");
+        check(helper, !player.hasEffect(MobEffects.DAMAGE_RESISTANCE), "Last Stand ignored its cooldown");
         helper.succeed();
     }
 
@@ -79,21 +78,21 @@ public final class ArmorEnchantmentTests {
         ServerPlayer player = fakePlayer(helper, 5, 1, 5);
         player.setItemSlot(EquipmentSlot.LEGS, enchanted(helper, Items.IRON_LEGGINGS, ModEnchantments.SECOND_WIND, 2));
         hurt(player, helper.getLevel().damageSources().generic(), 2.0F);
-        check(helper, !player.hasEffect(MobEffects.SPEED), "Second Wind triggered on a small hit");
+        check(helper, !player.hasEffect(MobEffects.MOVEMENT_SPEED), "Second Wind triggered on a small hit");
         hurt(player, helper.getLevel().damageSources().generic(), 5.0F);
-        var effect = player.getEffect(MobEffects.SPEED);
+        var effect = player.getEffect(MobEffects.MOVEMENT_SPEED);
         check(helper, effect != null && effect.getAmplifier() == 1, "Second Wind II should give Speed II: " + effect);
         helper.succeed();
     }
 
     static void moltenSkin(GameTestHelper helper) {
-        Husk attacker = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(3, 1, 5));
-        Husk victim = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(4, 1, 5));
+        Husk attacker = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(3, 1, 5));
+        Husk victim = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(4, 1, 5));
         victim.setItemSlot(EquipmentSlot.CHEST, enchanted(helper, Items.IRON_CHESTPLATE, ModEnchantments.MOLTEN_SKIN, 2));
         for (int i = 0; i < 20 && !attacker.isOnFire(); i++) {
             resetInvulnerability(victim);
             victim.setHealth(victim.getMaxHealth());
-            attacker.doHurtTarget(helper.getLevel(), victim);
+            attacker.doHurtTarget(victim);
         }
         check(helper, attacker.isOnFire(), "Molten Skin II never set the attacker on fire in 20 hits");
         helper.succeed();
@@ -102,7 +101,7 @@ public final class ArmorEnchantmentTests {
     private static float damageTaken(GameTestHelper helper, Husk husk, DamageSource source, float amount) {
         float before = husk.getHealth();
         resetInvulnerability(husk);
-        husk.hurtServer(helper.getLevel(), source, amount);
+        husk.hurt(source, amount);
         return before - husk.getHealth();
     }
 
@@ -115,8 +114,8 @@ public final class ArmorEnchantmentTests {
     }
 
     static void frostguard(GameTestHelper helper) {
-        Husk plain = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(2, 1, 5));
-        Husk guarded = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(8, 1, 5));
+        Husk plain = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(2, 1, 5));
+        Husk guarded = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(8, 1, 5));
         armor(plain, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS, helper, false);
         armor(guarded, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS, helper, true);
         float normal = damageTaken(helper, plain, helper.getLevel().damageSources().freeze(), 10.0F);
@@ -127,8 +126,8 @@ public final class ArmorEnchantmentTests {
     }
 
     static void cushioning(GameTestHelper helper) {
-        Husk plain = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(2, 1, 5));
-        Husk cushioned = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(8, 1, 5));
+        Husk plain = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(2, 1, 5));
+        Husk cushioned = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(8, 1, 5));
         plain.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.ELYTRA));
         cushioned.setItemSlot(EquipmentSlot.CHEST, enchanted(helper, Items.ELYTRA, ModEnchantments.CUSHIONING, 3));
         float normal = damageTaken(helper, plain, helper.getLevel().damageSources().flyIntoWall(), 10.0F);
@@ -204,8 +203,8 @@ public final class ArmorEnchantmentTests {
         ServerPlayer withBoots = fakePlayer(helper, 2.5, 2, 5.5);
         withBoots.setItemSlot(EquipmentSlot.FEET, enchanted(helper, Items.IRON_BOOTS, ModEnchantments.DELICATE_TOUCH, 1));
         ServerPlayer without = fakePlayer(helper, 8.5, 2, 5.5);
-        Blocks.FARMLAND.fallOn(helper.getLevel(), helper.getBlockState(careful), helper.absolutePos(careful), withBoots, 3.0D);
-        Blocks.FARMLAND.fallOn(helper.getLevel(), helper.getBlockState(clumsy), helper.absolutePos(clumsy), without, 3.0D);
+        Blocks.FARMLAND.fallOn(helper.getLevel(), helper.getBlockState(careful), helper.absolutePos(careful), withBoots, 3.0F);
+        Blocks.FARMLAND.fallOn(helper.getLevel(), helper.getBlockState(clumsy), helper.absolutePos(clumsy), without, 3.0F);
         check(helper, helper.getBlockState(careful).is(Blocks.FARMLAND), "Delicate Touch did not protect the farmland");
         check(helper, helper.getBlockState(clumsy).is(Blocks.DIRT), "Control: farmland should be trampled without the enchantment");
         helper.succeed();

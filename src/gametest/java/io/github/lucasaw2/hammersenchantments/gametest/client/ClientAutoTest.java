@@ -21,6 +21,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
@@ -94,7 +95,7 @@ public final class ClientAutoTest {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        if (!worldRequested && mc.gui.screen() instanceof TitleScreen) {
+        if (!worldRequested && mc.screen instanceof TitleScreen) {
             worldRequested = true;
             createWorld(mc);
             return;
@@ -108,8 +109,8 @@ public final class ClientAutoTest {
             mc.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
             plan();
         }
-        if (mc.gui.screen() instanceof net.minecraft.client.gui.screens.PauseScreen) {
-            mc.gui.setScreen(null);
+        if (mc.screen instanceof net.minecraft.client.gui.screens.PauseScreen) {
+            mc.setScreen(null);
         }
         probe(mc);
         if (ticksInWorld < 100) {
@@ -178,44 +179,42 @@ public final class ClientAutoTest {
     /** Clears chat and pop-ups, then takes the screenshot a few ticks later (clean pictures for CurseForge). */
     private static void shot(String name) {
         step("clean before " + name, 4, () -> {
-            Minecraft.getInstance().gui.hud.getChat().clearMessages(false);
-            Minecraft.getInstance().gui.toastManager().clear();
+            Minecraft.getInstance().gui.getChat().clearMessages(false);
+            Minecraft.getInstance().getToasts().clear();
         });
         step("screenshot " + name, 5, () -> screenshot(name));
     }
 
     private static void screenshot(String name) {
         Minecraft mc = Minecraft.getInstance();
-        Screenshot.grab(mc.gameDirectory, name + ".png", mc.gameRenderer.mainRenderTarget(), 1, message -> info("screenshot " + name + ".png"));
+        Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), message -> info("screenshot " + name + ".png"));
     }
 
     /** Average brightness (0-255) of the middle of the screen. */
     private static void measureBrightness(java.util.function.DoubleConsumer result) {
-        Screenshot.takeScreenshot(Minecraft.getInstance().gameRenderer.mainRenderTarget(), image -> {
-            try (NativeImage img = image) {
-                int w = img.getWidth();
-                int h = img.getHeight();
-                long sum = 0;
-                int count = 0;
-                for (int y = h / 4; y < h * 3 / 5; y += 2) {
-                    for (int x = w / 4; x < w * 3 / 4; x += 2) {
-                        int c = img.getPixel(x, y);
-                        sum += ((c >> 16) & 0xFF) + ((c >> 8) & 0xFF) + (c & 0xFF);
-                        count += 3;
-                    }
+        try (NativeImage img = Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget())) {
+            int w = img.getWidth();
+            int h = img.getHeight();
+            long sum = 0;
+            int count = 0;
+            for (int y = h / 4; y < h * 3 / 5; y += 2) {
+                for (int x = w / 4; x < w * 3 / 4; x += 2) {
+                    int c = img.getPixelRGBA(x, y); // ABGR: the three colour channels are summed, order does not matter
+                    sum += ((c >> 16) & 0xFF) + ((c >> 8) & 0xFF) + (c & 0xFF);
+                    count += 3;
                 }
-                result.accept(count == 0 ? 0 : (double) sum / count);
             }
-        });
+            result.accept(count == 0 ? 0 : (double) sum / count);
+        }
     }
 
     private static void createWorld(Minecraft mc) {
         String id = "autotest_" + System.currentTimeMillis();
-        LevelSettings settings = new LevelSettings(id, GameType.CREATIVE,
-                new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT);
+        LevelSettings settings = new LevelSettings(id, GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
+                new GameRules(), WorldDataConfiguration.DEFAULT);
         mc.createWorldOpenFlows().createFreshLevel(id, settings, new WorldOptions(12345L, false, false),
                 registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
-                mc.gui.screen());
+                mc.screen);
     }
 
     /** Things measured every tick while a step is running. */
@@ -302,10 +301,10 @@ public final class ClientAutoTest {
             var item = holder.value().definition().supportedItems().stream().findFirst().orElseThrow();
             String itemId = BuiltInRegistries.ITEM.getKey(item.value()).toString();
             int level = holder.value().getMaxLevel();
-            tested.add(key.identifier().getPath() + " " + level + " on " + itemId);
-            step("enchant " + key.identifier().getPath(), 3, () -> {
+            tested.add(key.location().getPath() + " " + level + " on " + itemId);
+            step("enchant " + key.location().getPath(), 3, () -> {
                 command("item replace entity @s weapon.mainhand with " + itemId);
-                command("enchant @s " + key.identifier() + " " + level);
+                command("enchant @s " + key.location() + " " + level);
             });
         }
         step("check enchant answers", 5, () -> {
@@ -456,7 +455,7 @@ public final class ClientAutoTest {
         step("hover hammer", 10, () -> hoverSlot(17));
         shot("06_creative_tab_hammer_tooltip_en");
         // English description of a few enchanted books (hotbar of the creative "Survival Inventory" tab)
-        step("inventory en", 10, () -> selectTab(BuiltInRegistries.CREATIVE_MODE_TAB.getValueOrThrow(CreativeModeTabs.INVENTORY), -1));
+        step("inventory en", 10, () -> selectTab(BuiltInRegistries.CREATIVE_MODE_TAB.getOrThrow(CreativeModeTabs.INVENTORY), -1));
         for (int i = 0; i < BOOKS.size(); i++) {
             int slot = i;
             step("hover book " + BOOKS.get(i), 3, () -> hoverHotbar(slot));
@@ -464,7 +463,7 @@ public final class ClientAutoTest {
         }
         step("switch to french", 400, () -> {
             Minecraft mc = Minecraft.getInstance();
-            mc.gui.setScreen(null);
+            mc.setScreen(null);
             mc.options.languageCode = "fr_fr";
             mc.getLanguageManager().setSelected("fr_fr");
             mc.reloadResourcePacks();
@@ -472,12 +471,12 @@ public final class ClientAutoTest {
         step("creative tab fr", 40, ClientAutoTest::openScreen);
         step("select tab fr", 10, () -> selectTab(HammersEnchantments.TAB.get(), 29));
         shot("07_onglet_creatif_tome_fr");
-        step("inventory fr", 10, () -> selectTab(BuiltInRegistries.CREATIVE_MODE_TAB.getValueOrThrow(CreativeModeTabs.INVENTORY), -1));
+        step("inventory fr", 10, () -> selectTab(BuiltInRegistries.CREATIVE_MODE_TAB.getOrThrow(CreativeModeTabs.INVENTORY), -1));
         shot("08_livre_description_fr");
 
         // Done
         step("finish", 40, () -> {
-            Minecraft.getInstance().gui.setScreen(null);
+            Minecraft.getInstance().setScreen(null);
             info(failures == 0 ? "ALL CHECKS PASSED" : failures + " CHECK(S) FAILED");
             REPORT.add("");
             REPORT.add("---- chat messages received ----");
@@ -513,11 +512,11 @@ public final class ClientAutoTest {
 
     private static void openScreen() {
         Minecraft mc = Minecraft.getInstance();
-        mc.gui.setScreen(new CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), true));
+        mc.setScreen(new CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), true));
     }
 
     private static void selectTab(CreativeModeTab tab, int hoverSlot) {
-        if (!(Minecraft.getInstance().gui.screen() instanceof CreativeModeInventoryScreen screen)) {
+        if (!(Minecraft.getInstance().screen instanceof CreativeModeInventoryScreen screen)) {
             fail("creative screen is not open");
             return;
         }

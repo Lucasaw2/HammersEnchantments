@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Generates data/hammersenchantments/enchantment/*.json and the related tags.
 # Minecraft 1.21.1 format (branch mc/1.21.1): loot conditions use "condition", entity predicates use
-# plain keys ("flags", "location"...), attribute ids start with "generic.".
+# plain keys ("flags", "location"...), attribute ids start with "generic.",
+# damage type tags in predicates have no "#".
 # Run from the repository root:  bash tools/gen_enchantments.sh
 # Balance lives here: edit, re-run, commit the generated JSON.
 set -euo pipefail
@@ -73,9 +74,9 @@ ench second_wind  2 2 4 10 20 60 20 "#minecraft:enchantable/leg_armor" '["legs"]
 ench molten_skin  2 1 8 10 20 60 20 "#minecraft:enchantable/chest_armor" '["chest"]' "$(ex molten_skin)" \
   "{\"minecraft:post_attack\": [{\"enchanted\": \"victim\", \"affected\": \"attacker\", \"effect\": {\"type\": \"minecraft:ignite\", \"duration\": $(lin 3 1)}, \"requirements\": {\"condition\": \"minecraft:all_of\", \"terms\": [{\"condition\": \"minecraft:damage_source_properties\", \"predicate\": {\"is_direct\": true}}, {\"condition\": \"minecraft:random_chance\", \"chance\": {\"type\": \"minecraft:enchantment_level\", \"amount\": $(lin 0.15 0.15)}}]}}]}"
 ench frostguard   2 2 2  5 10 25 10 "#minecraft:enchantable/armor" '["armor"]' "" \
-  "{\"minecraft:damage_protection\": [{\"effect\": {\"type\": \"minecraft:add\", \"value\": $(lin 4 4)}, \"requirements\": {\"condition\": \"minecraft:damage_source_properties\", \"predicate\": {\"tags\": [{\"id\": \"#minecraft:is_freezing\", \"expected\": true}, {\"id\": \"#minecraft:bypasses_invulnerability\", \"expected\": false}]}}}]}"
+  "{\"minecraft:damage_protection\": [{\"effect\": {\"type\": \"minecraft:add\", \"value\": $(lin 4 4)}, \"requirements\": {\"condition\": \"minecraft:damage_source_properties\", \"predicate\": {\"tags\": [{\"id\": \"minecraft:is_freezing\", \"expected\": true}, {\"id\": \"minecraft:bypasses_invulnerability\", \"expected\": false}]}}}]}"
 ench cushioning   3 2 2  5 10 25 10 "#hammersenchantments:enchantable/elytra" '["chest"]' "" \
-  "{\"minecraft:damage_protection\": [{\"effect\": {\"type\": \"minecraft:add\", \"value\": $(lin 5 5)}, \"requirements\": {\"condition\": \"minecraft:damage_source_properties\", \"predicate\": {\"tags\": [{\"id\": \"#hammersenchantments:elytra_impact\", \"expected\": true}, {\"id\": \"#minecraft:bypasses_invulnerability\", \"expected\": false}]}}}]}"
+  "{\"minecraft:damage_protection\": [{\"effect\": {\"type\": \"minecraft:add\", \"value\": $(lin 5 5)}, \"requirements\": {\"condition\": \"minecraft:damage_source_properties\", \"predicate\": {\"tags\": [{\"id\": \"hammersenchantments:elytra_impact\", \"expected\": true}, {\"id\": \"minecraft:bypasses_invulnerability\", \"expected\": false}]}}}]}"
 ench steadfast    3 2 2  5 10 25 10 "#minecraft:enchantable/leg_armor" '["legs"]' "" \
   "{\"minecraft:attributes\": [{\"id\": \"hammersenchantments:enchantment.steadfast\", \"attribute\": \"minecraft:generic.knockback_resistance\", \"amount\": $(lin 0.1 0.1), \"operation\": \"add_value\"}]}"
 ench vitality     2 1 8 25 15 75 15 "#minecraft:enchantable/chest_armor" '["chest"]' "" \

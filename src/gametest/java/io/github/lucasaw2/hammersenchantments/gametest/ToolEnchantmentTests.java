@@ -7,7 +7,7 @@ import io.github.lucasaw2.hammersenchantments.hammer.HammerItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -60,7 +60,7 @@ public final class ToolEnchantmentTests {
         }
         check(helper, helper.getBlockState(alone).is(Blocks.IRON_ORE), "A disconnected ore was mined");
         int rawIron = 0;
-        for (ItemEntity item : helper.getEntities(EntityTypes.ITEM, CENTER, 1.5D)) {
+        for (ItemEntity item : helper.getEntities(EntityType.ITEM, CENTER, 1.5D)) {
             if (item.getItem().is(Items.RAW_IRON)) {
                 rawIron += item.getItem().getCount();
             }
@@ -242,7 +242,7 @@ public final class ToolEnchantmentTests {
             player.gameMode.destroyBlock(helper.absolutePos(pos));
         }
         int bonus = 0;
-        for (ItemEntity item : helper.getEntities(EntityTypes.ITEM)) {
+        for (ItemEntity item : entities(helper, EntityType.ITEM)) {
             if (!item.getItem().is(Items.DIRT)) {
                 bonus += item.getItem().getCount();
             }

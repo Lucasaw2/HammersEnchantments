@@ -34,7 +34,7 @@ public final class EnchantmentGameTests {
             if (registry.get(key).isPresent()) {
                 found++;
             } else {
-                missing.add(key.identifier().getPath());
+                missing.add(key.location().getPath());
             }
         }
         HammersEnchantments.LOGGER.info("[GameTest] {} enchantments loaded, missing: {}", found, missing);

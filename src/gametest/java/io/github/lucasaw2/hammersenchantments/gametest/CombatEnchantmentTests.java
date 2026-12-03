@@ -8,15 +8,14 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
-import net.minecraft.world.entity.animal.golem.IronGolem;
-import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.zombie.Husk;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import net.minecraft.world.entity.projectile.arrow.Arrow;
+import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -109,9 +108,9 @@ public final class CombatEnchantmentTests {
         ServerPlayer player = fakePlayer(helper, 5, 1, 5);
         ItemStack weapon = sword(helper, ModEnchantments.FROSTBITE, 2);
         melee(player, target, weapon);
-        check(helper, !target.hasEffect(MobEffects.SLOWNESS), "Frostbite should need two hits in a row");
+        check(helper, !target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Frostbite should need two hits in a row");
         melee(player, target, weapon);
-        var effect = target.getEffect(MobEffects.SLOWNESS);
+        var effect = target.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
         check(helper, effect != null && effect.getAmplifier() == 1, "Frostbite II should give Slowness II on the second hit");
         helper.succeed();
     }
@@ -120,20 +119,19 @@ public final class CombatEnchantmentTests {
         IronGolem target = golem(helper, 5, 8);
         ServerPlayer player = fakePlayer(helper, 5, 1, 5);
         melee(player, target, sword(helper, ModEnchantments.STAGGER, 1));
-        check(helper, target.hasEffect(MobEffects.SLOWNESS) && target.hasEffect(MobEffects.MINING_FATIGUE), "Stagger did not slow the target");
+        check(helper, target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && target.hasEffect(MobEffects.DIG_SLOWDOWN), "Stagger did not slow the target");
         helper.succeed();
     }
 
     static void retaliation(GameTestHelper helper) {
         IronGolem plain = golem(helper, 1, 8);
         IronGolem target = golem(helper, 8, 8);
-        Husk attacker = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(5, 1, 2));
+        Husk attacker = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 1, 2));
         ServerPlayer player = fakePlayer(helper, 5, 1, 4);
         ItemStack weapon = sword(helper, ModEnchantments.RETALIATION, 3);
         float normal = melee(player, plain, weapon);
         player.setItemInHand(InteractionHand.MAIN_HAND, weapon);
         DamageContainer hit = new DamageContainer(helper.getLevel().damageSources().mobAttack(attacker), 3.0F);
-        hit.captureInflictedDamage();
         CombatEffects.onDamageDealt(new LivingDamageEvent.Post(player, hit));
         float boosted = melee(player, target, weapon);
         check(helper, boosted >= normal + 4.0F, "Retaliation III should add 4.5 damage: " + normal + " -> " + boosted);
@@ -143,19 +141,19 @@ public final class CombatEnchantmentTests {
     static void counterguard(GameTestHelper helper) {
         IronGolem plain = golem(helper, 1, 8);
         IronGolem target = golem(helper, 8, 8);
-        Husk attacker = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(5, 1, 2));
+        Husk attacker = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 1, 2));
         ServerPlayer player = fakePlayer(helper, 5, 1, 4);
         player.setItemInHand(InteractionHand.OFF_HAND, enchanted(helper, Items.SHIELD, ModEnchantments.COUNTERGUARD, 2));
         float normal = melee(player, plain, new ItemStack(Items.DIAMOND_SWORD));
         CombatEffects.onShieldBlock(new LivingShieldBlockEvent(player,
-                new DamageContainer(helper.getLevel().damageSources().mobAttack(attacker), 3.0F), 3.0F, true));
+                new DamageContainer(helper.getLevel().damageSources().mobAttack(attacker), 3.0F), true));
         float boosted = melee(player, target, new ItemStack(Items.DIAMOND_SWORD));
         check(helper, boosted >= normal + 3.5F, "Counterguard II should add 4 damage: " + normal + " -> " + boosted);
         helper.succeed();
     }
 
     static void reaper(GameTestHelper helper) {
-        Husk husk = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(5, 1, 8));
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 1, 8));
         husk.setHealth(1);
         ServerPlayer player = fakePlayer(helper, 5, 1, 6);
         ItemStack weapon = sword(helper, ModEnchantments.REAPER, 3);
@@ -168,7 +166,7 @@ public final class CombatEnchantmentTests {
 
     /** A husk gives 5 XP; with Looting III (+45 %) it gives 7.25 on average (7 or 8). */
     static void lootingXp(GameTestHelper helper) {
-        Husk husk = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(5, 1, 8));
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 1, 8));
         ServerPlayer plain = fakePlayer(helper, 5, 1, 4);
         ServerPlayer looter = fakePlayer(helper, 5, 1, 4);
         plain.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_SWORD));
@@ -187,7 +185,7 @@ public final class CombatEnchantmentTests {
 
     private static int xpNear(GameTestHelper helper, BlockPos pos) {
         int total = 0;
-        for (ExperienceOrb orb : helper.getEntities(EntityTypes.EXPERIENCE_ORB, pos, 3.0D)) {
+        for (ExperienceOrb orb : helper.getEntities(EntityType.EXPERIENCE_ORB, pos, 3.0D)) {
             try {
                 total += orb.getValue() * TestKit.field(ExperienceOrb.class, "count").getInt(orb);
             } catch (IllegalAccessException e) {
@@ -198,6 +196,8 @@ public final class CombatEnchantmentTests {
     }
 
     static void undertow(GameTestHelper helper) {
+        // Golems fall to y = 0 (the floor of the 1.21.1 test area): the water must be at their feet
+        helper.setBlock(new BlockPos(5, 0, 8), Blocks.WATER);
         helper.setBlock(new BlockPos(5, 1, 8), Blocks.WATER);
         IronGolem wet = golem(helper, 5, 8);
         IronGolem dry = golem(helper, 1, 8);
@@ -206,9 +206,9 @@ public final class CombatEnchantmentTests {
         helper.startSequence().thenIdle(3).thenExecute(() -> {
             melee(player, wet, trident.copy());
             melee(player, dry, trident.copy());
-            var effect = wet.getEffect(MobEffects.SLOWNESS);
+            var effect = wet.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
             check(helper, effect != null && effect.getAmplifier() == 1, "Undertow II should give Slowness II to a target in water");
-            check(helper, !dry.hasEffect(MobEffects.SLOWNESS), "Undertow slowed a dry target (no rain)");
+            check(helper, !dry.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Undertow slowed a dry target (no rain)");
         }).thenSucceed();
     }
 
@@ -226,7 +226,7 @@ public final class CombatEnchantmentTests {
         IronGolem target = golem(helper, 5, 8);
         ServerPlayer player = fakePlayer(helper, 5, 1, 3);
         shootDown(helper, player, target, enchanted(helper, Items.BOW, ModEnchantments.FROSTSHOT, 1));
-        helper.succeedWhen(() -> check(helper, target.hasEffect(MobEffects.SLOWNESS), "Not slowed yet"));
+        helper.succeedWhen(() -> check(helper, target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Not slowed yet"));
     }
 
     static void longshot(GameTestHelper helper) {
@@ -269,12 +269,12 @@ public final class CombatEnchantmentTests {
         ServerPlayer player = fakePlayer(helper, 5, 1, 0);
         ItemStack bow = enchanted(helper, Items.BOW, ModEnchantments.SALVAGE, 3);
         for (int i = 0; i < 10; i++) {
-            Pig pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1 + (i % 5) * 2, 1, 3 + (i / 5) * 4));
+            Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1 + (i % 5) * 2, 1, 3 + (i / 5) * 4));
             shootDown(helper, player, pig, bow);
         }
         helper.runAfterDelay(20, () -> {
             int arrows = 0;
-            for (ItemEntity item : helper.getEntities(EntityTypes.ITEM)) {
+            for (ItemEntity item : entities(helper, EntityType.ITEM)) {
                 if (item.getItem().is(Items.ARROW)) {
                     arrows += item.getItem().getCount();
                 }

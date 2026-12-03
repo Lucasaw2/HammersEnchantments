@@ -5,17 +5,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -23,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.golem.IronGolem;
+import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -33,6 +31,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.lang.reflect.Field;
+import java.util.List;
 import java.util.UUID;
 
 /** Small helpers shared by all GameTests. Coordinates are relative to the 11x11x11 test arena. */
@@ -43,18 +42,10 @@ public final class TestKit {
     private static final Field ORB_COUNT = field(ExperienceOrb.class, "count");
     private static final Field ATTACK_STRENGTH = field(LivingEntity.class, "attackStrengthTicker");
     static final Field STUCK_SPEED = field(Entity.class, "stuckSpeedMultiplier");
-    private static final Field INVULNERABLE_TIME = field(Entity.class, "invulnerableTime");
 
     /** Removes the short invulnerability after a hit, so the next hit always counts. */
     public static void resetInvulnerability(Entity entity) {
-        try {
-            INVULNERABLE_TIME.setInt(entity, 0);
-            if (entity instanceof LivingEntity living) {
-                living.damageCooldownTime = 0;
-            }
-        } catch (IllegalAccessException e) {
-            throw new IllegalStateException(e);
-        }
+        entity.invulnerableTime = 0;
     }
 
     static Field field(Class<?> owner, String name) {
@@ -97,9 +88,12 @@ public final class TestKit {
         return found;
     }
 
-    /** A survival player holding `tool`, standing north of CENTER and looking straight at it. */
+    /**
+     * A survival player holding `tool`, standing north of CENTER and looking straight at it.
+     * (The 1.21.1 mock server player always counts as creative, so a NeoForge fake player is used instead.)
+     */
     public static ServerPlayer playerLookingAtCenter(GameTestHelper helper, ItemStack tool) {
-        ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
+        ServerPlayer player = fakePlayer(helper, 0, 0, 0);
         Vec3 target = Vec3.atCenterOf(helper.absolutePos(CENTER));
         double feetY = target.y - player.getEyeHeight();
         player.setPos(target.x, feetY, target.z - 4.0D);
@@ -115,9 +109,17 @@ public final class TestKit {
         return player.gameMode.destroyBlock(helper.absolutePos(CENTER));
     }
 
+    /**
+     * Every living entity of this type in the test area, floor included.
+     * (In 1.21.1 the test bounds start at y = 1, but mobs and dropped items end up on the floor at y = 0.)
+     */
+    public static <T extends Entity> List<T> entities(GameTestHelper helper, EntityType<T> type) {
+        return helper.getLevel().getEntities(type, helper.getBounds().expandTowards(0.0D, -1.0D, 0.0D), Entity::isAlive);
+    }
+
     public static int totalXp(GameTestHelper helper) {
         int total = 0;
-        for (ExperienceOrb orb : helper.getEntities(EntityTypes.EXPERIENCE_ORB)) {
+        for (ExperienceOrb orb : entities(helper, EntityType.EXPERIENCE_ORB)) {
             try {
                 total += orb.getValue() * ORB_COUNT.getInt(orb);
             } catch (IllegalAccessException e) {
@@ -129,7 +131,7 @@ public final class TestKit {
 
     public static int countDrops(GameTestHelper helper, Item item) {
         int total = 0;
-        for (ItemEntity entity : helper.getEntities(EntityTypes.ITEM)) {
+        for (ItemEntity entity : entities(helper, EntityType.ITEM)) {
             if (entity.getItem().is(item)) {
                 total += entity.getItem().getCount();
             }
@@ -184,12 +186,10 @@ public final class TestKit {
     }
 
     public static IronGolem golem(GameTestHelper helper, int x, int z) {
-        return helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, new BlockPos(x, 1, z));
+        return helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(x, 1, z));
     }
 
     public static void check(GameTestHelper helper, boolean condition, String message) {
-        if (!condition) {
-            throw helper.assertionException(Component.literal(message));
-        }
+        helper.assertTrue(condition, message);
     }
 }
