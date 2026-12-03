@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "a": "minecraft:netherite_block",
-    "b": "minecraft:stick",
-    "c": "hammersenchantments:destructor_core"
+    "a": {"item": "minecraft:netherite_block"},
+    "b": {"item": "minecraft:stick"},
+    "c": {"item": "hammersenchantments:destructor_core"}
   },
   "pattern": [
     "aca",

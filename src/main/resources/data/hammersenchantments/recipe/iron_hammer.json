@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "a": "minecraft:iron_ingot",
-    "b": "minecraft:stick"
+    "a": {"item": "minecraft:iron_ingot"},
+    "b": {"item": "minecraft:stick"}
   },
   "pattern": [
     "aba",

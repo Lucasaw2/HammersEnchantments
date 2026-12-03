@@ -1,15 +1,11 @@
 package io.github.lucasaw2.hammersenchantments.recipe;
 
 import com.mojang.datafixers.util.Pair;
-import com.mojang.serialization.MapCodec;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.Repairable;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -22,13 +18,8 @@ import io.github.lucasaw2.hammersenchantments.ModConfigs;
  * I'm not sure if there would have been a better way of doing this.
  */
 public class RepairRecipe extends CustomRecipe {
-    public static final RepairRecipe INSTANCE = new RepairRecipe();
-
-    public static final MapCodec<RepairRecipe> CODEC = MapCodec.unit(() -> INSTANCE);
-    public static final StreamCodec<RegistryFriendlyByteBuf, RepairRecipe> STREAM_CODEC = StreamCodec.unit(INSTANCE);
-
-    public RepairRecipe() {
-        super();
+    public RepairRecipe(CraftingBookCategory category) {
+        super(category);
     }
 
     @Override
@@ -71,7 +62,7 @@ public class RepairRecipe extends CustomRecipe {
     }
 
     @Override
-    public @NotNull ItemStack assemble(CraftingInput recipeInput) {
+    public @NotNull ItemStack assemble(CraftingInput recipeInput, HolderLookup.Provider registries) {
         var repairTargets = getRepairTargets(recipeInput);
 
         // This shouldn't be possible, but just in case
@@ -106,7 +97,12 @@ public class RepairRecipe extends CustomRecipe {
     }
 
     @Override
-    public @NotNull RecipeSerializer<RepairRecipe> getSerializer() {
+    public boolean canCraftInDimensions(int width, int height) {
+        return width * height >= 2;
+    }
+
+    @Override
+    public @NotNull RecipeSerializer<?> getSerializer() {
         return HammerRecipes.REPAIR_RECIPE_SERIALIZER.get();
     }
 
@@ -136,9 +132,9 @@ public class RepairRecipe extends CustomRecipe {
             return null;
         }
 
-        // Get the repair material
-        Repairable repairable = hammer.get(DataComponents.REPAIRABLE);
-        if (repairable == null) {
+        // Get the repair material (the hammer's tier repair ingredient)
+        Ingredient repairable = ((HammerItem) hammer.getItem()).getTier().getRepairIngredient();
+        if (repairable.isEmpty()) {
             return null;
         }
 
@@ -152,7 +148,7 @@ public class RepairRecipe extends CustomRecipe {
                 continue;
             }
 
-            if (repairable.isValidRepairItem(stack)) {
+            if (repairable.test(stack)) {
                 if (availableRepairItem != null) {
                     tooManyItems = true;
                     break;
@@ -170,11 +166,6 @@ public class RepairRecipe extends CustomRecipe {
     }
 
     private static boolean isRepairItem(ItemStack stack, ItemStack testStack) {
-        Repairable repairable = stack.get(DataComponents.REPAIRABLE);
-        if (repairable == null) {
-            return false;
-        }
-
-        return repairable.isValidRepairItem(testStack);
+        return stack.getItem() instanceof HammerItem hammer && hammer.getTier().getRepairIngredient().test(testStack);
     }
 }

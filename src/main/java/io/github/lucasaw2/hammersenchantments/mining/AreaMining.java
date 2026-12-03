@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
@@ -59,7 +59,7 @@ public final class AreaMining {
             return 0;
         }
 
-        ServerLevel level = player.level();
+        ServerLevel level = player.serverLevel();
         ItemStack tool = player.getMainHandItem();
         ACTIVE.put(player.getUUID(), new Context(player, origin.immutable(), kind, gatherDrops));
         int broken = 0;

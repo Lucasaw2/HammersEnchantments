@@ -50,7 +50,7 @@ public final class VeinMiner {
         if (state.isAir() || state.is(VEIN_BLACKLIST)) {
             return false;
         }
-        if (state.is(Tags.BlockItems.ORES.block()) || state.is(VEIN_MINEABLE)) {
+        if (state.is(Tags.Blocks.ORES) || state.is(VEIN_MINEABLE)) {
             return true;
         }
         return ModConfigs.get(ModConfigs.VEIN_MINER_NAME_DETECTION)

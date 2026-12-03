@@ -28,7 +28,7 @@ public final class MiningHooks {
             return; // one of our own extra blocks: never chain
         }
 
-        ServerLevel level = player.level();
+        ServerLevel level = player.serverLevel();
         BlockState state = level.getBlockState(pos);
         ItemStack tool = player.getMainHandItem();
 

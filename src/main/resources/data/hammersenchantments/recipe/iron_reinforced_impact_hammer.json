@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "a": "minecraft:iron_block",
-    "b": "minecraft:stick",
-    "c": "hammersenchantments:reinforced_impact_core"
+    "a": {"item": "minecraft:iron_block"},
+    "b": {"item": "minecraft:stick"},
+    "c": {"item": "hammersenchantments:reinforced_impact_core"}
   },
   "pattern": [
     "aca",

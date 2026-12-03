@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Generates data/hammersenchantments/enchantment/*.json and the related tags.
+# Minecraft 1.21.1 format (branch mc/1.21.1): loot conditions use "condition", entity predicates use
+# plain keys ("flags", "location"...), attribute ids start with "generic.".
 # Run from the repository root:  bash tools/gen_enchantments.sh
 # Balance lives here: edit, re-run, commit the generated JSON.
 set -euo pipefail
@@ -38,14 +40,14 @@ HAND='["hand"]'
 NONE='{}'
 SHARP='#minecraft:enchantable/sharp_weapon'
 RANGED='#hammersenchantments:enchantable/ranged'
-ARROW_REQ='{"type": "minecraft:entity_properties", "entity": "direct_attacker", "predicate": {"minecraft:entity_type": "#minecraft:arrows"}}'
+ARROW_REQ='{"condition": "minecraft:entity_properties", "entity": "direct_attacker", "predicate": {"type": "#minecraft:arrows"}}'
 
 slowness() { # <duration base> <duration per level> <amplifier base> <amplifier per level>
   echo "{\"type\": \"minecraft:apply_mob_effect\", \"to_apply\": \"minecraft:slowness\", \"min_duration\": $(lin $1 $2), \"max_duration\": $(lin $1 $2), \"min_amplifier\": $(lin $3 $4), \"max_amplifier\": $(lin $3 $4)}"
 }
 
 # ---------------------------------------------------------------- Melee (Java effects)
-ench vampirism    3 1 8 25 10 75 10 "$SHARP" "$MAIN" "$(primary '#minecraft:enchantable/melee_weapon')" "$NONE"
+ench vampirism    3 1 8 25 10 75 10 "$SHARP" "$MAIN" "$(primary '#minecraft:enchantable/sword')" "$NONE"
 ench executioner  3 2 4  5  9 55  9 "$SHARP" "$MAIN" "$(ex melee_style)" "$NONE"
 ench frostbite    2 2 4 10 20 60 20 "$SHARP" "$MAIN" "$(ex frostbite)" "$NONE"
 ench momentum     3 2 4  5  9 55  9 "$SHARP" "$MAIN" "$(ex melee_style)" "$NONE"
@@ -69,19 +71,19 @@ ench steady_aim   3 2 2  5 10 35 10 "#minecraft:enchantable/crossbow" "$MAIN" ""
 ench last_stand   3 1 8 25 10 75 10 "#minecraft:enchantable/chest_armor" '["chest"]' "" "$NONE"
 ench second_wind  2 2 4 10 20 60 20 "#minecraft:enchantable/leg_armor" '["legs"]' "" "$NONE"
 ench molten_skin  2 1 8 10 20 60 20 "#minecraft:enchantable/chest_armor" '["chest"]' "$(ex molten_skin)" \
-  "{\"minecraft:post_attack\": [{\"enchanted\": \"victim\", \"affected\": \"attacker\", \"effect\": {\"type\": \"minecraft:ignite\", \"duration\": $(lin 3 1)}, \"requirements\": {\"type\": \"minecraft:all_of\", \"terms\": [{\"type\": \"minecraft:damage_source_properties\", \"predicate\": {\"is_direct\": true}}, {\"type\": \"minecraft:random_chance\", \"chance\": {\"type\": \"minecraft:enchantment_level\", \"amount\": $(lin 0.15 0.15)}}]}}]}"
+  "{\"minecraft:post_attack\": [{\"enchanted\": \"victim\", \"affected\": \"attacker\", \"effect\": {\"type\": \"minecraft:ignite\", \"duration\": $(lin 3 1)}, \"requirements\": {\"condition\": \"minecraft:all_of\", \"terms\": [{\"condition\": \"minecraft:damage_source_properties\", \"predicate\": {\"is_direct\": true}}, {\"condition\": \"minecraft:random_chance\", \"chance\": {\"type\": \"minecraft:enchantment_level\", \"amount\": $(lin 0.15 0.15)}}]}}]}"
 ench frostguard   2 2 2  5 10 25 10 "#minecraft:enchantable/armor" '["armor"]' "" \
-  "{\"minecraft:damage_protection\": [{\"effect\": {\"type\": \"minecraft:add\", \"value\": $(lin 4 4)}, \"requirements\": {\"type\": \"minecraft:damage_source_properties\", \"predicate\": {\"tags\": [{\"id\": \"#minecraft:is_freezing\", \"expected\": true}, {\"id\": \"#minecraft:bypasses_invulnerability\", \"expected\": false}]}}}]}"
+  "{\"minecraft:damage_protection\": [{\"effect\": {\"type\": \"minecraft:add\", \"value\": $(lin 4 4)}, \"requirements\": {\"condition\": \"minecraft:damage_source_properties\", \"predicate\": {\"tags\": [{\"id\": \"#minecraft:is_freezing\", \"expected\": true}, {\"id\": \"#minecraft:bypasses_invulnerability\", \"expected\": false}]}}}]}"
 ench cushioning   3 2 2  5 10 25 10 "#hammersenchantments:enchantable/elytra" '["chest"]' "" \
-  "{\"minecraft:damage_protection\": [{\"effect\": {\"type\": \"minecraft:add\", \"value\": $(lin 5 5)}, \"requirements\": {\"type\": \"minecraft:damage_source_properties\", \"predicate\": {\"tags\": [{\"id\": \"#hammersenchantments:elytra_impact\", \"expected\": true}, {\"id\": \"#minecraft:bypasses_invulnerability\", \"expected\": false}]}}}]}"
+  "{\"minecraft:damage_protection\": [{\"effect\": {\"type\": \"minecraft:add\", \"value\": $(lin 5 5)}, \"requirements\": {\"condition\": \"minecraft:damage_source_properties\", \"predicate\": {\"tags\": [{\"id\": \"#hammersenchantments:elytra_impact\", \"expected\": true}, {\"id\": \"#minecraft:bypasses_invulnerability\", \"expected\": false}]}}}]}"
 ench steadfast    3 2 2  5 10 25 10 "#minecraft:enchantable/leg_armor" '["legs"]' "" \
-  "{\"minecraft:attributes\": [{\"id\": \"hammersenchantments:enchantment.steadfast\", \"attribute\": \"minecraft:knockback_resistance\", \"amount\": $(lin 0.1 0.1), \"operation\": \"add_value\"}]}"
+  "{\"minecraft:attributes\": [{\"id\": \"hammersenchantments:enchantment.steadfast\", \"attribute\": \"minecraft:generic.knockback_resistance\", \"amount\": $(lin 0.1 0.1), \"operation\": \"add_value\"}]}"
 ench vitality     2 1 8 25 15 75 15 "#minecraft:enchantable/chest_armor" '["chest"]' "" \
-  "{\"minecraft:attributes\": [{\"id\": \"hammersenchantments:enchantment.vitality\", \"attribute\": \"minecraft:max_health\", \"amount\": $(lin 2 2), \"operation\": \"add_value\"}]}"
+  "{\"minecraft:attributes\": [{\"id\": \"hammersenchantments:enchantment.vitality\", \"attribute\": \"minecraft:generic.max_health\", \"amount\": $(lin 2 2), \"operation\": \"add_value\"}]}"
 ench recovery     3 1 4 15 10 65 10 "#minecraft:enchantable/head_armor" '["head"]' "" "$NONE"
 ench featherstep  3 2 2  5 10 25 10 "#minecraft:enchantable/foot_armor" '["feet"]' "" "$NONE"
 ench surefooted   2 2 2  5 10 25 10 "#minecraft:enchantable/foot_armor" '["feet"]' "" \
-  "{\"minecraft:location_changed\": [{\"effect\": {\"type\": \"minecraft:attribute\", \"id\": \"hammersenchantments:enchantment.surefooted\", \"attribute\": \"minecraft:movement_efficiency\", \"amount\": $(lin 0.35 0.35), \"operation\": \"add_value\"}, \"requirements\": {\"type\": \"minecraft:entity_properties\", \"entity\": \"this\", \"predicate\": {\"minecraft:movement_affected_by\": {\"block\": {\"blocks\": \"minecraft:honey_block\"}}}}}]}"
+  "{\"minecraft:location_changed\": [{\"effect\": {\"type\": \"minecraft:attribute\", \"id\": \"hammersenchantments:enchantment.surefooted\", \"attribute\": \"minecraft:generic.movement_efficiency\", \"amount\": $(lin 0.35 0.35), \"operation\": \"add_value\"}, \"requirements\": {\"condition\": \"minecraft:entity_properties\", \"entity\": \"this\", \"predicate\": {\"movement_affected_by\": {\"block\": {\"blocks\": \"minecraft:honey_block\"}}}}}]}"
 
 # ---------------------------------------------------------------- Tools
 ench vein_miner        3 1 8 15 10 65 10 "#minecraft:pickaxes" "$MAIN" "" "$NONE"
@@ -97,7 +99,7 @@ ench endurance         3 2 2  5  8 55  8 "#minecraft:enchantable/mining" "$MAIN"
 
 # ---------------------------------------------------------------- Movement
 ench trailblazer  3 2 2 10 10 25 10 "#minecraft:enchantable/foot_armor" '["feet"]' "" \
-  "{\"minecraft:location_changed\": [{\"effect\": {\"type\": \"minecraft:attribute\", \"id\": \"hammersenchantments:enchantment.trailblazer\", \"attribute\": \"minecraft:movement_speed\", \"amount\": $(lin 0.03 0.03), \"operation\": \"add_multiplied_base\"}, \"requirements\": {\"type\": \"minecraft:all_of\", \"terms\": [{\"type\": \"minecraft:entity_properties\", \"entity\": \"this\", \"predicate\": {\"minecraft:flags\": {\"is_sprinting\": true, \"is_flying\": false, \"is_swimming\": false}}}, {\"type\": \"minecraft:inverted\", \"term\": {\"type\": \"minecraft:entity_properties\", \"entity\": \"this\", \"predicate\": {\"minecraft:vehicle\": {}}}}]}}]}"
+  "{\"minecraft:location_changed\": [{\"effect\": {\"type\": \"minecraft:attribute\", \"id\": \"hammersenchantments:enchantment.trailblazer\", \"attribute\": \"minecraft:generic.movement_speed\", \"amount\": $(lin 0.03 0.03), \"operation\": \"add_multiplied_base\"}, \"requirements\": {\"condition\": \"minecraft:all_of\", \"terms\": [{\"condition\": \"minecraft:entity_properties\", \"entity\": \"this\", \"predicate\": {\"flags\": {\"is_sprinting\": true, \"is_flying\": false, \"is_swimming\": false}}}, {\"condition\": \"minecraft:inverted\", \"term\": {\"condition\": \"minecraft:entity_properties\", \"entity\": \"this\", \"predicate\": {\"vehicle\": {}}}}]}}]}"
 ench wall_grip    2 2 2 10 10 25 10 "#minecraft:enchantable/foot_armor" '["feet"]' "" "$NONE"
 ench nightwalker  1 1 8 30  0 80  0 "#minecraft:enchantable/head_armor" '["head"]' "" "$NONE"
 ench glider       3 1 4 10 10 40 10 "#hammersenchantments:enchantable/elytra" '["chest"]' "" "$NONE"
@@ -105,7 +107,7 @@ ench glider       3 1 4 10 10 40 10 "#hammersenchantments:enchantable/elytra" '[
 # ---------------------------------------------------------------- Shield & trident
 ench counterguard 2 2 4 10 20 60 20 "#hammersenchantments:enchantable/shield" "$HAND" "" "$NONE"
 ench undertow     3 2 4  5 10 35 10 "#minecraft:enchantable/trident" "$MAIN" "" \
-  "{\"minecraft:post_attack\": [{\"enchanted\": \"attacker\", \"affected\": \"victim\", \"effect\": $(slowness 2 1 0 1), \"requirements\": {\"type\": \"minecraft:any_of\", \"terms\": [{\"type\": \"minecraft:entity_properties\", \"entity\": \"this\", \"predicate\": {\"minecraft:flags\": {\"is_in_water\": true}}}, {\"type\": \"minecraft:all_of\", \"terms\": [{\"type\": \"minecraft:weather_check\", \"raining\": true}, {\"type\": \"minecraft:entity_properties\", \"entity\": \"this\", \"predicate\": {\"minecraft:location\": {\"can_see_sky\": true}}}]}]}}]}"
+  "{\"minecraft:post_attack\": [{\"enchanted\": \"attacker\", \"affected\": \"victim\", \"effect\": $(slowness 2 1 0 1), \"requirements\": {\"condition\": \"minecraft:any_of\", \"terms\": [{\"condition\": \"minecraft:entity_properties\", \"entity\": \"this\", \"predicate\": {\"location\": {\"fluid\": {\"fluids\": \"#minecraft:water\"}}}}, {\"condition\": \"minecraft:all_of\", \"terms\": [{\"condition\": \"minecraft:weather_check\", \"raining\": true}, {\"condition\": \"minecraft:entity_properties\", \"entity\": \"this\", \"predicate\": {\"location\": {\"can_see_sky\": true}}}]}]}}]}"
 
 # ---------------------------------------------------------------- Hammers only
 ench crushing  1 2 2 10 0 40 0 "#hammersenchantments:hammer" "$MAIN" "$(ex crushing)" "$NONE"

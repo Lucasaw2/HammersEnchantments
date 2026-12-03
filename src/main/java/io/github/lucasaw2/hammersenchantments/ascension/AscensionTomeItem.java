@@ -7,10 +7,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.enchantment.Enchantment;
 
-import java.util.function.Consumer;
+import java.util.List;
 
 /** The Ascension Tome item: its own texture, always glowing, named after the enchantment it raises. */
 public class AscensionTomeItem extends Item {
@@ -28,10 +27,10 @@ public class AscensionTomeItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         // The enchantment is already in the item name: keep the tooltip to two short lines
-        tooltip.accept(Component.translatable("hammersenchantments.tooltip.ascension_tome.raises").withStyle(ChatFormatting.LIGHT_PURPLE));
-        tooltip.accept(Component.translatable("hammersenchantments.tooltip.ascension_tome.how",
+        tooltip.add(Component.translatable("hammersenchantments.tooltip.ascension_tome.raises").withStyle(ChatFormatting.LIGHT_PURPLE));
+        tooltip.add(Component.translatable("hammersenchantments.tooltip.ascension_tome.how",
                 ModConfigs.getInt(ModConfigs.ASCENSION_XP_COST), ModConfigs.getInt(ModConfigs.ASCENSION_MAX_PER_ITEM)).withStyle(ChatFormatting.GRAY));
     }
 }

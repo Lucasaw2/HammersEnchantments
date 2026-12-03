@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "hammersenchantments:diamond_hammer"
+        "recipe": "hammersenchantments:diamond_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

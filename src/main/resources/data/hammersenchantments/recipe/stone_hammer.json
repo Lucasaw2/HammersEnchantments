@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "a": "minecraft:stone",
-    "b": "minecraft:stick"
+    "a": {"item": "minecraft:stone"},
+    "b": {"item": "minecraft:stick"}
   },
   "pattern": [
     "aba",

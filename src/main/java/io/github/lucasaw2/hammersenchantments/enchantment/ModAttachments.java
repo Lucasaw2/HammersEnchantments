@@ -6,7 +6,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -21,11 +21,11 @@ public final class ModAttachments {
 
     /** Game time at which Last Stand can trigger again (saved, so relogging does not reset it). */
     public static final Supplier<AttachmentType<Long>> LAST_STAND_READY_AT = ATTACHMENT_TYPES.register("last_stand_ready_at",
-            () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG.fieldOf("ready_at")).build());
+            () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG).build());
 
     /** Auto Smelt turned off by the player with its key (saved, kept after death). */
     public static final Supplier<AttachmentType<Boolean>> AUTO_SMELT_DISABLED = ATTACHMENT_TYPES.register("auto_smelt_disabled",
-            () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("disabled")).copyOnDeath().build());
+            () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL).copyOnDeath().build());
 
     /** Where an arrow was shot from (Longshot) and whether it is a ricochet copy. */
     public static final Supplier<AttachmentType<ArrowInfo>> ARROW = ATTACHMENT_TYPES.register("arrow",

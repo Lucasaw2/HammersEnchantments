@@ -42,8 +42,8 @@ public final class TooltipEvents {
         ItemEnchantments stored = stack.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
         for (Holder<Enchantment> enchantment : stored.keySet()) {
             enchantment.unwrapKey()
-                    .filter(key -> key.identifier().getNamespace().equals(HammersEnchantments.MOD_ID))
-                    .ifPresent(key -> tooltip.add(Component.translatable("enchantment." + HammersEnchantments.MOD_ID + "." + key.identifier().getPath() + ".desc")
+                    .filter(key -> key.location().getNamespace().equals(HammersEnchantments.MOD_ID))
+                    .ifPresent(key -> tooltip.add(Component.translatable("enchantment." + HammersEnchantments.MOD_ID + "." + key.location().getPath() + ".desc")
                             .withStyle(ChatFormatting.DARK_GRAY)));
         }
     }

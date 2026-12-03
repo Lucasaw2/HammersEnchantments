@@ -15,8 +15,8 @@ base {
     archivesName = 'hammers-enchantments-neoforge'
 }
 
-// Minecraft 26.3 runs on Java 25
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+// Minecraft 1.21.1 runs on Java 21
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 // Automated in-game tests (GameTests). Kept out of the released jar.
 sourceSets {

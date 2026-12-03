@@ -1,3 +1,4 @@
 {
-  "type": "hammersenchantments:bountiful_harvest"
+  "type": "hammersenchantments:bountiful_harvest",
+  "conditions": []
 }

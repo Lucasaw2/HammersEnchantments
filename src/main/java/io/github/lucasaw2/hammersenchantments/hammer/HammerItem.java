@@ -3,14 +3,18 @@ package io.github.lucasaw2.hammersenchantments.hammer;
 import io.github.lucasaw2.hammersenchantments.ModConfigs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.function.Consumer;
+import java.util.List;
 
 /**
  * A hammer: a pickaxe that mines an area. The area breaking itself lives in
@@ -18,21 +22,21 @@ import java.util.function.Consumer;
  * <p>
  * Forked from Just Hammers by ErrorMikey / Nanite (GPLv3).
  */
-public class HammerItem extends Item {
+public class HammerItem extends PickaxeItem {
     private final int depth;
     private final int radius;
 
-    public HammerItem(Item.Properties rootProperties, ToolMaterial tier, int radius, int depth, int level) {
-        super(computeProperties(tier, rootProperties, level));
+    public HammerItem(Item.Properties rootProperties, Tier tier, int radius, int depth, int level) {
+        super(new WrappedTier(tier, computeDurability(tier, level)), computeProperties(tier, rootProperties));
 
         this.depth = depth;
         this.radius = radius;
     }
 
-    private static Item.Properties computeProperties(ToolMaterial tier, Item.Properties properties, int level) {
-        properties.pickaxe(wrapMaterial(tier, computeDurability(tier, level)), 1.0F, -2.8F);
+    private static Item.Properties computeProperties(Tier tier, Item.Properties properties) {
+        properties.attributes(PickaxeItem.createAttributes(tier, 1.0F, -2.8F));
 
-        if (tier == ToolMaterial.NETHERITE) {
+        if (tier == Tiers.NETHERITE) {
             properties.fireResistant();
         }
 
@@ -40,9 +44,9 @@ public class HammerItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack itemStack, TooltipContext tooltipContext, TooltipDisplay tooltipDisplay, Consumer<Component> consumer, TooltipFlag tooltipFlag) {
-        consumer.accept(Component.translatable("hammersenchantments.tooltip.size", this.radius, this.radius, this.depth).withStyle(ChatFormatting.GRAY));
-        consumer.accept(Component.translatable("hammersenchantments.tooltip.sneak").withStyle(ChatFormatting.DARK_GRAY));
+    public void appendHoverText(ItemStack itemStack, TooltipContext tooltipContext, List<Component> tooltip, TooltipFlag tooltipFlag) {
+        tooltip.add(Component.translatable("hammersenchantments.tooltip.size", this.radius, this.radius, this.depth).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("hammersenchantments.tooltip.sneak").withStyle(ChatFormatting.DARK_GRAY));
 
         if (ModConfigs.get(ModConfigs.DISABLED_DURABILITY_TOOLTIP)) {
             return;
@@ -68,7 +72,7 @@ public class HammerItem extends Item {
                 .append(Component.literal("*".repeat(5 - remaining)).withStyle(ChatFormatting.GRAY))
                 .append(Component.literal(" (" + durabilityPercentage + "%)").withStyle(ChatFormatting.GRAY));
 
-        consumer.accept(percentComponent);
+        tooltip.add(percentComponent);
     }
 
     private static String prettyDurability(int durability) {
@@ -91,13 +95,13 @@ public class HammerItem extends Item {
         return output + units[unitIndex];
     }
 
-    private static int computeDurability(ToolMaterial tier, int level) {
+    private static int computeDurability(Tier tier, int level) {
         var baseModified = 0;
         if (level > 1) {
             // If we're above level 1 then the durability should be AT LEAST the durability of the netherite hammer
-            baseModified = ToolMaterial.NETHERITE.durability();
+            baseModified = Tiers.NETHERITE.getUses();
         }
-        return baseModified + ((int) (tier.durability() * 2.5F) + (200 * level)) * level;
+        return baseModified + ((int) (tier.getUses() * 2.5F) + (200 * level)) * level;
     }
 
     /** A hammer at its last durability point stops mining instead of breaking (unless the config allows it). */
@@ -122,14 +126,36 @@ public class HammerItem extends Item {
         return radius;
     }
 
-    private static ToolMaterial wrapMaterial(ToolMaterial toolMaterial, int durability) {
-        return new ToolMaterial(
-                toolMaterial.incorrectBlocksForDrops(),
-                durability,
-                toolMaterial.speed(),
-                toolMaterial.attackDamageBonus(),
-                toolMaterial.enchantmentValue(),
-                toolMaterial.repairItems()
-        );
+    /** The vanilla tier with the hammer's own (much higher) durability. */
+    private record WrappedTier(Tier tier, int durability) implements Tier {
+        @Override
+        public int getUses() {
+            return durability;
+        }
+
+        @Override
+        public float getSpeed() {
+            return tier.getSpeed();
+        }
+
+        @Override
+        public float getAttackDamageBonus() {
+            return tier.getAttackDamageBonus();
+        }
+
+        @Override
+        public TagKey<Block> getIncorrectBlocksForDrops() {
+            return tier.getIncorrectBlocksForDrops();
+        }
+
+        @Override
+        public int getEnchantmentValue() {
+            return tier.getEnchantmentValue();
+        }
+
+        @Override
+        public Ingredient getRepairIngredient() {
+            return tier.getRepairIngredient();
+        }
     }
 }

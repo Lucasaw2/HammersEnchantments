@@ -9,7 +9,7 @@ import io.github.lucasaw2.hammersenchantments.hammer.HammerItems;
 import io.github.lucasaw2.hammersenchantments.recipe.HammerRecipes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -58,12 +58,12 @@ public class HammersEnchantments {
         CREATIVE_TABS.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
 
-        // SYNCED = gameplay settings decided by the server (per world, in serverconfig/) and sent to every player
-        container.registerConfig(ModConfig.Type.SYNCED, ModConfigs.COMMON_SPEC);
+        // SERVER = gameplay settings decided by the server (per world, in serverconfig/) and sent to every player
+        container.registerConfig(ModConfig.Type.SERVER, ModConfigs.COMMON_SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, ModConfigs.CLIENT_SPEC);
     }
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 }

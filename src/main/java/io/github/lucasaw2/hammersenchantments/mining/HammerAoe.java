@@ -34,7 +34,7 @@ public final class HammerAoe {
             return blockHit.getDirection();
         }
         Vec3 look = player.getLookAngle();
-        return Direction.getApproximateNearest(look.x, look.y, look.z).getOpposite();
+        return Direction.getNearest(look.x, look.y, look.z).getOpposite();
     }
 
     /** Area of effect (from Just Hammers): radius x radius on the face, depth blocks deep. */

@@ -6,7 +6,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * Config files:
  * <ul>
  *     <li>client: config/hammersenchantments-client.toml</li>
- *     <li>gameplay (decided by the server, sent to players): &lt;world&gt;/serverconfig/hammersenchantments-synced.toml.
+ *     <li>gameplay (decided by the server, sent to players): &lt;world&gt;/serverconfig/hammersenchantments-server.toml.
  *     Copy it to defaultconfigs/ in a modpack to apply it to every new world.</li>
  * </ul>
  */
@@ -90,7 +90,7 @@ public final class ModConfigs {
                 .comment("Ascension Tome: extra loot tables (e.g. chests of modded structures) that can contain a tome.",
                         "Vanilla: Ancient City 4 %, End City 6 %, Bastion treasure 8 %, Woodland Mansion 5 %, Stronghold library 5 %.",
                         "Example: [\"somemod:chests/dungeon_treasure\"]")
-                .defineList("ascensionExtraLootTables", java.util.List.of(), () -> "modid:chests/example", value -> value instanceof String s && net.minecraft.resources.Identifier.tryParse(s) != null);
+                .defineList("ascensionExtraLootTables", java.util.List.of(), () -> "modid:chests/example", value -> value instanceof String s && net.minecraft.resources.ResourceLocation.tryParse(s) != null);
         ASCENSION_EXTRA_CHANCE = common
                 .comment("Ascension Tome: chance per chest for the extra loot tables above")
                 .defineInRange("ascensionExtraChance", 0.05D, 0.0D, 1.0D);

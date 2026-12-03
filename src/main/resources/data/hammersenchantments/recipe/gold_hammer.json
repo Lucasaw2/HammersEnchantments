@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "a": "minecraft:gold_ingot",
-    "b": "minecraft:stick"
+    "a": {"item": "minecraft:gold_ingot"},
+    "b": {"item": "minecraft:stick"}
   },
   "pattern": [
     "aba",

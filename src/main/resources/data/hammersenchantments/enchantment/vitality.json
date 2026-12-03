@@ -7,5 +7,5 @@
   "max_cost": {"base": 75, "per_level_above_first": 15},
   "anvil_cost": 8,
   "slots": ["chest"],
-  "effects": {"minecraft:attributes": [{"id": "hammersenchantments:enchantment.vitality", "attribute": "minecraft:max_health", "amount": {"type": "minecraft:linear", "base": 2, "per_level_above_first": 2}, "operation": "add_value"}]}
+  "effects": {"minecraft:attributes": [{"id": "hammersenchantments:enchantment.vitality", "attribute": "minecraft:generic.max_health", "amount": {"type": "minecraft:linear", "base": 2, "per_level_above_first": 2}, "operation": "add_value"}]}
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "hammersenchantments:reinforced_core"
+        "recipe": "hammersenchantments:reinforced_core"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

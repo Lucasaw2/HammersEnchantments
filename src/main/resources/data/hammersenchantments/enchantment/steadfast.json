@@ -7,5 +7,5 @@
   "max_cost": {"base": 25, "per_level_above_first": 10},
   "anvil_cost": 2,
   "slots": ["legs"],
-  "effects": {"minecraft:attributes": [{"id": "hammersenchantments:enchantment.steadfast", "attribute": "minecraft:knockback_resistance", "amount": {"type": "minecraft:linear", "base": 0.1, "per_level_above_first": 0.1}, "operation": "add_value"}]}
+  "effects": {"minecraft:attributes": [{"id": "hammersenchantments:enchantment.steadfast", "attribute": "minecraft:generic.knockback_resistance", "amount": {"type": "minecraft:linear", "base": 0.1, "per_level_above_first": 0.1}, "operation": "add_value"}]}
 }

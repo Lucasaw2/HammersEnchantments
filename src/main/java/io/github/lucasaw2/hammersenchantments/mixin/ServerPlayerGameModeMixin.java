@@ -23,7 +23,7 @@ public class ServerPlayerGameModeMixin {
     protected ServerPlayer player;
 
     /** Creative mode (no drops) */
-    @Inject(method = "destroyBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayerGameMode;removeBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;ZLnet/minecraft/world/item/ItemStack;)Z", ordinal = 0, shift = At.Shift.BEFORE))
+    @Inject(method = "destroyBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayerGameMode;removeBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)Z", ordinal = 0, shift = At.Shift.BEFORE))
     private void hammersenchantments$beforeRemoveBlock(BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
         MiningHooks.beforeMine(this.player, pos);
     }

@@ -13,7 +13,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.GameRules;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.VanillaGameEvent;
@@ -51,17 +51,17 @@ public final class ArmorEffects {
         if (lastStand > 0 && player.getHealth() <= CRITICAL_HEALTH && now >= player.getData(ModAttachments.LAST_STAND_READY_AT)) {
             int duration = lastStand >= 3 ? 160 : 80;
             int cooldown = lastStand >= 2 ? 4800 : 6000;
-            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, duration, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, duration, 0));
             player.setData(ModAttachments.LAST_STAND_READY_AT, now + cooldown);
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.4F, 1.6F);
-            player.sendOverlayMessage(Component.translatable("hammersenchantments.message.last_stand"));
+            player.displayClientMessage(Component.translatable("hammersenchantments.message.last_stand"), true);
         }
 
         // Second Wind: a big hit gives a short burst of speed.
         int secondWind = level(player, EquipmentSlot.LEGS, ModEnchantments.SECOND_WIND);
         ModAttachments.State state = player.getData(ModAttachments.STATE);
-        if (secondWind > 0 && event.getInflictedDamage() >= BIG_HIT && now >= state.secondWindReadyAt) {
-            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 60, secondWind - 1));
+        if (secondWind > 0 && event.getNewDamage() >= BIG_HIT && now >= state.secondWindReadyAt) {
+            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, secondWind - 1));
             state.secondWindReadyAt = now + SECOND_WIND_COOLDOWN;
         }
     }
@@ -89,7 +89,7 @@ public final class ArmorEffects {
         // Recovery: extra natural regeneration when well fed. Disabled in hardcore worlds by default.
         int recovery = level(player, EquipmentSlot.HEAD, ModEnchantments.RECOVERY);
         if (recovery > 0 && player.isHurt() && player.getFoodData().getFoodLevel() >= 18
-                && level.getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION)
+                && level.getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION)
                 && !(ModConfigs.get(ModConfigs.RECOVERY_DISABLED_IN_HARDCORE) && level.getLevelData().isHardcore())) {
             int interval = 200 - 40 * recovery; // 160 / 120 / 80 ticks
             if (++state.recoveryTicks >= interval) {

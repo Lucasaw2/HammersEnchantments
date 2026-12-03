@@ -17,24 +17,32 @@ public final class AscensionEvents {
     private AscensionEvents() {
     }
 
+    /** Tome in the right slot: raise the enchantment (or refuse, with no vanilla result either). */
     @SubscribeEvent
     public static void onAnvil(AnvilUpdateEvent event) {
-        ItemStack left = event.getLeft();
         ItemStack right = event.getRight();
-
-        // Tome in the right slot: raise the enchantment
-        if (right.is(Ascension.TOME.get())) {
-            ItemStack result = Ascension.apply(left, right);
-            event.setOutput(result);
-            event.setXpCost(result.isEmpty() ? 0 : ModConfigs.getInt(ModConfigs.ASCENSION_XP_COST));
-            event.setMaterialCost(result.isEmpty() ? 0 : 1);
+        if (!right.is(Ascension.TOME.get())) {
             return;
         }
-
-        // Anything else: vanilla clamps levels to the maximum when combining, which would undo an ascension.
-        ItemStack output = event.getOutput();
-        if (output.isEmpty() || Ascension.count(left) <= 0) {
+        ItemStack result = Ascension.apply(event.getLeft(), right);
+        if (result.isEmpty()) {
+            event.setCanceled(true);
             return;
+        }
+        event.setOutput(result);
+        event.setCost(ModConfigs.getInt(ModConfigs.ASCENSION_XP_COST));
+        event.setMaterialCost(1);
+    }
+
+    /**
+     * Anything else: vanilla clamps levels to the maximum when combining, which would undo an ascension.
+     * Called by AnvilMenuMixin after vanilla computed its result.
+     *
+     * @return the fixed result, or the same stack if nothing had to change
+     */
+    public static ItemStack keepAscendedLevels(ItemStack left, ItemStack right, ItemStack output) {
+        if (output.isEmpty() || right.is(Ascension.TOME.get()) || Ascension.count(left) <= 0) {
+            return output;
         }
         ItemEnchantments before = left.getEnchantments();
         ItemEnchantments.Mutable after = new ItemEnchantments.Mutable(output.getEnchantments());
@@ -47,10 +55,11 @@ public final class AscensionEvents {
                 changed = true;
             }
         }
-        if (changed) {
-            ItemStack fixed = output.copy();
-            fixed.set(DataComponents.ENCHANTMENTS, after.toImmutable());
-            event.setOutput(fixed);
+        if (!changed) {
+            return output;
         }
+        ItemStack fixed = output.copy();
+        fixed.set(DataComponents.ENCHANTMENTS, after.toImmutable());
+        return fixed;
     }
 }

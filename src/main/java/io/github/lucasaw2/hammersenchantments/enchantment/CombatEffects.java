@@ -13,8 +13,8 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import net.minecraft.world.entity.projectile.arrow.Arrow;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -161,7 +161,7 @@ public final class CombatEffects {
     @SubscribeEvent
     public static void onDamageDealt(LivingDamageEvent.Post event) {
         LivingEntity target = event.getEntity();
-        if (!(target.level() instanceof ServerLevel level) || event.getInflictedDamage() <= 0) {
+        if (!(target.level() instanceof ServerLevel level) || event.getNewDamage() <= 0) {
             return;
         }
         DamageSource source = event.getSource();
@@ -192,15 +192,15 @@ public final class CombatEffects {
 
             int frostbite = level(weapon, ModEnchantments.FROSTBITE);
             if (frostbite > 0 && state.consecutiveHits >= 2) {
-                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, frostbite - 1), player);
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, frostbite - 1), player);
                 target.setTicksFrozen(Math.max(target.getTicksFrozen(), 100));
                 level.sendParticles(ParticleTypes.SNOWFLAKE, target.getX(), target.getY(0.6D), target.getZ(), 8, 0.3D, 0.4D, 0.3D, 0.01D);
             }
 
             int stagger = level(weapon, ModEnchantments.STAGGER);
             if (stagger > 0 && charged) {
-                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, stagger - 1), player);
-                target.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 30, stagger - 1), player);
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, stagger - 1), player);
+                target.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 30, stagger - 1), player);
             }
             return;
         }
@@ -216,7 +216,7 @@ public final class CombatEffects {
             if (salvage > 0 && arrow.pickup == AbstractArrow.Pickup.ALLOWED && level.getRandom().nextFloat() < 0.25F * salvage) {
                 ItemStack recovered = arrow.getPickupItemStackOrigin().copyWithCount(1);
                 if (!recovered.isEmpty()) {
-                    target.spawnAtLocation(level, recovered);
+                    target.spawnAtLocation(recovered);
                 }
             }
 

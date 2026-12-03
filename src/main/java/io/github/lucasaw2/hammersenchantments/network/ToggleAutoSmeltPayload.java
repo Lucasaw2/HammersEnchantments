@@ -11,7 +11,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** Sent by the client when the player presses the "Toggle Auto Smelt" key. No data: the server just flips the setting. */
-@EventBusSubscriber(modid = HammersEnchantments.MOD_ID)
+@SuppressWarnings("removal") // explicit mod bus: works on every NeoForge 21.1 version
+@EventBusSubscriber(modid = HammersEnchantments.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public record ToggleAutoSmeltPayload() implements CustomPacketPayload {
     public static final ToggleAutoSmeltPayload INSTANCE = new ToggleAutoSmeltPayload();
     public static final Type<ToggleAutoSmeltPayload> TYPE = new Type<>(HammersEnchantments.id("toggle_auto_smelt"));

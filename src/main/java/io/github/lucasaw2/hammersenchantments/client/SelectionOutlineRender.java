@@ -8,8 +8,9 @@ import io.github.lucasaw2.hammersenchantments.mining.HammerAoe;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,7 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class SelectionOutlineRender {
 
-    public static void render(ClientLevel world, Camera camera, PoseStack poseStack, SubmitNodeCollector collector) {
+    public static void render(ClientLevel world, Camera camera, PoseStack poseStack, MultiBufferSource buffers) {
         if (world == null) {
             return;
         }
@@ -60,15 +61,16 @@ public class SelectionOutlineRender {
         }
 
         poseStack.pushPose();
-        poseStack.translate(-camera.position().x(), -camera.position().y(), -camera.position().z());
+        poseStack.translate(-camera.getPosition().x(), -camera.getPosition().y(), -camera.getPosition().z());
 
+        var lines = buffers.getBuffer(RenderType.lines());
         for (BlockPos pos : targets) {
             BlockState blockState = world.getBlockState(pos);
             VoxelShape renderShape = blockState.getVisualShape(world, pos, CollisionContext.empty());
 
             poseStack.pushPose();
             poseStack.translate(pos.getX(), pos.getY(), pos.getZ());
-            collector.submitShapeOutline(poseStack, renderShape, RenderTypes.lines(), 0xFF000000, 4f, true);
+            LevelRenderer.renderVoxelShape(poseStack, lines, renderShape, 0, 0, 0, 0.0F, 0.0F, 0.0F, 0.4F, true);
             poseStack.popPose();
         }
 

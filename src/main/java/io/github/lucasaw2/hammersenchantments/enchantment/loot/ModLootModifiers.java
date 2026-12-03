@@ -4,19 +4,20 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
+import io.github.lucasaw2.hammersenchantments.ModConfigs;
+import io.github.lucasaw2.hammersenchantments.ascension.Ascension;
 import io.github.lucasaw2.hammersenchantments.enchantment.EnchantUtil;
 import io.github.lucasaw2.hammersenchantments.enchantment.ModEnchantments;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
@@ -31,13 +32,13 @@ import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-import java.util.Optional;
+import java.util.Map;
 import java.util.function.Supplier;
 
 /**
  * Global loot modifiers. They work through loot tables, so they also apply when another mod harvests
  * with the player's tool (for example right-click harvest mods).
- * JSON files: data/hammersenchantments/loot_modifiers/
+ * JSON files: data/hammersenchantments/loot_modifiers/ (listed in data/neoforge/loot_modifiers/global_loot_modifiers.json)
  */
 public final class ModLootModifiers {
     public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> SERIALIZERS =
@@ -52,7 +53,7 @@ public final class ModLootModifiers {
     }
 
     static int toolLevel(LootContext context, ResourceKey<Enchantment> key) {
-        ItemInstance tool = context.getOptional(LootContextParams.TOOL);
+        ItemStack tool = context.getParamOrNull(LootContextParams.TOOL);
         return tool == null ? 0 : EnchantUtil.level(tool, key);
     }
 
@@ -60,22 +61,22 @@ public final class ModLootModifiers {
     public static final class BountifulHarvest extends LootModifier {
         public static final MapCodec<BountifulHarvest> CODEC = RecordCodecBuilder.mapCodec(instance -> codecStart(instance).apply(instance, BountifulHarvest::new));
 
-        public BountifulHarvest(Optional<Holder<LootItemCondition>> condition, int priority) {
-            super(condition, priority);
+        public BountifulHarvest(LootItemCondition[] conditions) {
+            super(conditions);
         }
 
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
             int level = toolLevel(context, ModEnchantments.BOUNTIFUL_HARVEST);
-            BlockState state = context.getOptional(LootContextParams.BLOCK_STATE);
-            Vec3 origin = context.getOptional(LootContextParams.ORIGIN);
+            BlockState state = context.getParamOrNull(LootContextParams.BLOCK_STATE);
+            Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
             if (level <= 0 || state == null || origin == null || loot.isEmpty()
                     || !(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state)
                     || context.getRandom().nextFloat() >= 0.2F * level) {
                 return loot;
             }
 
-            Item seed = state.getCloneItemStack(context.getLevel(), BlockPos.containing(origin), false).getItem();
+            Item seed = state.getBlock().getCloneItemStack(context.getLevel(), BlockPos.containing(origin), state).getItem();
             ItemStack product = loot.stream().filter(stack -> !stack.is(seed)).findFirst().orElse(loot.getFirst());
             loot.add(product.copyWithCount(1));
             return loot;
@@ -96,19 +97,19 @@ public final class ModLootModifiers {
 
         private final ResourceKey<LootTable> table;
 
-        public Sifting(Optional<Holder<LootItemCondition>> condition, int priority, ResourceKey<LootTable> table) {
-            super(condition, priority);
+        public Sifting(LootItemCondition[] conditions, ResourceKey<LootTable> table) {
+            super(conditions);
             this.table = table;
         }
 
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
             int level = toolLevel(context, ModEnchantments.SIFTING);
-            BlockState state = context.getOptional(LootContextParams.BLOCK_STATE);
+            BlockState state = context.getParamOrNull(LootContextParams.BLOCK_STATE);
             if (level <= 0 || state == null || !state.is(SIFTABLE) || context.getRandom().nextFloat() >= 0.04F * level) {
                 return loot;
             }
-            context.getResolver().get(this.table).ifPresent(holder -> holder.value().getRandomItemsRaw(context, loot::add));
+            context.getResolver().get(Registries.LOOT_TABLE, this.table).ifPresent(holder -> holder.value().getRandomItemsRaw(context, loot::add));
             return loot;
         }
 
@@ -130,8 +131,8 @@ public final class ModLootModifiers {
         private final int level;
         private final float chance;
 
-        public AddEnchantedBook(Optional<Holder<LootItemCondition>> condition, int priority, ResourceKey<Enchantment> enchantment, int level, float chance) {
-            super(condition, priority);
+        public AddEnchantedBook(LootItemCondition[] conditions, ResourceKey<Enchantment> enchantment, int level, float chance) {
+            super(conditions);
             this.enchantment = enchantment;
             this.level = level;
             this.chance = chance;
@@ -140,8 +141,8 @@ public final class ModLootModifiers {
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
             if (context.getRandom().nextFloat() < this.chance) {
-                context.getResolver().get(this.enchantment)
-                        .ifPresent(holder -> loot.add(EnchantmentHelper.createBook(new EnchantmentInstance(holder, this.level))));
+                context.getResolver().get(Registries.ENCHANTMENT, this.enchantment)
+                        .ifPresent(holder -> loot.add(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(holder, this.level))));
             }
             return loot;
         }
@@ -155,29 +156,29 @@ public final class ModLootModifiers {
     /** Adds an Ascension Tome for a random enchantment to some chest loot tables (and the ones listed in the config). */
     public static final class AddAscensionTome extends LootModifier {
         public static final MapCodec<AddAscensionTome> CODEC = RecordCodecBuilder.mapCodec(instance -> codecStart(instance)
-                .and(Codec.unboundedMap(net.minecraft.resources.Identifier.CODEC, Codec.FLOAT).fieldOf("chances").forGetter(modifier -> modifier.chances))
+                .and(Codec.unboundedMap(ResourceLocation.CODEC, Codec.FLOAT).fieldOf("chances").forGetter(modifier -> modifier.chances))
                 .apply(instance, AddAscensionTome::new));
 
-        private final java.util.Map<net.minecraft.resources.Identifier, Float> chances;
+        private final Map<ResourceLocation, Float> chances;
 
-        public AddAscensionTome(Optional<Holder<LootItemCondition>> condition, int priority, java.util.Map<net.minecraft.resources.Identifier, Float> chances) {
-            super(condition, priority);
+        public AddAscensionTome(LootItemCondition[] conditions, Map<ResourceLocation, Float> chances) {
+            super(conditions);
             this.chances = chances;
         }
 
-        
+        @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
-            var table = context.getQueriedLootTableId();
+            ResourceLocation table = context.getQueriedLootTableId();
             float chance = this.chances.getOrDefault(table, 0.0F);
-            if (chance <= 0 && io.github.lucasaw2.hammersenchantments.ModConfigs.ASCENSION_EXTRA_LOOT_TABLES.get().contains(table.toString())) {
-                chance = (float) io.github.lucasaw2.hammersenchantments.ModConfigs.get(io.github.lucasaw2.hammersenchantments.ModConfigs.ASCENSION_EXTRA_CHANCE);
+            if (chance <= 0 && ModConfigs.ASCENSION_EXTRA_LOOT_TABLES.get().contains(table.toString())) {
+                chance = (float) ModConfigs.get(ModConfigs.ASCENSION_EXTRA_CHANCE);
             }
             if (chance <= 0 || context.getRandom().nextFloat() >= chance) {
                 return loot;
             }
-            var candidates = io.github.lucasaw2.hammersenchantments.ascension.Ascension.ascendable(context.getLevel().registryAccess());
+            var candidates = Ascension.ascendable(context.getLevel().registryAccess());
             if (!candidates.isEmpty()) {
-                loot.add(io.github.lucasaw2.hammersenchantments.ascension.Ascension.tome(candidates.get(context.getRandom().nextInt(candidates.size()))));
+                loot.add(Ascension.tome(candidates.get(context.getRandom().nextInt(candidates.size()))));
             }
             return loot;
         }

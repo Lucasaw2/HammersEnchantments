@@ -26,7 +26,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.ArrayList;
@@ -89,7 +89,7 @@ public final class ToolEffects {
     }
 
     /** False when the player turned Auto Smelt off with its key. */
-    public static boolean isAutoSmeltEnabled(net.minecraft.world.entity.@org.jspecify.annotations.Nullable Entity breaker) {
+    public static boolean isAutoSmeltEnabled(@org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity breaker) {
         return !(breaker instanceof Player player && player.getData(ModAttachments.AUTO_SMELT_DISABLED));
     }
 
@@ -97,8 +97,8 @@ public final class ToolEffects {
     public static void toggleAutoSmelt(ServerPlayer player) {
         boolean disabled = !player.getData(ModAttachments.AUTO_SMELT_DISABLED);
         player.setData(ModAttachments.AUTO_SMELT_DISABLED, disabled);
-        player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(
-                disabled ? "hammersenchantments.message.auto_smelt_off" : "hammersenchantments.message.auto_smelt_on"));
+        player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                disabled ? "hammersenchantments.message.auto_smelt_off" : "hammersenchantments.message.auto_smelt_on"), true);
     }
 
     /**
@@ -115,16 +115,16 @@ public final class ToolEffects {
                 continue;
             }
             SingleRecipeInput input = new SingleRecipeInput(stack.copyWithCount(1));
-            var recipe = level.recipeAccess().getRecipeFor(RecipeType.SMELTING, input, level);
+            var recipe = level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, level);
             if (recipe.isEmpty()) {
                 continue;
             }
-            ItemStack result = recipe.get().value().assemble(input);
+            ItemStack result = recipe.get().value().assemble(input, level.registryAccess());
             if (result.isEmpty()) {
                 continue;
             }
             drop.setItem(result.copyWithCount(result.getCount() * stack.getCount()));
-            xp += recipe.get().value().experience() * stack.getCount();
+            xp += recipe.get().value().getExperience() * stack.getCount();
             smelted = true;
         }
 
@@ -152,7 +152,7 @@ public final class ToolEffects {
         }
 
         BlockPos pos = event.getPos();
-        Item seed = state.getCloneItemStack(level, pos, false).getItem();
+        Item seed = block.getCloneItemStack(level, pos, state).getItem();
         if (!takeSeed(event.getDrops(), seed) && !takeSeedFromInventory(player, seed)) {
             return;
         }
@@ -193,7 +193,7 @@ public final class ToolEffects {
 
     /** Tracks how many times in a row the player mined the same kind of block. */
     @SubscribeEvent
-    public static void onBreak(BreakBlockEvent event) {
+    public static void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player)) {
             return;
         }
@@ -281,7 +281,7 @@ public final class ToolEffects {
             Vec3 wanted = toPlayer.normalize().scale(speed);
             Vec3 motion = item.getDeltaMovement().scale(0.6D).add(wanted.scale(0.4D));
             item.setDeltaMovement(motion);
-            item.needsSync = true;
+            item.hasImpulse = true;
         }
     }
 

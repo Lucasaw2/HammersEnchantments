@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "hammersenchantments:destructor_core"
+        "recipe": "hammersenchantments:destructor_core"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
