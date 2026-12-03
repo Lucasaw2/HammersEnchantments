@@ -2,7 +2,7 @@
 
 # Hammers & Enchantments
 
-A **vanilla+** NeoForge mod for Minecraft **26.3** that combines:
+A **vanilla+** NeoForge mod for Minecraft **1.21.1** (NeoForge 21.1) that combines:
 
 1. **Hammers** that mine 3x3 up to 5x5x5 – a fork of [Just Hammers](https://github.com/nanite/JustHammers)
    by **ErrorMikey / Nanite**, reworked so every block of the area is mined exactly like a block you mine by hand:
@@ -46,7 +46,7 @@ Descriptions in English, French, Italian, Spanish and German, compatible with *E
 
 ## Configuration
 
-- Gameplay (decided by the server): `<world>/serverconfig/hammersenchantments-synced.toml`
+- Gameplay (decided by the server): `<world>/serverconfig/hammersenchantments-server.toml` (sent to players)
   (copy it to `defaultconfigs/` in a modpack).
 - Client: `config/hammersenchantments-client.toml`.
 - Most balance data is in datapack-editable files: enchantments (`data/hammersenchantments/enchantment/`),
@@ -55,7 +55,7 @@ Descriptions in English, French, Italian, Spanish and German, compatible with *E
 
 ## Building
 
-Requirements: **Java 25** (Gradle downloads it automatically if missing).
+Requirements: **Java 21** (Gradle downloads it automatically if missing).
 
 ```
 ./gradlew build                 # jar in build/libs/

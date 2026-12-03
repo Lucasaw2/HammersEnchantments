@@ -3,6 +3,18 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [1.0.2] for Minecraft 1.21.1 – 2026-12-03
+
+### Changed
+* Ported to Minecraft 1.21.1 (NeoForge 21.1, Java 21). Same features, balance and texts as 1.0.2 for 26.3,
+  except for these differences forced by 1.21.1:
+  * Sifting: no copper nugget in the bonus loot (copper nuggets do not exist in 1.21.1).
+  * Vampirism: shown in the enchanting table for swords only (spears do not exist in 1.21.1). Axes can still get
+    it from books, like on 26.3.
+  * Undertow: "in water" checks the water at the target's feet (1.21.1 has no "is in water" check for this).
+  * Gameplay config file: `<world>/serverconfig/hammersenchantments-server.toml` (still decided by the server and
+    sent to players).
+
 ## [1.0.2] – 2026-12-02
 
 ### Added

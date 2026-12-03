@@ -9,7 +9,7 @@ effects that cannot be expressed in JSON are implemented in Java.
 - Descriptions are shown on enchanted books, and are compatible with the *Enchantment Descriptions* mod
   (`enchantment.hammersenchantments.<id>.desc` keys).
 
-## Melee (swords, spears, axes)
+## Melee (swords, axes)
 
 | Enchantment | Max | Effect | Notes |
 |---|---|---|---|

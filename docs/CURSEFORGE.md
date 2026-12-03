@@ -35,10 +35,10 @@ GNU General Public License v3.0 (GPL-3.0) — required because the hammers are a
 - Optional: Enchantment Descriptions (descriptions are compatible), JEI/EMI (recipes)
 
 ## File upload
-- File: `build/libs/hammers-enchantments-neoforge-<version>+mc26.3.jar` (not the `-sources` one)
+- File: `build/libs/hammers-enchantments-neoforge-<version>+mc1.21.1.jar` (not the `-sources` one)
 - Display name: `Hammers & Enchantments <version>`
 - Release type: Release (or Beta for the first version)
-- Game version: 26.3 — Mod loader: NeoForge — Java 25 — Environment: Client & Server
+- Game version: 1.21.1 — Mod loader: NeoForge (21.1) — Java 21 — Environment: Client & Server
 - Changelog: copy the section of that version in `CHANGELOG.md`
 
 ---
@@ -94,7 +94,7 @@ In an anvil it raises **one** enchantment of your item by one level, **even abov
 Max **2 tomes per item**. Protection and single-level enchantments can't be raised. Modded structures can be added in the config.
 
 ### ⚙️ Config & datapacks
-Everything important is configurable (`serverconfig/hammersenchantments-synced.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
+Everything important is configurable (`serverconfig/hammersenchantments-server.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
 
 ### 🌍 Languages
 English, Français, Italiano, Español, Deutsch. Descriptions compatible with **Enchantment Descriptions**.
