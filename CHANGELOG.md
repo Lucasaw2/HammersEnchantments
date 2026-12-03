@@ -3,6 +3,13 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [1.0.2] for Minecraft 26.2 – 2026-12-03
+
+### Changed
+* Ported to Minecraft 26.2 (NeoForge 26.2, Java 25). Same features, balance and texts as 1.0.2 for 26.3.
+  * Gameplay config file: `config/hammersenchantments-server.toml` (can be overridden per world in
+    `<world>/serverconfig/`; still decided by the server and sent to players).
+
 ## [1.0.2] – 2026-12-02
 
 ### Added

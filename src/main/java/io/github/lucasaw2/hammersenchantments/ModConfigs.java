@@ -6,8 +6,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * Config files:
  * <ul>
  *     <li>client: config/hammersenchantments-client.toml</li>
- *     <li>gameplay (decided by the server, sent to players): &lt;world&gt;/serverconfig/hammersenchantments-synced.toml.
- *     Copy it to defaultconfigs/ in a modpack to apply it to every new world.</li>
+ *     <li>gameplay (decided by the server, sent to players): config/hammersenchantments-server.toml
+ *     (can be overridden per world in &lt;world&gt;/serverconfig/).</li>
  * </ul>
  */
 public final class ModConfigs {

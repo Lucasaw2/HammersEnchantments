@@ -55,7 +55,7 @@ Max **2 tomes per item**. Protection and single-level enchantments can't be rais
 ![Ascension Tomes](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/creative_tab_en.png)
 
 ### ⚙️ Config & datapacks
-Everything important is configurable (`serverconfig/hammersenchantments-synced.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
+Everything important is configurable (`config/hammersenchantments-server.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
 
 ### 🌍 Languages
 English, Français, Italiano, Español, Deutsch.
