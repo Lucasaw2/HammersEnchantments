@@ -12,8 +12,8 @@ upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the
   * Vampirism: shown in the enchanting table for swords only (spears do not exist in 1.21.1). Axes can still get
     it from books, like on 26.3.
   * Undertow: "in water" checks the water at the target's feet (1.21.1 has no "is in water" check for this).
-  * Gameplay config file: `<world>/serverconfig/hammersenchantments-server.toml` (still decided by the server and
-    sent to players).
+  * Gameplay config file: `config/hammersenchantments-server.toml` (can be overridden per world in
+    `<world>/serverconfig/`; still decided by the server and sent to players).
 
 ## [1.0.2] – 2026-12-02
 

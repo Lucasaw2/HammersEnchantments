@@ -46,7 +46,8 @@ Descriptions in English, French, Italian, Spanish and German, compatible with *E
 
 ## Configuration
 
-- Gameplay (decided by the server): `<world>/serverconfig/hammersenchantments-server.toml` (sent to players)
+- Gameplay (decided by the server, sent to players): `config/hammersenchantments-server.toml`
+  (can be overridden per world in `<world>/serverconfig/`).
   (copy it to `defaultconfigs/` in a modpack).
 - Client: `config/hammersenchantments-client.toml`.
 - Most balance data is in datapack-editable files: enchantments (`data/hammersenchantments/enchantment/`),

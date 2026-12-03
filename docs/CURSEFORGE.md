@@ -94,7 +94,7 @@ In an anvil it raises **one** enchantment of your item by one level, **even abov
 Max **2 tomes per item**. Protection and single-level enchantments can't be raised. Modded structures can be added in the config.
 
 ### ⚙️ Config & datapacks
-Everything important is configurable (`serverconfig/hammersenchantments-server.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
+Everything important is configurable (`config/hammersenchantments-server.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
 
 ### 🌍 Languages
 English, Français, Italiano, Español, Deutsch. Descriptions compatible with **Enchantment Descriptions**.

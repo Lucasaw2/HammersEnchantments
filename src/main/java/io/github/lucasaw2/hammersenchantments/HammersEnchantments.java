@@ -58,7 +58,7 @@ public class HammersEnchantments {
         CREATIVE_TABS.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
 
-        // SERVER = gameplay settings decided by the server (per world, in serverconfig/) and sent to every player
+        // SERVER = gameplay settings decided by the server (config/, can be overridden per world in serverconfig/) and sent to every player
         container.registerConfig(ModConfig.Type.SERVER, ModConfigs.COMMON_SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, ModConfigs.CLIENT_SPEC);
     }
