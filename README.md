@@ -71,7 +71,7 @@ Requirements: **Java 21** (Gradle downloads it automatically if missing).
 ```
 ./gradlew build                 # jar in build/libs/
 ./gradlew runClient             # play-test
-./gradlew runGameTestServer     # 64 automated in-game tests
+./gradlew runGameTestServer     # 63 automated in-game tests
 ./gradlew runClientAutoTest     # the client plays by itself: /enchant checks + screenshots
 ./gradlew runRecordClips        # the client plays short scenes and saves the frames,
 sh tools/make_gifs.sh           # ... turned into docs/gifs/*.gif (needs ffmpeg)

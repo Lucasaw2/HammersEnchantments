@@ -5,6 +5,11 @@ upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the
 
 ## [1.1.0] for Minecraft 1.21.1 – 2026-12-04
 
+Same changes as 1.1.0 for 26.3. No new gameplay difference with 26.3 (the 1.21.1 differences listed in
+[1.0.2] for Minecraft 1.21.1 still apply). Only the way it works inside differs:
+* Librarian books of a disabled enchantment are blocked by their own check (1.21.1 librarians pick their book
+  themselves, not through the loot function used on 26.3). Same result: they never sell it.
+
 ### Added
 * Config switches to turn parts of the mod off, for modpacks (section `[features]` of
   `config/hammersenchantments-server.toml`):
