@@ -3,7 +3,7 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
-## [Unreleased]
+## [1.1.0] – 2026-12-04
 
 ### Added
 * Config switches to turn parts of the mod off, for modpacks (section `[features]` of
