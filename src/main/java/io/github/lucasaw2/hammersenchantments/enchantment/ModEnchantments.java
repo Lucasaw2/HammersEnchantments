@@ -1,9 +1,15 @@
 package io.github.lucasaw2.hammersenchantments.enchantment;
 
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
+import io.github.lucasaw2.hammersenchantments.ModConfigs;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.enchantment.Enchantment;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * Keys of every enchantment of the mod. The enchantments themselves are data-driven:
@@ -11,6 +17,10 @@ import net.minecraft.world.item.enchantment.Enchantment;
  * are implemented in the *Effects classes of this package.
  */
 public final class ModEnchantments {
+    private static final List<ResourceKey<Enchantment>> KEYS = new ArrayList<>();
+    /** Every enchantment of the mod, in this file's order (also the order of the config file). */
+    public static final List<ResourceKey<Enchantment>> ALL = Collections.unmodifiableList(KEYS);
+
     // Melee
     public static final ResourceKey<Enchantment> VAMPIRISM = key("vampirism");
     public static final ResourceKey<Enchantment> EXECUTIONER = key("executioner");
@@ -64,7 +74,18 @@ public final class ModEnchantments {
     public static final ResourceKey<Enchantment> SELECTIVE = key("selective");
 
     private static ResourceKey<Enchantment> key(String name) {
-        return ResourceKey.create(Registries.ENCHANTMENT, HammersEnchantments.id(name));
+        ResourceKey<Enchantment> key = ResourceKey.create(Registries.ENCHANTMENT, HammersEnchantments.id(name));
+        KEYS.add(key);
+        return key;
+    }
+
+    /** False when the enchantment was turned off in the config (enchantments of other mods are always enabled). */
+    public static boolean isEnabled(ResourceKey<Enchantment> key) {
+        return ModConfigs.enchantmentEnabled(key);
+    }
+
+    public static boolean isEnabled(Holder<Enchantment> enchantment) {
+        return enchantment.unwrapKey().map(ModEnchantments::isEnabled).orElse(true);
     }
 
     private ModEnchantments() {

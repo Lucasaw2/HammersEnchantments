@@ -15,9 +15,7 @@ Unlike most hammer mods, **every block of the area is mined exactly like a block
 
 Hammer-only enchantments: **Crushing** (cobblestone → gravel → sand), **Disposal** (no more cobblestone spam), **Selective** (only the block you aim at).
 
-![Hammer outline](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/hammer_outline.png)
-
-![5x5 mining, the obsidian is kept](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/hammer_mining.png)
+![Destructor Hammer mining 5x5x5](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/gifs/hammer.gif)
 
 ### ✨ 44 vanilla+ enchantments
 Balanced for hardcore, available in the enchanting table, from villagers and in loot (the strongest ones are treasure only).
@@ -41,6 +39,14 @@ Highlights:
 - **Recovery** is automatically disabled in hardcore worlds
 - **Fortune and Looting** now also give **+15% XP per level**
 
+**Vein Miner**: sneak and mine one ore, the whole vein comes out (other veins stay):
+
+![Vein Miner](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/gifs/vein_miner.gif)
+
+**Lumberjack**: sneak and chop one log, the whole tree falls:
+
+![Lumberjack](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/gifs/lumberjack.gif)
+
 Every enchanted book shows a short description (compatible with *Enchantment Descriptions*):
 
 ![Auto Smelt description](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/book_auto_smelt.png)
@@ -57,8 +63,10 @@ Max **2 tomes per item**. Protection and single-level enchantments can't be rais
 ### ⚙️ Config & datapacks
 Everything important is configurable (`config/hammersenchantments-server.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
 
+**Modpack friendly**: every enchantment can be **turned off one by one**, as well as the Ascension Tome — a disabled enchantment can no longer be obtained, is hidden from the creative menu and JEI, and does nothing. Only want the enchantments? Set `hammers = false` in `config/hammersenchantments-startup.toml` to remove the hammers.
+
 ### 🌍 Languages
-English, Français, Italiano, Español, Deutsch.
+English, Français, Italiano, Español, Deutsch, Русский, Українська, Português (Brasil), 简体中文.
 
 ### Credits
 - Hammers are a fork of **[Just Hammers](https://www.curseforge.com/minecraft/mc-mods/just-hammers)** by ErrorMikey / Nanite (GPLv3), hammer textures by Rid.

@@ -2,6 +2,7 @@ package io.github.lucasaw2.hammersenchantments.ascension;
 
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import io.github.lucasaw2.hammersenchantments.ModConfigs;
+import io.github.lucasaw2.hammersenchantments.enchantment.ModEnchantments;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentType;
@@ -51,8 +52,13 @@ public final class Ascension {
     public static void init() {
     }
 
+    /** False when the tome was turned off in the config ([features] ascensionTome). */
+    public static boolean enabled() {
+        return ModConfigs.get(ModConfigs.ASCENSION_TOME_ENABLED);
+    }
+
     public static boolean canAscend(Holder<Enchantment> enchantment) {
-        return enchantment.value().getMaxLevel() > 1 && !enchantment.is(BLACKLIST);
+        return enchantment.value().getMaxLevel() > 1 && !enchantment.is(BLACKLIST) && ModEnchantments.isEnabled(enchantment);
     }
 
     public static ItemStack tome(Holder<Enchantment> target) {
@@ -80,7 +86,7 @@ public final class Ascension {
      */
     public static ItemStack apply(ItemStack item, ItemStack tome) {
         Holder<Enchantment> target = target(tome);
-        if (target == null || item.isEmpty() || item.is(Items.ENCHANTED_BOOK) || item.is(Items.BOOK) || !canAscend(target)) {
+        if (!enabled() || target == null || item.isEmpty() || item.is(Items.ENCHANTED_BOOK) || item.is(Items.BOOK) || !canAscend(target)) {
             return ItemStack.EMPTY;
         }
         int current = item.getEnchantments().getLevel(target);

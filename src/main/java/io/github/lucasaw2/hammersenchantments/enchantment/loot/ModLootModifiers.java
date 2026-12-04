@@ -140,7 +140,7 @@ public final class ModLootModifiers {
 
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
-            if (context.getRandom().nextFloat() < this.chance) {
+            if (ModEnchantments.isEnabled(this.enchantment) && context.getRandom().nextFloat() < this.chance) {
                 context.getResolver().get(Registries.ENCHANTMENT, this.enchantment)
                         .ifPresent(holder -> loot.add(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(holder, this.level))));
             }
@@ -168,6 +168,9 @@ public final class ModLootModifiers {
 
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
+            if (!Ascension.enabled()) {
+                return loot; // turned off in the config
+            }
             ResourceLocation table = context.getQueriedLootTableId();
             float chance = this.chances.getOrDefault(table, 0.0F);
             if (chance <= 0 && ModConfigs.ASCENSION_EXTRA_LOOT_TABLES.get().contains(table.toString())) {

@@ -2,6 +2,7 @@ package io.github.lucasaw2.hammersenchantments.hammer;
 
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tiers;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -49,6 +50,10 @@ public final class HammerItems {
     public static final DeferredItem<Item> REINFORCED_CORE = HammersEnchantments.ITEMS.registerSimpleItem("reinforced_core");
     public static final DeferredItem<Item> REINFORCED_IMPACT_CORE = HammersEnchantments.ITEMS.registerSimpleItem("reinforced_impact_core");
     public static final DeferredItem<Item> DESTRUCTOR_CORE = HammersEnchantments.ITEMS.registerSimpleItem("destructor_core");
+
+    public static boolean isCore(ItemStack stack) {
+        return stack.is(IMPACT_CORE.get()) || stack.is(REINFORCED_CORE.get()) || stack.is(REINFORCED_IMPACT_CORE.get()) || stack.is(DESTRUCTOR_CORE.get());
+    }
 
     public static void init() {
     }
