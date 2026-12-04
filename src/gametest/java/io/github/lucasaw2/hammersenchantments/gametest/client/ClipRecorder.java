@@ -17,10 +17,6 @@ import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -37,7 +33,6 @@ import java.util.concurrent.TimeUnit;
  * frame per tick (20 per second) in runs/clips/clips/&lt;clip&gt;/. The frames are turned into GIFs with ffmpeg
  * (see tools/make_gifs.sh).
  */
-@EventBusSubscriber(modid = HammersEnchantments.MOD_ID, value = Dist.CLIENT)
 public final class ClipRecorder {
     private static final boolean ENABLED = Boolean.getBoolean("hammersenchantments.clips");
 
@@ -62,8 +57,8 @@ public final class ClipRecorder {
     private ClipRecorder() {
     }
 
-    @SubscribeEvent
-    public static void onTick(ClientTickEvent.Post event) {
+    /** Called at the end of every client tick (registered by GameTestClient). */
+    public static void onTick() {
         if (!ENABLED) {
             return;
         }

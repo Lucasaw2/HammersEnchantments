@@ -25,8 +25,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -146,9 +145,9 @@ public final class TestKit {
         return ResourceKey.create(Registries.ENCHANTMENT, HammersEnchantments.id(name));
     }
 
-    /** A NeoForge fake player (it has a dummy network connection, so effects and packets work). */
+    /** A Fabric fake player (it has a dummy network connection, so effects and packets work). */
     public static ServerPlayer fakePlayer(GameTestHelper helper, double x, double y, double z) {
-        FakePlayer player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "test-fake"));
+        FakePlayer player = FakePlayer.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "test-fake"));
         BlockPos origin = helper.absolutePos(BlockPos.ZERO);
         player.setPos(origin.getX() + x, origin.getY() + y, origin.getZ() + z);
         player.setHealth(player.getMaxHealth());

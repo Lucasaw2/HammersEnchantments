@@ -17,8 +17,8 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.AnvilUpdateEvent;
+import io.github.lucasaw2.hammersenchantments.platform.ModEvents;
+import io.github.lucasaw2.hammersenchantments.platform.event.AnvilUpdateEvent;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -33,7 +33,9 @@ public final class AscensionTests {
     }
 
     private static ItemStack anvil(ServerPlayer player, ItemStack left, ItemStack right, ItemStack vanillaResult) {
-        return NeoForge.EVENT_BUS.post(new AnvilUpdateEvent(left, right, null, vanillaResult, 0, 0, player)).getOutput();
+        AnvilUpdateEvent event = new AnvilUpdateEvent(left, right, null, vanillaResult, 0, 0, player);
+        ModEvents.anvilUpdate(event);
+        return event.getOutput();
     }
 
     private static ItemStack tome(GameTestHelper helper, net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> key) {

@@ -9,10 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.RegisterGameTestsEvent;
-import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.function.Consumer;
 
@@ -22,19 +18,7 @@ import static io.github.lucasaw2.hammersenchantments.gametest.TestKit.*;
  * Hammer tests. Run them with: gradlew runGameTestServer
  * (or in a dev client world: /test runall)
  */
-@EventBusSubscriber(modid = HammersEnchantments.MOD_ID)
 public final class HammerGameTests {
-
-    @SubscribeEvent
-    public static void registerFunctions(RegisterEvent event) {
-        GameTests.ensureLoaded();
-        event.register(Registries.TEST_FUNCTION, helper -> GameTests.FUNCTIONS.forEach(helper::register));
-    }
-
-    @SubscribeEvent
-    public static void registerTests(RegisterGameTestsEvent event) {
-        GameTests.registerAll(event);
-    }
 
     static void init() {
         GameTests.add("hammer_mines_3x3", HammerGameTests::hammerMines3x3);

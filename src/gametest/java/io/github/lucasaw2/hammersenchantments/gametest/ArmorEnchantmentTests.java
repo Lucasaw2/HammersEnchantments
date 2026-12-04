@@ -27,11 +27,9 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.damagesource.DamageContainer;
-import net.neoforged.neoforge.event.VanillaGameEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import io.github.lucasaw2.hammersenchantments.platform.ModEvents;
+import io.github.lucasaw2.hammersenchantments.platform.event.LivingDamageEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.PlayerTickEvent;
 
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -56,9 +54,7 @@ public final class ArmorEnchantmentTests {
     private static void hurt(ServerPlayer player, DamageSource source, float amount) {
         // Fake players cannot take real damage, so the damage and its event are simulated
         player.setHealth(player.getHealth() - amount);
-        DamageContainer container = new DamageContainer(source, amount);
-        container.captureInflictedDamage();
-        ArmorEffects.onDamaged(new LivingDamageEvent.Post(player, container));
+        ArmorEffects.onDamaged(new LivingDamageEvent.Post(player, source, amount));
     }
 
     static void lastStand(GameTestHelper helper) {
@@ -173,8 +169,7 @@ public final class ArmorEnchantmentTests {
         player.setItemSlot(EquipmentSlot.FEET, enchanted(helper, Items.IRON_BOOTS, ModEnchantments.FEATHERSTEP, 3));
         int hidden = 0;
         for (int i = 0; i < 200; i++) {
-            var event = new VanillaGameEvent(helper.getLevel(), GameEvent.STEP, player.position(), GameEvent.Context.of(player));
-            if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
+            if (ModEvents.gameEvent(helper.getLevel(), GameEvent.STEP, player.position(), GameEvent.Context.of(player))) {
                 hidden++;
             }
         }

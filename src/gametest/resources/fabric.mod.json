@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "hammersenchantments_gametest",
+  "version": "1.0.0",
+  "name": "Hammers & Enchantments tests",
+  "description": "Automated tests of Hammers & Enchantments (dev only, never released).",
+  "license": "GPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.lucasaw2.hammersenchantments.gametest.GameTests"
+    ],
+    "client": [
+      "io.github.lucasaw2.hammersenchantments.gametest.client.GameTestClient"
+    ]
+  },
+  "depends": {
+    "hammersenchantments": "*",
+    "fabric-api": "*"
+  }
+}

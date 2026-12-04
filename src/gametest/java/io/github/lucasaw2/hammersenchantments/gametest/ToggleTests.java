@@ -30,7 +30,7 @@ import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -73,12 +73,12 @@ public final class ToggleTests {
         Holder<Enchantment> veinMiner = enchantments(helper).getOrThrow(ModEnchantments.VEIN_MINER);
         ItemStack pickaxe = enchanted(helper, Items.DIAMOND_PICKAXE, ModEnchantments.VEIN_MINER, 2);
         ItemStack chestplate = enchanted(helper, Items.DIAMOND_CHESTPLATE, ModEnchantments.VITALITY, 2);
-        check(helper, EnchantUtil.level(pickaxe, ModEnchantments.VEIN_MINER) == 2 && pickaxe.getEnchantmentLevel(veinMiner) == 2, "Vein Miner II not read when enabled");
+        check(helper, EnchantUtil.level(pickaxe, ModEnchantments.VEIN_MINER) == 2 && EnchantmentHelper.getItemEnchantmentLevel(veinMiner, pickaxe) == 2, "Vein Miner II not read when enabled");
         check(helper, attributeModifiers(chestplate, EquipmentSlot.CHEST) == 1, "Vitality gives no health when enabled");
 
         withDisabled(() -> {
             check(helper, EnchantUtil.level(pickaxe, ModEnchantments.VEIN_MINER) == 0, "A disabled Vein Miner is still read by the mod");
-            check(helper, pickaxe.getEnchantmentLevel(veinMiner) == 0, "A disabled Vein Miner still has a gameplay level");
+            check(helper, EnchantmentHelper.getItemEnchantmentLevel(veinMiner, pickaxe) == 0, "A disabled Vein Miner still has a gameplay level");
             check(helper, pickaxe.getEnchantments().getLevel(veinMiner) == 2, "The item lost its disabled enchantment");
         }, ModEnchantments.VEIN_MINER);
         withDisabled(() -> check(helper, attributeModifiers(chestplate, EquipmentSlot.CHEST) == 0, "A disabled Vitality still gives health"),
@@ -175,7 +175,7 @@ public final class ToggleTests {
      * advancements are loaded and the items are shown; with hammers = false they are all gone. Passes in both cases.
      */
     static void hammers(GameTestHelper helper) {
-        check(helper, NeoForgeRegistries.CONDITION_SERIALIZERS.containsKey(HammersEnchantments.id("hammers_enabled")), "The hammers_enabled recipe condition is not registered");
+        check(helper, ResourceConditions.getConditionType(HammersEnchantments.id("hammers_enabled")) != null, "The hammers_enabled recipe condition is not registered");
         check(helper, ModConfigs.HAMMERS_ENABLED.getDefault(), "Hammers are disabled by default");
         boolean enabled = ModConfigs.hammersEnabled();
         var server = helper.getLevel().getServer();

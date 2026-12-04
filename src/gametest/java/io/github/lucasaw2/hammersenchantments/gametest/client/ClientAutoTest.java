@@ -27,11 +27,6 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -56,7 +51,6 @@ import java.util.List;
  * </ol>
  * Results: runs/autotest/autotest/report.txt and runs/autotest/screenshots/*.png
  */
-@EventBusSubscriber(modid = HammersEnchantments.MOD_ID, value = Dist.CLIENT)
 public final class ClientAutoTest {
     private static final boolean ENABLED = Boolean.getBoolean("hammersenchantments.autotest");
 
@@ -96,8 +90,8 @@ public final class ClientAutoTest {
         mc.options.save();
     }
 
-    @SubscribeEvent
-    public static void onTick(ClientTickEvent.Post event) {
+    /** Called at the end of every client tick (registered by GameTestClient). */
+    public static void onTick() {
         if (!ENABLED) {
             return;
         }
@@ -144,13 +138,13 @@ public final class ClientAutoTest {
         wait = step.waitAfter();
     }
 
-    @SubscribeEvent
-    public static void onChat(ClientChatReceivedEvent event) {
+    /** Called for every chat and system message (registered by GameTestClient). */
+    public static void onChat(net.minecraft.network.chat.Component message) {
         if (!ENABLED) {
             return;
         }
-        CHAT_LOG.add(event.getMessage().getString());
-        if (event.getMessage().getContents() instanceof TranslatableContents contents) {
+        CHAT_LOG.add(message.getString());
+        if (message.getContents() instanceof TranslatableContents contents) {
             CHAT_KEYS.add(contents.getKey());
         }
     }
@@ -329,7 +323,7 @@ public final class ClientAutoTest {
 
         // JEI (installed in dev runs): one entry per Ascension Tome
         step("check jei", 5, () -> {
-            if (!net.neoforged.fml.ModList.get().isLoaded("jei")) {
+            if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("jei")) {
                 info("JEI not installed, skipped");
                 return;
             }
@@ -428,7 +422,7 @@ public final class ClientAutoTest {
         });
         step("press toggle (off)", 15, () -> {
             CHAT_KEYS.clear();
-            KeyMapping.click(io.github.lucasaw2.hammersenchantments.client.ModKeys.TOGGLE_AUTO_SMELT.getKey());
+            KeyMapping.click(net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(io.github.lucasaw2.hammersenchantments.client.ModKeys.TOGGLE_AUTO_SMELT));
         });
         step("mine with auto smelt off", 60, () -> {
             check(CHAT_KEYS.contains("hammersenchantments.message.auto_smelt_off"), "Toggle key turned Auto Smelt off (message shown)");
@@ -442,7 +436,7 @@ public final class ClientAutoTest {
             command("kill @e[type=item]");
             command("clear @s minecraft:raw_iron");
             CHAT_KEYS.clear();
-            KeyMapping.click(io.github.lucasaw2.hammersenchantments.client.ModKeys.TOGGLE_AUTO_SMELT.getKey());
+            KeyMapping.click(net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(io.github.lucasaw2.hammersenchantments.client.ModKeys.TOGGLE_AUTO_SMELT));
         });
         step("mine with auto smelt on", 60, () -> {
             check(CHAT_KEYS.contains("hammersenchantments.message.auto_smelt_on"), "Toggle key turned Auto Smelt back on (message shown)");
