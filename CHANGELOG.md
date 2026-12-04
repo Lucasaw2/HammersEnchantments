@@ -14,6 +14,9 @@ upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the
   * the Ascension Tome (`ascensionTome`): no more tomes in loot, and existing tomes can no longer be used.
 * New startup config `config/hammersenchantments-startup.toml`: `hammers = false` removes every hammer and core
   recipe (and their recipe advancements) and hides them, for packs that only want the enchantments.
+* Russian translation. The Simplified Chinese, Brazilian Portuguese and Ukrainian translations now cover the whole
+  mod (enchantments, descriptions, Ascension Tome); the Ukrainian "Impact" hammers and cores got a clearer name.
+  Corrections from native speakers are welcome.
 
 ### Fixed
 * Docs: the gameplay config file is `config/hammersenchantments-synced.toml` (a world can override it in

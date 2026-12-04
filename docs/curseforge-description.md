@@ -66,7 +66,7 @@ Everything important is configurable (`config/hammersenchantments-synced.toml`) 
 **Modpack friendly**: every enchantment can be **turned off one by one**, as well as the Ascension Tome — a disabled enchantment can no longer be obtained, is hidden from the creative menu and JEI, and does nothing. Only want the enchantments? Set `hammers = false` in `config/hammersenchantments-startup.toml` to remove the hammers.
 
 ### 🌍 Languages
-English, Français, Italiano, Español, Deutsch.
+English, Français, Italiano, Español, Deutsch, Русский, Українська, Português (Brasil), 简体中文.
 
 ### Credits
 - Hammers are a fork of **[Just Hammers](https://www.curseforge.com/minecraft/mc-mods/just-hammers)** by ErrorMikey / Nanite (GPLv3), hammer textures by Rid.

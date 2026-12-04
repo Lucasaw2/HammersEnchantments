@@ -46,7 +46,8 @@ Melee, ranged, armour, tools, movement, shield and trident enchantments – see 
 Some highlights: **Vein Miner** (detects modded ores), **Auto Smelt** (ores give the furnace XP, works with Fortune, toggle key N),
 **Magnetism**, **Lumberjack**, **Last Stand**, **Wall Grip**. Fortune and Looting also give +15% XP per level.
 
-Descriptions in English, French, Italian, Spanish and German, compatible with *Enchantment Descriptions*.
+Descriptions in English, French, Italian, Spanish, German, Russian, Ukrainian, Brazilian Portuguese and Simplified
+Chinese, compatible with *Enchantment Descriptions*.
 
 ## Configuration
 
