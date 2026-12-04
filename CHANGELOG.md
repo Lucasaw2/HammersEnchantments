@@ -3,6 +3,13 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [1.1.1] for Minecraft 1.21.1 – 2026-12-04
+
+### Added
+* Optional **EMI** integration: each Ascension Tome is shown separately in the EMI item list, one per enchantment,
+  like with JEI. Disabled enchantments and features are hidden from EMI too. (EMI does not exist for Minecraft 26.x
+  yet, so the 26.x versions only have the JEI integration.)
+
 ## [1.1.0] for Minecraft 1.21.1 – 2026-12-04
 
 Same changes as 1.1.0 for 26.3. No new gameplay difference with 26.3 (the 1.21.1 differences listed in

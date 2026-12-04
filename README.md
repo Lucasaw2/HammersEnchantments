@@ -49,13 +49,15 @@ Some highlights: **Vein Miner** (detects modded ores), **Auto Smelt** (ores give
 Descriptions in English, French, Italian, Spanish, German, Russian, Ukrainian, Brazilian Portuguese and Simplified
 Chinese, compatible with *Enchantment Descriptions*.
 
+Optional integrations: **JEI** and **EMI** show one entry per Ascension Tome (one per enchantment).
+
 ## Configuration
 
 - Gameplay (decided by the server, sent to players): `config/hammersenchantments-server.toml`
   (a world can override it with `<world>/serverconfig/hammersenchantments-server.toml`).
 - **Turn parts of the mod off** in its `[features]` section: the Ascension Tome, and each of the 44 enchantments one by
   one. A disabled enchantment can no longer be obtained (enchanting table, villagers, loot, mob equipment, tomes), is
-  hidden from the creative menu and JEI, and has no effect, even on items that already have it. Nothing is deleted from
+  hidden from the creative menu, JEI and EMI, and has no effect, even on items that already have it. Nothing is deleted from
   the world: turn it back on and it works again.
 - Startup: `config/hammersenchantments-startup.toml`. `hammers = false` removes every hammer and core recipe and hides
   them, for packs that only want the enchantments (restart the game; same value on the server and the players).
@@ -73,6 +75,7 @@ Requirements: **Java 21** (Gradle downloads it automatically if missing).
 ./gradlew runClient             # play-test
 ./gradlew runGameTestServer     # 63 automated in-game tests
 ./gradlew runClientAutoTest     # the client plays by itself: /enchant checks + screenshots
+./gradlew runClientAutoTest -Precipe_viewer=emi   # same with EMI instead of JEI
 ./gradlew runRecordClips        # the client plays short scenes and saves the frames,
 sh tools/make_gifs.sh           # ... turned into docs/gifs/*.gif (needs ffmpeg)
 ```

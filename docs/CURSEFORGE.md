@@ -96,7 +96,7 @@ Max **2 tomes per item**. Protection and single-level enchantments can't be rais
 ### ⚙️ Config & datapacks
 Everything important is configurable (`config/hammersenchantments-server.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
 
-**Modpack friendly**: every enchantment can be **turned off one by one**, as well as the Ascension Tome — a disabled enchantment can no longer be obtained, is hidden from the creative menu and JEI, and does nothing. Only want the enchantments? Set `hammers = false` in `config/hammersenchantments-startup.toml` to remove the hammers.
+**Modpack friendly**: every enchantment can be **turned off one by one**, as well as the Ascension Tome — a disabled enchantment can no longer be obtained, is hidden from the creative menu, JEI and EMI, and does nothing. Only want the enchantments? Set `hammers = false` in `config/hammersenchantments-startup.toml` to remove the hammers.
 
 ### 🌍 Languages
 English, Français, Italiano, Español, Deutsch, Русский, Українська, Português (Brasil), 简体中文. Descriptions compatible with **Enchantment Descriptions**.
