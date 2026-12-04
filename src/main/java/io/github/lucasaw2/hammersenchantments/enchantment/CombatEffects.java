@@ -1,6 +1,5 @@
 package io.github.lucasaw2.hammersenchantments.enchantment;
 
-import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -17,14 +16,12 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.EntityJoinLevelEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.LivingDamageEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.LivingDeathEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.LivingIncomingDamageEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.LivingShieldBlockEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.AttackEntityEvent;
 
 import java.util.Comparator;
 
@@ -35,7 +32,6 @@ import static io.github.lucasaw2.hammersenchantments.enchantment.EnchantUtil.lev
  * Vampirism, Executioner, Frostbite, Momentum, Reaper, Stagger, Retaliation, Precision,
  * Hunter's Mark, Ricochet, Longshot, Salvage, Counterguard.
  */
-@EventBusSubscriber(modid = HammersEnchantments.MOD_ID)
 public final class CombatEffects {
     private static final int COMBO_WINDOW = 60;          // 3 s between two hits of the same combo
     private static final int MARK_WINDOW = 200;          // 10 s between two arrows of Hunter's Mark
@@ -48,11 +44,10 @@ public final class CombatEffects {
     }
 
     private static ModAttachments.State state(Entity entity) {
-        return entity.getData(ModAttachments.STATE);
+        return entity.getAttachedOrCreate(ModAttachments.STATE);
     }
 
     /** Remember whether the attack was fully charged before vanilla resets the attack strength. */
-    @SubscribeEvent
     public static void onAttack(AttackEntityEvent event) {
         Player player = event.getEntity();
         ModAttachments.State state = state(player);
@@ -66,7 +61,6 @@ public final class CombatEffects {
     }
 
     /** Damage bonuses (applied before armour, like Sharpness). */
-    @SubscribeEvent
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
         LivingEntity target = event.getEntity();
         DamageSource source = event.getSource();
@@ -143,7 +137,7 @@ public final class CombatEffects {
             }
 
             int longshot = level(weapon, ModEnchantments.LONGSHOT);
-            Vec3 from = arrow.getData(ModAttachments.ARROW).shotFrom;
+            Vec3 from = arrow.getAttachedOrCreate(ModAttachments.ARROW).shotFrom;
             if (longshot > 0 && from != null) {
                 double distance = from.distanceTo(target.position());
                 if (distance > LONGSHOT_MIN_DISTANCE) {
@@ -158,7 +152,6 @@ public final class CombatEffects {
     }
 
     /** Effects after the damage was really dealt. */
-    @SubscribeEvent
     public static void onDamageDealt(LivingDamageEvent.Post event) {
         LivingEntity target = event.getEntity();
         if (!(target.level() instanceof ServerLevel level) || event.getNewDamage() <= 0) {
@@ -221,7 +214,7 @@ public final class CombatEffects {
             }
 
             int ricochet = level(weapon, ModEnchantments.RICOCHET);
-            if (ricochet > 0 && !arrow.getData(ModAttachments.ARROW).ricochet && level.getRandom().nextFloat() < 0.25F * ricochet) {
+            if (ricochet > 0 && !arrow.getAttachedOrCreate(ModAttachments.ARROW).ricochet && level.getRandom().nextFloat() < 0.25F * ricochet) {
                 ricochet(level, shooter, target, arrow, weapon);
             }
         }
@@ -244,16 +237,15 @@ public final class CombatEffects {
         bounce.shoot(aim.x, aim.y, aim.z, 1.6F, 0.0F);
         bounce.setBaseDamage(1.0D); // half of a normal arrow (Power still applies through the bow)
         bounce.pickup = AbstractArrow.Pickup.DISALLOWED;
-        bounce.getData(ModAttachments.ARROW).ricochet = true;
+        bounce.getAttachedOrCreate(ModAttachments.ARROW).ricochet = true;
         level.addFreshEntity(bounce);
         level.playSound(null, hit.getX(), hit.getY(), hit.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 0.6F, 1.6F);
     }
 
     /** Remember where each player arrow was shot from (Longshot). */
-    @SubscribeEvent
     public static void onArrowSpawn(EntityJoinLevelEvent event) {
         if (!event.getLevel().isClientSide() && event.getEntity() instanceof AbstractArrow arrow && arrow.getOwner() instanceof Player shooter) {
-            ModAttachments.ArrowInfo info = arrow.getData(ModAttachments.ARROW);
+            ModAttachments.ArrowInfo info = arrow.getAttachedOrCreate(ModAttachments.ARROW);
             if (info.shotFrom == null) {
                 info.shotFrom = shooter.position();
             }
@@ -261,7 +253,6 @@ public final class CombatEffects {
     }
 
     /** Reaper: killing a monster repairs the weapon a little. */
-    @SubscribeEvent
     public static void onKill(LivingDeathEvent event) {
         if (event.getEntity() instanceof Enemy && event.getSource().getDirectEntity() instanceof Player player) {
             ItemStack weapon = player.getMainHandItem();
@@ -273,7 +264,6 @@ public final class CombatEffects {
     }
 
     /** Counterguard: blocking a melee hit with the shield empowers the next attack. */
-    @SubscribeEvent
     public static void onShieldBlock(LivingShieldBlockEvent event) {
         if (event.getEntity() instanceof Player player && event.getBlocked() && event.getDamageSource().isDirect()
                 && event.getDamageSource().getEntity() instanceof LivingEntity) {

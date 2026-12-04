@@ -2,6 +2,14 @@
 
 **Hammers & Enchantments** brings two things to vanilla+ survival (and especially hardcore): hammers where every block counts, and 44 hand-made enchantments.
 
+### 📦 Versions
+| Loader | Minecraft | Also needs |
+|---|---|---|
+| **NeoForge** | 1.21.1, 26.2, 26.3 | — |
+| **Fabric** | 1.21.1, 26.3 | **Fabric API**, **Forge Config API Port** |
+
+Same features, balance and translations on every version.
+
 ### ⛏️ Hammers that respect your enchantments
 Mine **3x3, 3x3x3, 5x5, 5x5x3 or 5x5x5** areas with stone, iron, gold, diamond and netherite hammers.
 Unlike most hammer mods, **every block of the area is mined exactly like a block you mine by hand**:
@@ -61,9 +69,12 @@ Max **2 tomes per item**. Protection and single-level enchantments can't be rais
 ![Ascension Tomes](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/creative_tab_en.png)
 
 ### ⚙️ Config & datapacks
-Everything important is configurable (`config/hammersenchantments-server.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
+Everything important is configurable (`config/hammersenchantments-server.toml` — named `hammersenchantments-synced.toml` on NeoForge 26.3) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
 
 **Modpack friendly**: every enchantment can be **turned off one by one**, as well as the Ascension Tome — a disabled enchantment can no longer be obtained, is hidden from the creative menu, JEI and EMI, and does nothing. Only want the enchantments? Set `hammers = false` in `config/hammersenchantments-startup.toml` to remove the hammers.
+
+### 🔌 Compatibility
+**JEI** (every version, NeoForge and Fabric) and **EMI** (1.21.1, NeoForge and Fabric — EMI does not exist for 26.x yet) show one entry per Ascension Tome. Book descriptions are compatible with **Enchantment Descriptions**.
 
 ### 🌍 Languages
 English, Français, Italiano, Español, Deutsch, Русский, Українська, Português (Brasil), 简体中文.

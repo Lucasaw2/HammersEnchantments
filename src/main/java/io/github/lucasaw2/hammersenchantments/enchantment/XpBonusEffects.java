@@ -1,29 +1,23 @@
 package io.github.lucasaw2.hammersenchantments.enchantment;
 
-import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import io.github.lucasaw2.hammersenchantments.ModConfigs;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.LivingExperienceDropEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.BlockDropsEvent;
 
 /**
  * Vanilla tweak: Fortune gives more XP from blocks that already give XP (ores...), and Looting gives more XP
  * from mobs. +15 % per level by default (config "fortuneLootingXpBonus", 0 disables it).
  * Done in Java so the vanilla enchantment files are not replaced.
  */
-@EventBusSubscriber(modid = HammersEnchantments.MOD_ID)
 public final class XpBonusEffects {
     private XpBonusEffects() {
     }
 
     /** Runs before Auto Smelt adds the smelting XP, so only the block's own XP is boosted. */
-    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onBlockDrops(BlockDropsEvent event) {
         int fortune = EnchantUtil.level(event.getTool(), Enchantments.FORTUNE);
         if (fortune > 0 && event.getDroppedExperience() > 0) {
@@ -31,7 +25,6 @@ public final class XpBonusEffects {
         }
     }
 
-    @SubscribeEvent
     public static void onMobXp(LivingExperienceDropEvent event) {
         Player player = event.getAttackingPlayer();
         if (player == null || event.getDroppedExperience() <= 0) {

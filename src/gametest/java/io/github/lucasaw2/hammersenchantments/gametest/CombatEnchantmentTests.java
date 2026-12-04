@@ -22,11 +22,9 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.damagesource.DamageContainer;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
-import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import io.github.lucasaw2.hammersenchantments.platform.ModEvents;
+import io.github.lucasaw2.hammersenchantments.platform.event.LivingDamageEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.LivingShieldBlockEvent;
 
 import static io.github.lucasaw2.hammersenchantments.gametest.TestKit.*;
 
@@ -131,8 +129,7 @@ public final class CombatEnchantmentTests {
         ItemStack weapon = sword(helper, ModEnchantments.RETALIATION, 3);
         float normal = melee(player, plain, weapon);
         player.setItemInHand(InteractionHand.MAIN_HAND, weapon);
-        DamageContainer hit = new DamageContainer(helper.getLevel().damageSources().mobAttack(attacker), 3.0F);
-        CombatEffects.onDamageDealt(new LivingDamageEvent.Post(player, hit));
+        CombatEffects.onDamageDealt(new LivingDamageEvent.Post(player, helper.getLevel().damageSources().mobAttack(attacker), 3.0F));
         float boosted = melee(player, target, weapon);
         check(helper, boosted >= normal + 4.0F, "Retaliation III should add 4.5 damage: " + normal + " -> " + boosted);
         helper.succeed();
@@ -146,7 +143,7 @@ public final class CombatEnchantmentTests {
         player.setItemInHand(InteractionHand.OFF_HAND, enchanted(helper, Items.SHIELD, ModEnchantments.COUNTERGUARD, 2));
         float normal = melee(player, plain, new ItemStack(Items.DIAMOND_SWORD));
         CombatEffects.onShieldBlock(new LivingShieldBlockEvent(player,
-                new DamageContainer(helper.getLevel().damageSources().mobAttack(attacker), 3.0F), true));
+                helper.getLevel().damageSources().mobAttack(attacker), 3.0F, true));
         float boosted = melee(player, target, new ItemStack(Items.DIAMOND_SWORD));
         check(helper, boosted >= normal + 3.5F, "Counterguard II should add 4 damage: " + normal + " -> " + boosted);
         helper.succeed();
@@ -174,8 +171,8 @@ public final class CombatEnchantmentTests {
         int normal = 0;
         int looted = 0;
         for (int i = 0; i < 200; i++) {
-            normal += NeoForge.EVENT_BUS.post(new LivingExperienceDropEvent(husk, plain, 5)).getDroppedExperience();
-            looted += NeoForge.EVENT_BUS.post(new LivingExperienceDropEvent(husk, looter, 5)).getDroppedExperience();
+            normal += ModEvents.experienceDrop(husk, plain, 5);
+            looted += ModEvents.experienceDrop(husk, looter, 5);
         }
         HammersEnchantments.LOGGER.info("[GameTest] Husk XP over 200 kills: {} normally, {} with Looting III", normal, looted);
         check(helper, normal == 1000, "Without Looting the XP changed: " + normal);
@@ -198,6 +195,9 @@ public final class CombatEnchantmentTests {
     static void undertow(GameTestHelper helper) {
         // Golems fall to y = 0 (the floor of the 1.21.1 test area): the water must be at their feet
         helper.setBlock(new BlockPos(5, 0, 8), Blocks.WATER);
+        // No rain at all: the test environment sets clear weather, but rain only fades out slowly, so stop it now
+        helper.getLevel().setRainLevel(0.0F);
+        helper.getLevel().setThunderLevel(0.0F);
         helper.setBlock(new BlockPos(5, 1, 8), Blocks.WATER);
         IronGolem wet = golem(helper, 5, 8);
         IronGolem dry = golem(helper, 1, 8);

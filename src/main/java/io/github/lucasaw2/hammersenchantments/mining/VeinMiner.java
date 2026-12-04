@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.Tags;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -50,7 +50,7 @@ public final class VeinMiner {
         if (state.isAir() || state.is(VEIN_BLACKLIST)) {
             return false;
         }
-        if (state.is(Tags.Blocks.ORES) || state.is(VEIN_MINEABLE)) {
+        if (state.is(ConventionalBlockTags.ORES) || state.is(VEIN_MINEABLE)) {
             return true;
         }
         return ModConfigs.get(ModConfigs.VEIN_MINER_NAME_DETECTION)

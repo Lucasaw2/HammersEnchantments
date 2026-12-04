@@ -12,7 +12,10 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          # Java 21 compiles and runs Minecraft 1.21.1; Java 25 runs Gradle (needed by Loom 1.19)
+          java-version: |
+            21
+            25
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
         run: ./gradlew build --no-daemon
@@ -20,5 +23,5 @@ jobs:
         run: ./gradlew runGameTestServer --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: hammers-enchantments
+          name: hammers-enchantments-fabric
           path: build/libs/*.jar

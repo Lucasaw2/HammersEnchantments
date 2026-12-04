@@ -3,6 +3,7 @@ package io.github.lucasaw2.hammersenchantments.gametest.client;
 import com.mojang.blaze3d.platform.NativeImage;
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import io.github.lucasaw2.hammersenchantments.enchantment.ModEnchantments;
+import net.fabricmc.fabric.api.client.itemgroup.v1.FabricCreativeInventoryScreen;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
@@ -28,15 +29,9 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayDeque;
@@ -57,7 +52,6 @@ import java.util.List;
  * </ol>
  * Results: runs/autotest/autotest/report.txt and runs/autotest/screenshots/*.png
  */
-@EventBusSubscriber(modid = HammersEnchantments.MOD_ID, value = Dist.CLIENT)
 public final class ClientAutoTest {
     private static final boolean ENABLED = Boolean.getBoolean("hammersenchantments.autotest");
 
@@ -97,8 +91,8 @@ public final class ClientAutoTest {
         mc.options.save();
     }
 
-    @SubscribeEvent
-    public static void onTick(ClientTickEvent.Post event) {
+    /** Called at the end of every client tick (registered by GameTestClient). */
+    public static void onTick() {
         if (!ENABLED) {
             return;
         }
@@ -145,20 +139,20 @@ public final class ClientAutoTest {
         wait = step.waitAfter();
     }
 
-    @SubscribeEvent
-    public static void onChat(ClientChatReceivedEvent event) {
+    /** Called for every chat and system message (registered by GameTestClient). */
+    public static void onChat(net.minecraft.network.chat.Component message) {
         if (!ENABLED) {
             return;
         }
-        CHAT_LOG.add(event.getMessage().getString());
-        if (event.getMessage().getContents() instanceof TranslatableContents contents) {
+        CHAT_LOG.add(message.getString());
+        if (message.getContents() instanceof TranslatableContents contents) {
             CHAT_KEYS.add(contents.getKey());
         }
     }
 
     /** EMI builds its item list in the background after joining the world: retry for up to ~30 seconds. */
     private static void checkEmi(int attemptsLeft) {
-        if (!net.neoforged.fml.ModList.get().isLoaded("emi")) {
+        if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("emi")) {
             info("EMI not installed, skipped");
             return;
         }
@@ -343,7 +337,7 @@ public final class ClientAutoTest {
 
         // JEI (installed in dev runs): one entry per Ascension Tome
         step("check jei", 5, () -> {
-            if (!net.neoforged.fml.ModList.get().isLoaded("jei")) {
+            if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("jei")) {
                 info("JEI not installed, skipped");
                 return;
             }
@@ -445,7 +439,7 @@ public final class ClientAutoTest {
         });
         step("press toggle (off)", 15, () -> {
             CHAT_KEYS.clear();
-            KeyMapping.click(io.github.lucasaw2.hammersenchantments.client.ModKeys.TOGGLE_AUTO_SMELT.getKey());
+            KeyMapping.click(net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(io.github.lucasaw2.hammersenchantments.client.ModKeys.TOGGLE_AUTO_SMELT));
         });
         step("mine with auto smelt off", 60, () -> {
             check(CHAT_KEYS.contains("hammersenchantments.message.auto_smelt_off"), "Toggle key turned Auto Smelt off (message shown)");
@@ -459,7 +453,7 @@ public final class ClientAutoTest {
             command("kill @e[type=item]");
             command("clear @s minecraft:raw_iron");
             CHAT_KEYS.clear();
-            KeyMapping.click(io.github.lucasaw2.hammersenchantments.client.ModKeys.TOGGLE_AUTO_SMELT.getKey());
+            KeyMapping.click(net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(io.github.lucasaw2.hammersenchantments.client.ModKeys.TOGGLE_AUTO_SMELT));
         });
         step("mine with auto smelt on", 60, () -> {
             check(CHAT_KEYS.contains("hammersenchantments.message.auto_smelt_on"), "Toggle key turned Auto Smelt back on (message shown)");
@@ -550,12 +544,11 @@ public final class ClientAutoTest {
             fail("creative screen is not open");
             return;
         }
-        try {
-            Method select = CreativeModeInventoryScreen.class.getDeclaredMethod("selectTab", CreativeModeTab.class);
-            select.setAccessible(true);
-            select.invoke(screen, tab);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
+        // Fabric API splits the tabs into pages: setSelectedItemGroup also opens the tab's page
+        FabricCreativeInventoryScreen pages = (FabricCreativeInventoryScreen) screen;
+        pages.setSelectedItemGroup(tab);
+        if (pages.getSelectedItemGroup() != tab) {
+            fail("could not select the creative tab " + tab.getDisplayName().getString());
         }
         if (hoverSlot >= 0) {
             hoverSlot(hoverSlot);

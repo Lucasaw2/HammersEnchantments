@@ -2,7 +2,7 @@
 
 # Hammers & Enchantments
 
-A **vanilla+** NeoForge mod for Minecraft **1.21.1** (NeoForge 21.1) that combines:
+A **vanilla+** Fabric mod for Minecraft **1.21.1** (this is the Fabric version; a NeoForge version also exists) that combines:
 
 1. **Hammers** that mine 3x3 up to 5x5x5 – a fork of [Just Hammers](https://github.com/nanite/JustHammers)
    by **ErrorMikey / Nanite**, reworked so every block of the area is mined exactly like a block you mine by hand:
@@ -66,9 +66,14 @@ Optional integrations: **JEI** and **EMI** show one entry per Ascension Tome (on
   crushing table (`data_maps/item/crushing.json`), tags (`vein_mineable`, `hammer_disposable`,
   `ascension_blacklist`, ...).
 
+## Installation
+
+Fabric Loader 0.20.1+ with **Fabric API** and **Forge Config API Port** (both required). JEI or EMI is optional.
+Differences with the NeoForge version are listed in the [CHANGELOG](CHANGELOG.md).
+
 ## Building
 
-Requirements: **Java 21** (Gradle downloads it automatically if missing).
+Requirements: **Java 25** to run Gradle and **Java 21** for the mod (Gradle downloads them automatically if missing).
 
 ```
 ./gradlew build                 # jar in build/libs/

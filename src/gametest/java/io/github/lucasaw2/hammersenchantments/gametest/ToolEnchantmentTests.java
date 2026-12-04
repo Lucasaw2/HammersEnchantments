@@ -143,7 +143,7 @@ public final class ToolEnchantmentTests {
     static void autoSmeltTurnedOff(GameTestHelper helper) {
         wall(helper, Blocks.IRON_ORE.defaultBlockState(), 3, 1);
         ServerPlayer player = playerLookingAtCenter(helper, enchanted(helper, HammerItems.IRON_HAMMER.get(), ModEnchantments.AUTO_SMELT, 1));
-        player.setData(io.github.lucasaw2.hammersenchantments.enchantment.ModAttachments.AUTO_SMELT_DISABLED, true);
+        player.setAttached(io.github.lucasaw2.hammersenchantments.enchantment.ModAttachments.AUTO_SMELT_DISABLED, true);
         mineCenter(helper, player);
         int raw = countDrops(helper, Items.RAW_IRON);
         int ingots = countDrops(helper, Items.IRON_INGOT);

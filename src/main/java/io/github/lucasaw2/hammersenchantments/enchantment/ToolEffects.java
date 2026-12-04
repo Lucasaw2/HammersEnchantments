@@ -22,12 +22,10 @@ import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.LivingEntityUseItemEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.BlockDropsEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.BreakBlockEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.PlayerTickEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +37,6 @@ import static io.github.lucasaw2.hammersenchantments.enchantment.EnchantUtil.lev
  * Auto Smelt, Crushing, Disposal, Replenish, Endurance (streak tracking), Magnetism,
  * Quickdraw, Wall Grip, Glider.
  */
-@EventBusSubscriber(modid = HammersEnchantments.MOD_ID)
 public final class ToolEffects {
     /** Items that Auto Smelt never smelts (empty by default, fill it with a datapack). */
     public static final TagKey<Item> AUTO_SMELT_BLACKLIST = TagKey.create(Registries.ITEM, HammersEnchantments.id("auto_smelt_blacklist"));
@@ -54,7 +51,6 @@ public final class ToolEffects {
 
     // ------------------------------------------------------------------ Drops
 
-    @SubscribeEvent
     public static void onBlockDrops(BlockDropsEvent event) {
         ItemStack tool = event.getTool();
         if (tool.isEmpty()) {
@@ -90,13 +86,13 @@ public final class ToolEffects {
 
     /** False when the player turned Auto Smelt off with its key. */
     public static boolean isAutoSmeltEnabled(@org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity breaker) {
-        return !(breaker instanceof Player player && player.getData(ModAttachments.AUTO_SMELT_DISABLED));
+        return !(breaker instanceof Player player && player.getAttachedOrCreate(ModAttachments.AUTO_SMELT_DISABLED));
     }
 
     /** Called when the player presses the toggle key: flips the setting and tells the player. */
     public static void toggleAutoSmelt(ServerPlayer player) {
-        boolean disabled = !player.getData(ModAttachments.AUTO_SMELT_DISABLED);
-        player.setData(ModAttachments.AUTO_SMELT_DISABLED, disabled);
+        boolean disabled = !player.getAttachedOrCreate(ModAttachments.AUTO_SMELT_DISABLED);
+        player.setAttached(ModAttachments.AUTO_SMELT_DISABLED, disabled);
         player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
                 disabled ? "hammersenchantments.message.auto_smelt_off" : "hammersenchantments.message.auto_smelt_on"), true);
     }
@@ -192,12 +188,11 @@ public final class ToolEffects {
     // ------------------------------------------------------------------ Endurance
 
     /** Tracks how many times in a row the player mined the same kind of block. */
-    @SubscribeEvent
-    public static void onBreak(BlockEvent.BreakEvent event) {
+    public static void onBreak(BreakBlockEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player)) {
             return;
         }
-        ModAttachments.State state = player.getData(ModAttachments.STATE);
+        ModAttachments.State state = player.getAttachedOrCreate(ModAttachments.STATE);
         long now = player.level().getGameTime();
         Block block = event.getState().getBlock();
         if (block == state.lastMinedBlock && now - state.lastMinedTick <= STREAK_WINDOW) {
@@ -218,7 +213,7 @@ public final class ToolEffects {
         if (endurance <= 0 || amount <= 0) {
             return amount;
         }
-        ModAttachments.State state = player.getData(ModAttachments.STATE);
+        ModAttachments.State state = player.getAttachedOrCreate(ModAttachments.STATE);
         if (player.level().getGameTime() - state.lastMinedTick > STREAK_WINDOW) {
             return amount;
         }
@@ -234,13 +229,11 @@ public final class ToolEffects {
 
     // ------------------------------------------------------------------ Per-tick effects
 
-    @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Pre event) {
         magnetism(event.getEntity());
     }
 
     /** After the vanilla movement of this tick, so nothing overrides the change before the next move. */
-    @SubscribeEvent
     public static void onPlayerTickEnd(PlayerTickEvent.Post event) {
         movement(event.getEntity());
     }
@@ -307,7 +300,6 @@ public final class ToolEffects {
     }
 
     /** Quickdraw: the bow draws 25 % / 50 % faster (both sides, so the animation matches). */
-    @SubscribeEvent
     public static void onUseTick(LivingEntityUseItemEvent.Tick event) {
         ItemStack stack = event.getItem();
         if (!(stack.getItem() instanceof BowItem)) {

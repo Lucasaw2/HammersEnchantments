@@ -31,15 +31,15 @@ GNU General Public License v3.0 (GPL-3.0) — required because the hammers are a
 - Issues: https://github.com/Lucasaw2/HammersEnchantments/issues
 
 ## Relations (Relations tab)
-- Required: none (NeoForge only)
+- Required: Fabric API, Forge Config API Port
 - Optional: Enchantment Descriptions (descriptions are compatible), JEI/EMI (recipes)
 
 ## File upload
-- File: `build/libs/hammers-enchantments-neoforge-<version>+mc1.21.1.jar` (not the `-sources` one)
-- Display name: `Hammers & Enchantments <version>`
+- File: `build/libs/hammers-enchantments-fabric-<version>+mc1.21.1.jar` (not the `-sources` one)
+- Display name: `Hammers & Enchantments <version> FABRIC (1.21.1)` (e.g. `Hammers & Enchantments 1.1.1 FABRIC (1.21.1)`)
 - Release type: Release (or Beta for the first version)
-- Game version: 1.21.1 — Mod loader: NeoForge (21.1) — Java 21 — Environment: Client & Server
-- Changelog: copy the section of that version in `CHANGELOG.md`
+- Game version: 1.21.1 — Mod loader: Fabric — Java 21 — Environment: Client & Server
+- Changelog: copy the Fabric section of that version in `CHANGELOG.md`
 
 ---
 
@@ -113,4 +113,3 @@ English, Français, Italiano, Español, Deutsch, Русский, Українс�
 
 ## Future versions (ideas)
 - Port to the next Minecraft versions (26.4+) as they come out; versions for older 1.21.x are possible but need backports of the data-driven enchantment format (1.21+ only).
-- A Fabric version is possible later (Just Hammers had one), but would need the enchantment effects rewritten for Fabric events.

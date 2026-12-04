@@ -5,11 +5,18 @@
   "minVersion": "0.8",
   "mixins": [
     "AnvilMenuMixin",
+    "BlockMixin",
     "EnchantBookForEmeraldsMixin",
     "EnchantRandomlyFunctionMixin",
     "EnchantmentHelperMixin",
     "EntityMixin",
+    "FarmlandBlockMixin",
     "ItemStackMixin",
+    "LivingEntityMixin",
+    "LootContextAccessor",
+    "LootTableMixin",
+    "PlayerMixin",
+    "ServerLevelMixin",
     "ServerPlayerGameModeMixin"
   ],
   "client": [
