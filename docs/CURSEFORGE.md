@@ -36,7 +36,7 @@ GNU General Public License v3.0 (GPL-3.0) — required because the hammers are a
 
 ## File upload
 - File: `build/libs/hammers-enchantments-fabric-<version>+mc26.2.jar` (not the `-sources` one)
-- Display name: `Hammers & Enchantments <version>`
+- Display name: `Hammers & Enchantments <version> FABRIC (26.2)`
 - Release type: Release (or Beta for the first version)
 - Game version: 26.2 — Mod loader: Fabric — Java 25 — Environment: Client & Server
 - Changelog: copy the Fabric section of that version in `CHANGELOG.md`
