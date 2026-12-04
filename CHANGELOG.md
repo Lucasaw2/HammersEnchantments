@@ -3,6 +3,12 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [1.1.1] for Minecraft 26.1.2 – 2026-12-04
+
+### Fixed
+* Works with every NeoForge 26.1.2 build from 26.1.2.71. 1.1.0 for 26.1.2 asked for NeoForge 26.1.2.130 or newer,
+  so games with an older NeoForge 26.1.2 refused to start.
+
 ## [1.1.0] for Minecraft 26.1.2 – 2026-12-04
 
 ### Changed
