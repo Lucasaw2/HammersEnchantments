@@ -156,6 +156,21 @@ public final class ClientAutoTest {
         }
     }
 
+    /** EMI builds its item list in the background after joining the world: retry for up to ~30 seconds. */
+    private static void checkEmi(int attemptsLeft) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("emi")) {
+            info("EMI not installed, skipped");
+            return;
+        }
+        long tomes = io.github.lucasaw2.hammersenchantments.compat.emi.EmiCompat.tomesInIndex();
+        int expected = io.github.lucasaw2.hammersenchantments.ascension.Ascension.ascendable(Minecraft.getInstance().level.registryAccess()).size();
+        if (tomes != expected && attemptsLeft > 0) {
+            STEPS.addFirst(new Step("check emi (waiting for EMI)", 20, () -> checkEmi(attemptsLeft - 1)));
+            return;
+        }
+        check(tomes == expected && tomes > 1, "EMI shows " + tomes + " Ascension Tomes (one per enchantment: " + expected + ")");
+    }
+
     private static void step(String name, int waitAfter, Runnable action) {
         STEPS.add(new Step(name, waitAfter, action));
     }
@@ -342,6 +357,9 @@ public final class ClientAutoTest {
             int expected = io.github.lucasaw2.hammersenchantments.ascension.Ascension.ascendable(Minecraft.getInstance().level.registryAccess()).size();
             check(tomes == expected && tomes > 1, "JEI shows " + tomes + " Ascension Tomes (one per enchantment: " + expected + ")");
         });
+
+        // EMI (installed in dev runs with -Precipe_viewer=emi): one entry per Ascension Tome
+        step("check emi", 5, () -> checkEmi(30));
 
         // 3. Nightwalker brightness in a dark room
         step("dark room", 60, () -> {

@@ -95,13 +95,29 @@ repositories {
             includeGroup 'net.mezzdev.config'
         }
     }
+    // EMI (optional integration: one entry per Ascension Tome in the item list; EMI exists up to Minecraft 1.21.1)
+    maven {
+        url = 'https://maven.terraformersmc.com/releases'
+        content {
+            includeGroup 'dev.emi'
+        }
+    }
 }
+
+// Recipe viewer put in the dev runs: jei (default) or emi, e.g. ./gradlew runClientAutoTest -Precipe_viewer=emi
+def recipeViewer = providers.gradleProperty('recipe_viewer').getOrElse('jei')
 
 dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    // Full JEI only in dev runs (runClient, runClientAutoTest), never required by the mod
-    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    compileOnly "dev.emi:emi-neoforge:${emi_version}:api"
+    // The full JEI or EMI only in dev runs (runClient, runClientAutoTest), never required by the mod
+    if (recipeViewer == 'emi') {
+        localRuntime "dev.emi:emi-neoforge:${emi_version}"
+    } else {
+        localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    }
     gametestCompileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    gametestCompileOnly "dev.emi:emi-neoforge:${emi_version}:api"
 }
 
 // Fills ${...} placeholders in src/main/templates (neoforge.mods.toml)
