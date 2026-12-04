@@ -2,34 +2,37 @@ package io.github.lucasaw2.hammersenchantments.enchantment;
 
 import com.mojang.serialization.Codec;
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jspecify.annotations.Nullable;
 
 import java.util.UUID;
-import java.util.function.Supplier;
 
-/** Small pieces of state stored on entities (cooldowns, hit streaks...). */
+/**
+ * Small pieces of state stored on entities (cooldowns, hit streaks...), with Fabric's Data Attachment API.
+ * Read them with {@code entity.getAttachedOrCreate(TYPE)}, change saved values with {@code entity.setAttached(TYPE, value)}.
+ */
 public final class ModAttachments {
-    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, HammersEnchantments.MOD_ID);
-
     /** Transient combat / mining / movement memory of a living entity (not saved). */
-    public static final Supplier<AttachmentType<State>> STATE = ATTACHMENT_TYPES.register("state",
-            () -> AttachmentType.builder(State::new).build());
+    public static final AttachmentType<State> STATE = AttachmentRegistry.create(HammersEnchantments.id("state"),
+            builder -> builder.initializer(State::new));
 
     /** Game time at which Last Stand can trigger again (saved, so relogging does not reset it). */
-    public static final Supplier<AttachmentType<Long>> LAST_STAND_READY_AT = ATTACHMENT_TYPES.register("last_stand_ready_at",
-            () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG.fieldOf("ready_at")).build());
+    public static final AttachmentType<Long> LAST_STAND_READY_AT = AttachmentRegistry.create(HammersEnchantments.id("last_stand_ready_at"),
+            builder -> builder.initializer(() -> 0L).persistent(Codec.LONG));
 
     /** Auto Smelt turned off by the player with its key (saved, kept after death). */
-    public static final Supplier<AttachmentType<Boolean>> AUTO_SMELT_DISABLED = ATTACHMENT_TYPES.register("auto_smelt_disabled",
-            () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("disabled")).copyOnDeath().build());
+    public static final AttachmentType<Boolean> AUTO_SMELT_DISABLED = AttachmentRegistry.create(HammersEnchantments.id("auto_smelt_disabled"),
+            builder -> builder.initializer(() -> false).persistent(Codec.BOOL).copyOnDeath());
 
     /** Where an arrow was shot from (Longshot) and whether it is a ricochet copy. */
-    public static final Supplier<AttachmentType<ArrowInfo>> ARROW = ATTACHMENT_TYPES.register("arrow",
-            () -> AttachmentType.builder(ArrowInfo::new).build());
+    public static final AttachmentType<ArrowInfo> ARROW = AttachmentRegistry.create(HammersEnchantments.id("arrow"),
+            builder -> builder.initializer(ArrowInfo::new));
+
+    /** Loads this class, which registers the attachment types. */
+    public static void init() {
+    }
 
     public static final class State {
         // Melee

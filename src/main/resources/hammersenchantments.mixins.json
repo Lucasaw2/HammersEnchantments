@@ -4,10 +4,17 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "mixins": [
+    "AnvilMenuMixin",
+    "BlockMixin",
     "EnchantRandomlyFunctionMixin",
     "EnchantmentHelperMixin",
     "EntityMixin",
+    "FarmlandBlockMixin",
     "ItemStackMixin",
+    "LivingEntityMixin",
+    "LootContextAccessor",
+    "PlayerMixin",
+    "ServerLevelMixin",
     "ServerPlayerGameModeMixin"
   ],
   "client": [

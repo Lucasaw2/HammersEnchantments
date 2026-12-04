@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.BlockDropsEvent;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
@@ -24,7 +24,7 @@ import java.util.UUID;
 
 /**
  * Breaks extra blocks (hammer area, vein, tree...) exactly like a player mining them one by one:
- * every block goes through the vanilla/NeoForge {@code destroyBlock} code, so XP, Fortune, Silk Touch,
+ * every block goes through the vanilla {@code destroyBlock} code, so XP, Fortune, Silk Touch,
  * Unbreaking, protection mods and every other enchantment apply to each block.
  */
 public final class AreaMining {

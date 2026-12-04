@@ -1,9 +1,6 @@
 {
   "type": "hammersenchantments:add_enchanted_book",
-  "condition": {
-    "type": "neoforge:loot_table_id",
-    "loot_table_id": "minecraft:chests/ancient_city"
-  },
+  "loot_table": "minecraft:chests/ancient_city",
   "enchantment": "hammersenchantments:nightwalker",
   "level": 1,
   "chance": 0.03

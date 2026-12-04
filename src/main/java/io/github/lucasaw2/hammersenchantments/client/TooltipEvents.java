@@ -3,6 +3,8 @@ package io.github.lucasaw2.hammersenchantments.client;
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import io.github.lucasaw2.hammersenchantments.ModConfigs;
 import io.github.lucasaw2.hammersenchantments.ascension.Ascension;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -10,25 +12,19 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.List;
 
 /** Extra tooltip lines: number of Ascension Tomes on an item, and short descriptions of this mod's enchantments. */
-@EventBusSubscriber(modid = HammersEnchantments.MOD_ID, value = Dist.CLIENT)
 public final class TooltipEvents {
     private TooltipEvents() {
     }
 
-    @SubscribeEvent
-    public static void onTooltip(ItemTooltipEvent event) {
-        ItemStack stack = event.getItemStack();
-        List<Component> tooltip = event.getToolTip();
+    static void register() {
+        ItemTooltipCallback.EVENT.register((stack, context, flag, tooltip) -> onTooltip(stack, tooltip));
+    }
 
+    private static void onTooltip(ItemStack stack, List<Component> tooltip) {
         int ascensions = Ascension.count(stack);
         if (ascensions > 0) {
             tooltip.add(Component.translatable("hammersenchantments.tooltip.ascensions", ascensions,
@@ -36,7 +32,7 @@ public final class TooltipEvents {
         }
 
         // Descriptions on enchanted books (the "Enchantment Descriptions" mod already does it if installed)
-        if (!ModConfigs.get(ModConfigs.SHOW_ENCHANTMENT_DESCRIPTIONS) || ModList.get().isLoaded("enchdesc")) {
+        if (!ModConfigs.get(ModConfigs.SHOW_ENCHANTMENT_DESCRIPTIONS) || FabricLoader.getInstance().isModLoaded("enchdesc")) {
             return;
         }
         ItemEnchantments stored = stack.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);

@@ -1,7 +1,7 @@
 {
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "hammersenchantments:hammers_enabled"
+      "condition": "hammersenchantments:hammers_enabled"
     }
   ],
   "parent": "minecraft:recipes/root",

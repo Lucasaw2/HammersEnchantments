@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "Vanilla+ hammers that mine 3x3 up to 5x5x5, plus a pack of hand-made, hardcore-friendly enchantments.\n\nHammers are a fork of Just Hammers by ErrorMikey / Nanite (GPLv3): https://github.com/nanite/JustHammers\nHammer textures by Rid (Ridanisaurus).",
+  "authors": [
+    "Lucasaw2 (Hammers & Enchantments)",
+    "ErrorMikey / Nanite (original Just Hammers)"
+  ],
+  "contributors": [
+    "Rid (Ridanisaurus): hammer textures"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Lucasaw2/HammersEnchantments",
+    "sources": "https://github.com/Lucasaw2/HammersEnchantments",
+    "issues": "https://github.com/Lucasaw2/HammersEnchantments/issues"
+  },
+  "license": "${mod_license}",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.lucasaw2.hammersenchantments.HammersEnchantments"
+    ],
+    "client": [
+      "io.github.lucasaw2.hammersenchantments.client.HammersEnchantmentsClient"
+    ],
+    "jei_mod_plugin": [
+      "io.github.lucasaw2.hammersenchantments.compat.jei.JeiCompat"
+    ]
+  },
+  "mixins": [
+    "${mod_id}.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "${minecraft_version_range}",
+    "java": ">=25",
+    "fabric-api": "${fabric_api_version_range}",
+    "forgeconfigapiport": ">=${forgeconfigapiport_version}"
+  },
+  "suggests": {
+    "jei": "*"
+  }
+}

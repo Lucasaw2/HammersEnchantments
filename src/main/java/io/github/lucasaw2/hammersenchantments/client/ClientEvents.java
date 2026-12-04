@@ -1,22 +1,22 @@
 package io.github.lucasaw2.hammersenchantments.client;
 
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
-import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 
-@EventBusSubscriber(modid = HammersEnchantments.MOD_ID, value = Dist.CLIENT)
-public class ClientEvents {
-    @SubscribeEvent
-    public static void collectCustomGeometryEvent(SubmitCustomGeometryEvent event) {
-        Minecraft instance = Minecraft.getInstance();
-        SelectionOutlineRender.render(
-                instance.level,
-                Minecraft.getInstance().gameRenderer.mainCamera(),
-                event.getPoseStack(),
-                event.getSubmitNodeCollector()
-         );
+/** Draws the outline of the blocks a hammer (or Excavator) will break. */
+public final class ClientEvents {
+    private ClientEvents() {
+    }
+
+    static void register() {
+        LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
+            Minecraft minecraft = Minecraft.getInstance();
+            SelectionOutlineRender.render(
+                    minecraft.level,
+                    minecraft.gameRenderer.mainCamera(),
+                    context.poseStack(),
+                    context.submitNodeCollector()
+            );
+        });
     }
 }

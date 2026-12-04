@@ -3,6 +3,8 @@ package io.github.lucasaw2.hammersenchantments.ascension;
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import io.github.lucasaw2.hammersenchantments.ModConfigs;
 import io.github.lucasaw2.hammersenchantments.enchantment.ModEnchantments;
+import io.github.lucasaw2.hammersenchantments.registry.ModRegistry;
+import io.github.lucasaw2.hammersenchantments.registry.RegistryEntry;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentType;
@@ -16,9 +18,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -30,19 +29,17 @@ import java.util.List;
  * (Protection by default) cannot be raised.
  */
 public final class Ascension {
-    public static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, HammersEnchantments.MOD_ID);
-
     /** Which enchantment a tome raises. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Holder<Enchantment>>> TARGET = COMPONENTS.registerComponentType("ascension_target",
+    public static final RegistryEntry<DataComponentType<Holder<Enchantment>>> TARGET = ModRegistry.component("ascension_target",
             builder -> builder.persistent(Enchantment.CODEC).networkSynchronized(Enchantment.STREAM_CODEC));
 
     /** How many tomes were applied to an item. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> COUNT = COMPONENTS.registerComponentType("ascensions",
+    public static final RegistryEntry<DataComponentType<Integer>> COUNT = ModRegistry.component("ascensions",
             builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
     public static final TagKey<Enchantment> BLACKLIST = TagKey.create(Registries.ENCHANTMENT, HammersEnchantments.id("ascension_blacklist"));
 
-    public static final DeferredItem<AscensionTomeItem> TOME = HammersEnchantments.ITEMS.registerItem("ascension_tome", AscensionTomeItem::new,
+    public static final RegistryEntry<AscensionTomeItem> TOME = ModRegistry.item("ascension_tome", AscensionTomeItem::new,
             properties -> properties.stacksTo(1).rarity(Rarity.EPIC).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
     private Ascension() {

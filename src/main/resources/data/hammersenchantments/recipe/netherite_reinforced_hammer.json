@@ -1,7 +1,7 @@
 {
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "hammersenchantments:hammers_enabled"
+      "condition": "hammersenchantments:hammers_enabled"
     }
   ],
   "type": "minecraft:crafting_shaped",

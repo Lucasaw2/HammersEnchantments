@@ -1,6 +1,5 @@
 package io.github.lucasaw2.hammersenchantments.ascension;
 
-import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import io.github.lucasaw2.hammersenchantments.ModConfigs;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;
@@ -8,16 +7,12 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.AnvilUpdateEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.AnvilUpdateEvent;
 
-@EventBusSubscriber(modid = HammersEnchantments.MOD_ID)
 public final class AscensionEvents {
     private AscensionEvents() {
     }
 
-    @SubscribeEvent
     public static void onAnvil(AnvilUpdateEvent event) {
         ItemStack left = event.getLeft();
         ItemStack right = event.getRight();
