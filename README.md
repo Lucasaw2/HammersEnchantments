@@ -50,8 +50,14 @@ Descriptions in English, French, Italian, Spanish and German, compatible with *E
 
 ## Configuration
 
-- Gameplay (decided by the server): `<world>/serverconfig/hammersenchantments-synced.toml`
-  (copy it to `defaultconfigs/` in a modpack).
+- Gameplay (decided by the server, sent to players): `config/hammersenchantments-synced.toml`
+  (a world can override it with `<world>/serverconfig/hammersenchantments-synced.toml`).
+- **Turn parts of the mod off** in its `[features]` section: the Ascension Tome, and each of the 44 enchantments one by
+  one. A disabled enchantment can no longer be obtained (enchanting table, villagers, loot, mob equipment, tomes), is
+  hidden from the creative menu and JEI, and has no effect, even on items that already have it. Nothing is deleted from
+  the world: turn it back on and it works again.
+- Startup: `config/hammersenchantments-startup.toml`. `hammers = false` removes every hammer and core recipe and hides
+  them, for packs that only want the enchantments (restart the game; same value on the server and the players).
 - Client: `config/hammersenchantments-client.toml`.
 - Most balance data is in datapack-editable files: enchantments (`data/hammersenchantments/enchantment/`),
   crushing table (`data_maps/item/crushing.json`), tags (`vein_mineable`, `hammer_disposable`,
@@ -64,7 +70,7 @@ Requirements: **Java 25** (Gradle downloads it automatically if missing).
 ```
 ./gradlew build                 # jar in build/libs/
 ./gradlew runClient             # play-test
-./gradlew runGameTestServer     # 59 automated in-game tests
+./gradlew runGameTestServer     # 64 automated in-game tests
 ./gradlew runClientAutoTest     # the client plays by itself: /enchant checks + screenshots
 ./gradlew runRecordClips        # the client plays short scenes and saves the frames,
 sh tools/make_gifs.sh           # ... turned into docs/gifs/*.gif (needs ffmpeg)

@@ -3,6 +3,22 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [Unreleased]
+
+### Added
+* Config switches to turn parts of the mod off, for modpacks (section `[features]` of
+  `config/hammersenchantments-synced.toml`):
+  * each of the 44 enchantments, one by one. A disabled enchantment can no longer be obtained (enchanting table,
+    villagers, loot, mob equipment, Ascension Tomes), is hidden from the creative menu and JEI, and has no effect.
+    Items that already have it keep it (nothing is deleted from the world) and it works again if turned back on;
+  * the Ascension Tome (`ascensionTome`): no more tomes in loot, and existing tomes can no longer be used.
+* New startup config `config/hammersenchantments-startup.toml`: `hammers = false` removes every hammer and core
+  recipe (and their recipe advancements) and hides them, for packs that only want the enchantments.
+
+### Fixed
+* Docs: the gameplay config file is `config/hammersenchantments-synced.toml` (a world can override it in
+  `<world>/serverconfig/`).
+
 ## [1.0.2] – 2026-12-02
 
 ### Added
