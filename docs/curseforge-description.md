@@ -6,7 +6,7 @@
 | Loader | Minecraft | Also needs |
 |---|---|---|
 | **NeoForge** | 1.21.1, 26.2, 26.3 | — |
-| **Fabric** | 26.3 | **Fabric API**, **Forge Config API Port** |
+| **Fabric** | 1.21.1, 26.2, 26.3 | **Fabric API**, **Forge Config API Port** |
 
 Same features, balance and translations on every version.
 
@@ -74,7 +74,7 @@ Everything important is configurable (`config/hammersenchantments-server.toml` �
 **Modpack friendly**: every enchantment can be **turned off one by one**, as well as the Ascension Tome — a disabled enchantment can no longer be obtained, is hidden from the creative menu, JEI and EMI, and does nothing. Only want the enchantments? Set `hammers = false` in `config/hammersenchantments-startup.toml` to remove the hammers.
 
 ### 🔌 Compatibility
-**JEI** (every version, NeoForge and Fabric) and **EMI** (NeoForge 1.21.1 — EMI does not exist for 26.x yet) show one entry per Ascension Tome. Book descriptions are compatible with **Enchantment Descriptions**.
+**JEI** (every version, NeoForge and Fabric) and **EMI** (1.21.1, NeoForge and Fabric — EMI does not exist for 26.x yet) show one entry per Ascension Tome. Book descriptions are compatible with **Enchantment Descriptions**.
 
 ### 🌍 Languages
 English, Français, Italiano, Español, Deutsch, Русский, Українська, Português (Brasil), 简体中文.
