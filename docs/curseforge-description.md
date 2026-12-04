@@ -15,9 +15,7 @@ Unlike most hammer mods, **every block of the area is mined exactly like a block
 
 Hammer-only enchantments: **Crushing** (cobblestone → gravel → sand), **Disposal** (no more cobblestone spam), **Selective** (only the block you aim at).
 
-![Hammer outline](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/hammer_outline.png)
-
-![5x5 mining, the obsidian is kept](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/hammer_mining.png)
+![Destructor Hammer mining 5x5x5](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/gifs/hammer.gif)
 
 ### ✨ 44 vanilla+ enchantments
 Balanced for hardcore, available in the enchanting table, from villagers and in loot (the strongest ones are treasure only).
@@ -40,6 +38,14 @@ Highlights:
 - **Last Stand** buys you a few seconds when you're about to die (long cooldown)
 - **Recovery** is automatically disabled in hardcore worlds
 - **Fortune and Looting** now also give **+15% XP per level**
+
+**Vein Miner**: sneak and mine one ore, the whole vein comes out (other veins stay):
+
+![Vein Miner](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/gifs/vein_miner.gif)
+
+**Lumberjack**: sneak and chop one log, the whole tree falls:
+
+![Lumberjack](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/gifs/lumberjack.gif)
 
 Every enchanted book shows a short description (compatible with *Enchantment Descriptions*):
 

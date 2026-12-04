@@ -13,6 +13,10 @@ A **vanilla+** NeoForge mod for Minecraft **26.3** that combines:
 
 ## Screenshots
 
+| Destructor Hammer (5x5x5) | Vein Miner | Lumberjack |
+|---|---|---|
+| ![Hammer](docs/gifs/hammer.gif) | ![Vein Miner](docs/gifs/vein_miner.gif) | ![Lumberjack](docs/gifs/lumberjack.gif) |
+
 | Hammer area preview | 5x5 mining (the obsidian is kept) |
 |---|---|
 | ![Outline](docs/screenshots/hammer_outline.png) | ![Mining](docs/screenshots/hammer_mining.png) |
@@ -60,8 +64,10 @@ Requirements: **Java 25** (Gradle downloads it automatically if missing).
 ```
 ./gradlew build                 # jar in build/libs/
 ./gradlew runClient             # play-test
-./gradlew runGameTestServer     # 58 automated in-game tests
+./gradlew runGameTestServer     # 59 automated in-game tests
 ./gradlew runClientAutoTest     # the client plays by itself: /enchant checks + screenshots
+./gradlew runRecordClips        # the client plays short scenes and saves the frames,
+sh tools/make_gifs.sh           # ... turned into docs/gifs/*.gif (needs ffmpeg)
 ```
 
 ## Credits & licence
