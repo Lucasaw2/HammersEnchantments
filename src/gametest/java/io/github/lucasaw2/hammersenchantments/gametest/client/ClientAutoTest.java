@@ -89,12 +89,24 @@ public final class ClientAutoTest {
 
     // ------------------------------------------------------------------ plumbing
 
+    private static boolean muted;
+
+    /** Automated runs never make noise: master volume 0, saved so the next runs start silent too. */
+    static void mute(Minecraft mc) {
+        mc.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MASTER).set(0.0);
+        mc.options.save();
+    }
+
     @SubscribeEvent
     public static void onTick(ClientTickEvent.Post event) {
         if (!ENABLED) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
+        if (!muted) {
+            muted = true;
+            mute(mc);
+        }
         if (!worldRequested && mc.screen instanceof TitleScreen) {
             worldRequested = true;
             createWorld(mc);

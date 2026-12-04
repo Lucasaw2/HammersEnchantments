@@ -59,6 +59,8 @@ public final class ClipRecorder {
     private static int frame;
     private static BlockPos miningTarget;
 
+    private static boolean muted;
+
     private ClipRecorder() {
     }
 
@@ -68,6 +70,10 @@ public final class ClipRecorder {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
+        if (!muted) {
+            muted = true;
+            ClientAutoTest.mute(mc); // the clips are silent GIFs anyway
+        }
         if (!worldRequested && mc.screen instanceof TitleScreen) {
             worldRequested = true;
             createWorld(mc);
