@@ -2,7 +2,7 @@
 
 # Hammers & Enchantments
 
-A **vanilla+** NeoForge mod for Minecraft **26.3** that combines:
+A **vanilla+** Fabric mod for Minecraft **26.3** (this is the Fabric version; a NeoForge version also exists) that combines:
 
 1. **Hammers** that mine 3x3 up to 5x5x5 – a fork of [Just Hammers](https://github.com/nanite/JustHammers)
    by **ErrorMikey / Nanite**, reworked so every block of the area is mined exactly like a block you mine by hand:
@@ -51,8 +51,8 @@ Chinese, compatible with *Enchantment Descriptions*.
 
 ## Configuration
 
-- Gameplay (decided by the server, sent to players): `config/hammersenchantments-synced.toml`
-  (a world can override it with `<world>/serverconfig/hammersenchantments-synced.toml`).
+- Gameplay (decided by the server, sent to players): `config/hammersenchantments-server.toml`
+  (a world can override it with `<world>/serverconfig/hammersenchantments-server.toml`).
 - **Turn parts of the mod off** in its `[features]` section: the Ascension Tome, and each of the 44 enchantments one by
   one. A disabled enchantment can no longer be obtained (enchanting table, villagers, loot, mob equipment, tomes), is
   hidden from the creative menu and JEI, and has no effect, even on items that already have it. Nothing is deleted from
@@ -64,6 +64,11 @@ Chinese, compatible with *Enchantment Descriptions*.
   crushing table (`data_maps/item/crushing.json`), tags (`vein_mineable`, `hammer_disposable`,
   `ascension_blacklist`, ...).
 
+## Installation
+
+Fabric Loader 0.20.1+ with **Fabric API** and **Forge Config API Port** (both required). JEI is optional.
+Differences with the NeoForge version are listed in the [CHANGELOG](CHANGELOG.md).
+
 ## Building
 
 Requirements: **Java 25** (Gradle downloads it automatically if missing).
@@ -71,7 +76,7 @@ Requirements: **Java 25** (Gradle downloads it automatically if missing).
 ```
 ./gradlew build                 # jar in build/libs/
 ./gradlew runClient             # play-test
-./gradlew runGameTestServer     # 64 automated in-game tests
+./gradlew runGameTestServer     # 63 automated in-game tests
 ./gradlew runClientAutoTest     # the client plays by itself: /enchant checks + screenshots
 ./gradlew runRecordClips        # the client plays short scenes and saves the frames,
 sh tools/make_gifs.sh           # ... turned into docs/gifs/*.gif (needs ffmpeg)

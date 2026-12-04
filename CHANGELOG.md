@@ -3,6 +3,33 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [1.1.0] for Fabric (Minecraft 26.3) – 2026-12-04
+
+First Fabric version. Same hammers, 44 enchantments, Ascension Tome, balance, config options and translations as
+1.1.0 for NeoForge 26.3. Differences:
+
+### Requirements
+* Fabric Loader 0.20.1+, **Fabric API** and **Forge Config API Port** (it reads and writes the same `.toml` config
+  files as the NeoForge version). JEI for Fabric is optional (one entry per Ascension Tome, as on NeoForge).
+* File name: `hammers-enchantments-fabric-<version>+mc26.3.jar`.
+
+### Config
+* The gameplay config file is `config/hammersenchantments-server.toml` instead of `hammersenchantments-synced.toml`
+  (Forge Config API Port has no "synced" type). Same options; still decided by the server and sent to the players.
+  The startup (`hammersenchantments-startup.toml`) and client (`hammersenchantments-client.toml`) files are unchanged.
+
+### Datapacks (only matters if you edit the mod's data)
+* Recipe and advancement conditions use Fabric's format:
+  `"fabric:load_conditions": [{"condition": "hammersenchantments:hammers_enabled"}]` instead of `"neoforge:conditions"`.
+* Loot modifiers stay in `data/<namespace>/loot_modifiers/`, same format, except that the NeoForge-only
+  `neoforge:loot_table_id` condition is replaced by an optional `"loot_table": "<loot table id>"` field.
+* The crushing table stays in `data/hammersenchantments/data_maps/item/crushing.json`, same format
+  (`values`, `replace`, `remove`, `#tag` keys).
+
+### Technical
+* The NeoForge events used by the mod are replaced by Fabric API callbacks and mixins placed at the same spots in
+  the game code, so the effects trigger at the same moment. The 63 automated in-game tests pass on Fabric.
+
 ## [1.1.0] – 2026-12-04
 
 ### Added

@@ -20,5 +20,5 @@ jobs:
         run: ./gradlew runGameTestServer --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: hammers-enchantments
+          name: hammers-enchantments-fabric
           path: build/libs/*.jar

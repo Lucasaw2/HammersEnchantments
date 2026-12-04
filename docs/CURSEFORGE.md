@@ -31,15 +31,15 @@ GNU General Public License v3.0 (GPL-3.0) — required because the hammers are a
 - Issues: https://github.com/Lucasaw2/HammersEnchantments/issues
 
 ## Relations (Relations tab)
-- Required: none (NeoForge only)
+- Required: Fabric API, Forge Config API Port
 - Optional: Enchantment Descriptions (descriptions are compatible), JEI/EMI (recipes)
 
 ## File upload
-- File: `build/libs/hammers-enchantments-neoforge-<version>+mc26.3.jar` (not the `-sources` one)
+- File: `build/libs/hammers-enchantments-fabric-<version>+mc26.3.jar` (not the `-sources` one)
 - Display name: `Hammers & Enchantments <version>`
 - Release type: Release (or Beta for the first version)
-- Game version: 26.3 — Mod loader: NeoForge — Java 25 — Environment: Client & Server
-- Changelog: copy the section of that version in `CHANGELOG.md`
+- Game version: 26.3 — Mod loader: Fabric — Java 25 — Environment: Client & Server
+- Changelog: copy the Fabric section of that version in `CHANGELOG.md`
 
 ---
 

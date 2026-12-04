@@ -3,6 +3,7 @@ package io.github.lucasaw2.hammersenchantments.gametest.client;
 import com.mojang.blaze3d.platform.NativeImage;
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import io.github.lucasaw2.hammersenchantments.enchantment.ModEnchantments;
+import net.fabricmc.fabric.api.client.creativetab.v1.FabricCreativeModeInventoryScreen;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
@@ -30,7 +31,6 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayDeque;
@@ -527,12 +527,11 @@ public final class ClientAutoTest {
             fail("creative screen is not open");
             return;
         }
-        try {
-            Method select = CreativeModeInventoryScreen.class.getDeclaredMethod("selectTab", CreativeModeTab.class);
-            select.setAccessible(true);
-            select.invoke(screen, tab);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
+        // Fabric API splits the tabs into pages: setSelectedTab also opens the tab's page
+        FabricCreativeModeInventoryScreen pages = (FabricCreativeModeInventoryScreen) screen;
+        pages.setSelectedTab(tab);
+        if (pages.getSelectedTab() != tab) {
+            fail("could not select the creative tab " + tab.getDisplayName().getString());
         }
         if (hoverSlot >= 0) {
             hoverSlot(hoverSlot);

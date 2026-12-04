@@ -7,7 +7,7 @@ effects that cannot be expressed in JSON are implemented in Java.
 - **Table**: available in the enchanting table, from villagers and in loot.
 - **Treasure**: never in the enchanting table; only loot and villagers (double price).
 - **Every enchantment can be turned off** one by one in the config (`[features.enchantments]` in
-  `config/hammersenchantments-synced.toml`): it can no longer be obtained, is hidden, and has no effect.
+  `config/hammersenchantments-server.toml`): it can no longer be obtained, is hidden, and has no effect.
 - Descriptions are shown on enchanted books, and are compatible with the *Enchantment Descriptions* mod
   (`enchantment.hammersenchantments.<id>.desc` keys).
 
