@@ -14,7 +14,7 @@ public class ClientEvents {
         Minecraft instance = Minecraft.getInstance();
         SelectionOutlineRender.render(
                 instance.level,
-                Minecraft.getInstance().gameRenderer.mainCamera(),
+                Minecraft.getInstance().gameRenderer.getMainCamera(),
                 event.getPoseStack(),
                 event.getSubmitNodeCollector()
          );

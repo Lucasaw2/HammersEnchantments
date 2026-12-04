@@ -17,6 +17,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.joml.Vector3f;
 
 /**
  * Draws the outline of every extra block the hammer / Excavator shovel will break.
@@ -68,7 +69,13 @@ public class SelectionOutlineRender {
 
             poseStack.pushPose();
             poseStack.translate(pos.getX(), pos.getY(), pos.getZ());
-            collector.submitShapeOutline(poseStack, renderShape, RenderTypes.lines(), 0xFF000000, 4f, true);
+            // 26.1.2 has no submitShapeOutline: draw each edge of the shape as a line (black, width 4)
+            collector.submitCustomGeometry(poseStack, RenderTypes.lines(), (pose, buffer) ->
+                    renderShape.forAllEdges((x1, y1, z1, x2, y2, z2) -> {
+                        Vector3f normal = new Vector3f((float) (x2 - x1), (float) (y2 - y1), (float) (z2 - z1)).normalize();
+                        buffer.addVertex(pose, (float) x1, (float) y1, (float) z1).setColor(0xFF000000).setNormal(pose, normal).setLineWidth(4f);
+                        buffer.addVertex(pose, (float) x2, (float) y2, (float) z2).setColor(0xFF000000).setNormal(pose, normal).setLineWidth(4f);
+                    }));
             poseStack.popPose();
         }
 

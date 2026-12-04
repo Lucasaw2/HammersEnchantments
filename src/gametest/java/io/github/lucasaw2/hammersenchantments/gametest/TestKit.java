@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -95,9 +95,12 @@ public final class TestKit {
         return found;
     }
 
-    /** A survival player holding `tool`, standing north of CENTER and looking straight at it. */
+    /**
+     * A survival player holding `tool`, standing north of CENTER and looking straight at it.
+     * (26.1.2 has no survival mock server player, so a NeoForge fake player is used instead.)
+     */
     public static ServerPlayer playerLookingAtCenter(GameTestHelper helper, ItemStack tool) {
-        ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
+        ServerPlayer player = fakePlayer(helper, 0, 0, 0);
         Vec3 target = Vec3.atCenterOf(helper.absolutePos(CENTER));
         double feetY = target.y - player.getEyeHeight();
         player.setPos(target.x, feetY, target.z - 4.0D);
@@ -115,7 +118,7 @@ public final class TestKit {
 
     public static int totalXp(GameTestHelper helper) {
         int total = 0;
-        for (ExperienceOrb orb : helper.getEntities(EntityTypes.EXPERIENCE_ORB)) {
+        for (ExperienceOrb orb : helper.getEntities(EntityType.EXPERIENCE_ORB)) {
             try {
                 total += orb.getValue() * ORB_COUNT.getInt(orb);
             } catch (IllegalAccessException e) {
@@ -127,7 +130,7 @@ public final class TestKit {
 
     public static int countDrops(GameTestHelper helper, Item item) {
         int total = 0;
-        for (ItemEntity entity : helper.getEntities(EntityTypes.ITEM)) {
+        for (ItemEntity entity : helper.getEntities(EntityType.ITEM)) {
             if (entity.getItem().is(item)) {
                 total += entity.getItem().getCount();
             }
@@ -182,7 +185,7 @@ public final class TestKit {
     }
 
     public static IronGolem golem(GameTestHelper helper, int x, int z) {
-        return helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, new BlockPos(x, 1, z));
+        return helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(x, 1, z));
     }
 
     public static void check(GameTestHelper helper, boolean condition, String message) {

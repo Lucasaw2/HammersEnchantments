@@ -72,7 +72,7 @@ public final class ClipRecorder {
             muted = true;
             ClientAutoTest.mute(mc); // the clips are silent GIFs anyway
         }
-        if (!worldRequested && mc.gui.screen() instanceof TitleScreen) {
+        if (!worldRequested && mc.screen instanceof TitleScreen) {
             worldRequested = true;
             createWorld(mc);
             return;
@@ -87,8 +87,8 @@ public final class ClipRecorder {
             mc.options.fov().set(80);
             plan();
         }
-        if (mc.gui.screen() instanceof PauseScreen) {
-            mc.gui.setScreen(null);
+        if (mc.screen instanceof PauseScreen) {
+            mc.setScreen(null);
         }
         if (miningTarget != null && mc.gameMode != null) {
             if (mc.level.getBlockState(miningTarget).isAir()) {
@@ -98,7 +98,7 @@ public final class ClipRecorder {
                 mc.player.swing(InteractionHand.MAIN_HAND);
             }
         }
-        mc.gui.toastManager().clear(); // no pop-ups (recipes, advancements, tutorial) in the pictures
+        mc.getToastManager().clear(); // no pop-ups (recipes, advancements, tutorial) in the pictures
         if (clip != null) {
             capture(mc);
         }
@@ -135,14 +135,14 @@ public final class ClipRecorder {
                 new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT);
         mc.createWorldOpenFlows().createFreshLevel(id, settings, new WorldOptions(12345L, false, false),
                 registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
-                mc.gui.screen());
+                mc.screen);
     }
 
     // ------------------------------------------------------------------ recording
 
     private static void start(String name) {
         step("start " + name, 0, () -> {
-            Minecraft.getInstance().gui.hud.getChat().clearMessages(false);
+            Minecraft.getInstance().gui.getChat().clearMessages(false);
             clip = name;
             frame = 0;
         });
@@ -157,7 +157,7 @@ public final class ClipRecorder {
 
     private static void capture(Minecraft mc) {
         Path file = mc.gameDirectory.toPath().resolve("clips").resolve(clip).resolve(String.format("f%04d.png", frame++));
-        Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), image -> WRITER.execute(() -> {
+        Screenshot.takeScreenshot(mc.getMainRenderTarget(), image -> WRITER.execute(() -> {
             try (image) {
                 Files.createDirectories(file.getParent());
                 image.writeToFile(file);

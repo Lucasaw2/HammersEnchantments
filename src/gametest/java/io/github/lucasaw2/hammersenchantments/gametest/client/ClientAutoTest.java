@@ -106,7 +106,7 @@ public final class ClientAutoTest {
             muted = true;
             mute(mc);
         }
-        if (!worldRequested && mc.gui.screen() instanceof TitleScreen) {
+        if (!worldRequested && mc.screen instanceof TitleScreen) {
             worldRequested = true;
             createWorld(mc);
             return;
@@ -120,8 +120,8 @@ public final class ClientAutoTest {
             mc.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
             plan();
         }
-        if (mc.gui.screen() instanceof net.minecraft.client.gui.screens.PauseScreen) {
-            mc.gui.setScreen(null);
+        if (mc.screen instanceof net.minecraft.client.gui.screens.PauseScreen) {
+            mc.setScreen(null);
         }
         probe(mc);
         if (ticksInWorld < 100) {
@@ -190,20 +190,20 @@ public final class ClientAutoTest {
     /** Clears chat and pop-ups, then takes the screenshot a few ticks later (clean pictures for CurseForge). */
     private static void shot(String name) {
         step("clean before " + name, 4, () -> {
-            Minecraft.getInstance().gui.hud.getChat().clearMessages(false);
-            Minecraft.getInstance().gui.toastManager().clear();
+            Minecraft.getInstance().gui.getChat().clearMessages(false);
+            Minecraft.getInstance().getToastManager().clear();
         });
         step("screenshot " + name, 5, () -> screenshot(name));
     }
 
     private static void screenshot(String name) {
         Minecraft mc = Minecraft.getInstance();
-        Screenshot.grab(mc.gameDirectory, name + ".png", mc.gameRenderer.mainRenderTarget(), 1, message -> info("screenshot " + name + ".png"));
+        Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), 1, message -> info("screenshot " + name + ".png"));
     }
 
     /** Average brightness (0-255) of the middle of the screen. */
     private static void measureBrightness(java.util.function.DoubleConsumer result) {
-        Screenshot.takeScreenshot(Minecraft.getInstance().gameRenderer.mainRenderTarget(), image -> {
+        Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget(), image -> {
             try (NativeImage img = image) {
                 int w = img.getWidth();
                 int h = img.getHeight();
@@ -227,7 +227,7 @@ public final class ClientAutoTest {
                 new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT);
         mc.createWorldOpenFlows().createFreshLevel(id, settings, new WorldOptions(12345L, false, false),
                 registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
-                mc.gui.screen());
+                mc.screen);
     }
 
     /** Things measured every tick while a step is running. */
@@ -476,7 +476,7 @@ public final class ClientAutoTest {
         }
         step("switch to french", 400, () -> {
             Minecraft mc = Minecraft.getInstance();
-            mc.gui.setScreen(null);
+            mc.setScreen(null);
             mc.options.languageCode = "fr_fr";
             mc.getLanguageManager().setSelected("fr_fr");
             mc.reloadResourcePacks();
@@ -489,7 +489,7 @@ public final class ClientAutoTest {
 
         // Done
         step("finish", 40, () -> {
-            Minecraft.getInstance().gui.setScreen(null);
+            Minecraft.getInstance().setScreen(null);
             info(failures == 0 ? "ALL CHECKS PASSED" : failures + " CHECK(S) FAILED");
             REPORT.add("");
             REPORT.add("---- chat messages received ----");
@@ -525,11 +525,11 @@ public final class ClientAutoTest {
 
     private static void openScreen() {
         Minecraft mc = Minecraft.getInstance();
-        mc.gui.setScreen(new CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), true));
+        mc.setScreen(new CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), true));
     }
 
     private static void selectTab(CreativeModeTab tab, int hoverSlot) {
-        if (!(Minecraft.getInstance().gui.screen() instanceof CreativeModeInventoryScreen screen)) {
+        if (!(Minecraft.getInstance().screen instanceof CreativeModeInventoryScreen screen)) {
             fail("creative screen is not open");
             return;
         }

@@ -9,7 +9,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -87,8 +87,8 @@ public final class ArmorEnchantmentTests {
     }
 
     static void moltenSkin(GameTestHelper helper) {
-        Husk attacker = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(3, 1, 5));
-        Husk victim = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(4, 1, 5));
+        Husk attacker = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(3, 1, 5));
+        Husk victim = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(4, 1, 5));
         victim.setItemSlot(EquipmentSlot.CHEST, enchanted(helper, Items.IRON_CHESTPLATE, ModEnchantments.MOLTEN_SKIN, 2));
         for (int i = 0; i < 20 && !attacker.isOnFire(); i++) {
             resetInvulnerability(victim);
@@ -115,8 +115,8 @@ public final class ArmorEnchantmentTests {
     }
 
     static void frostguard(GameTestHelper helper) {
-        Husk plain = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(2, 1, 5));
-        Husk guarded = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(8, 1, 5));
+        Husk plain = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(2, 1, 5));
+        Husk guarded = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(8, 1, 5));
         armor(plain, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS, helper, false);
         armor(guarded, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS, helper, true);
         float normal = damageTaken(helper, plain, helper.getLevel().damageSources().freeze(), 10.0F);
@@ -127,8 +127,8 @@ public final class ArmorEnchantmentTests {
     }
 
     static void cushioning(GameTestHelper helper) {
-        Husk plain = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(2, 1, 5));
-        Husk cushioned = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(8, 1, 5));
+        Husk plain = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(2, 1, 5));
+        Husk cushioned = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(8, 1, 5));
         plain.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.ELYTRA));
         cushioned.setItemSlot(EquipmentSlot.CHEST, enchanted(helper, Items.ELYTRA, ModEnchantments.CUSHIONING, 3));
         float normal = damageTaken(helper, plain, helper.getLevel().damageSources().flyIntoWall(), 10.0F);

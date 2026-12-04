@@ -8,7 +8,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.animal.pig.Pig;
@@ -127,7 +127,7 @@ public final class CombatEnchantmentTests {
     static void retaliation(GameTestHelper helper) {
         IronGolem plain = golem(helper, 1, 8);
         IronGolem target = golem(helper, 8, 8);
-        Husk attacker = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(5, 1, 2));
+        Husk attacker = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 1, 2));
         ServerPlayer player = fakePlayer(helper, 5, 1, 4);
         ItemStack weapon = sword(helper, ModEnchantments.RETALIATION, 3);
         float normal = melee(player, plain, weapon);
@@ -143,7 +143,7 @@ public final class CombatEnchantmentTests {
     static void counterguard(GameTestHelper helper) {
         IronGolem plain = golem(helper, 1, 8);
         IronGolem target = golem(helper, 8, 8);
-        Husk attacker = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(5, 1, 2));
+        Husk attacker = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 1, 2));
         ServerPlayer player = fakePlayer(helper, 5, 1, 4);
         player.setItemInHand(InteractionHand.OFF_HAND, enchanted(helper, Items.SHIELD, ModEnchantments.COUNTERGUARD, 2));
         float normal = melee(player, plain, new ItemStack(Items.DIAMOND_SWORD));
@@ -155,7 +155,7 @@ public final class CombatEnchantmentTests {
     }
 
     static void reaper(GameTestHelper helper) {
-        Husk husk = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(5, 1, 8));
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 1, 8));
         husk.setHealth(1);
         ServerPlayer player = fakePlayer(helper, 5, 1, 6);
         ItemStack weapon = sword(helper, ModEnchantments.REAPER, 3);
@@ -168,7 +168,7 @@ public final class CombatEnchantmentTests {
 
     /** A husk gives 5 XP; with Looting III (+45 %) it gives 7.25 on average (7 or 8). */
     static void lootingXp(GameTestHelper helper) {
-        Husk husk = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(5, 1, 8));
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 1, 8));
         ServerPlayer plain = fakePlayer(helper, 5, 1, 4);
         ServerPlayer looter = fakePlayer(helper, 5, 1, 4);
         plain.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_SWORD));
@@ -187,7 +187,7 @@ public final class CombatEnchantmentTests {
 
     private static int xpNear(GameTestHelper helper, BlockPos pos) {
         int total = 0;
-        for (ExperienceOrb orb : helper.getEntities(EntityTypes.EXPERIENCE_ORB, pos, 3.0D)) {
+        for (ExperienceOrb orb : helper.getEntities(EntityType.EXPERIENCE_ORB, pos, 3.0D)) {
             try {
                 total += orb.getValue() * TestKit.field(ExperienceOrb.class, "count").getInt(orb);
             } catch (IllegalAccessException e) {
@@ -269,12 +269,12 @@ public final class CombatEnchantmentTests {
         ServerPlayer player = fakePlayer(helper, 5, 1, 0);
         ItemStack bow = enchanted(helper, Items.BOW, ModEnchantments.SALVAGE, 3);
         for (int i = 0; i < 10; i++) {
-            Pig pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1 + (i % 5) * 2, 1, 3 + (i / 5) * 4));
+            Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1 + (i % 5) * 2, 1, 3 + (i / 5) * 4));
             shootDown(helper, player, pig, bow);
         }
         helper.runAfterDelay(20, () -> {
             int arrows = 0;
-            for (ItemEntity item : helper.getEntities(EntityTypes.ITEM)) {
+            for (ItemEntity item : helper.getEntities(EntityType.ITEM)) {
                 if (item.getItem().is(Items.ARROW)) {
                     arrows += item.getItem().getCount();
                 }
