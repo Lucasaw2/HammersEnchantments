@@ -1,5 +1,6 @@
 package io.github.lucasaw2.hammersenchantments.gametest.client;
 
+import com.mojang.blaze3d.platform.NativeImage;
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -12,6 +13,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.ChatVisiblity;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
@@ -66,7 +68,7 @@ public final class ClipRecorder {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        if (!worldRequested && mc.gui.screen() instanceof TitleScreen) {
+        if (!worldRequested && mc.screen instanceof TitleScreen) {
             worldRequested = true;
             createWorld(mc);
             return;
@@ -81,18 +83,18 @@ public final class ClipRecorder {
             mc.options.fov().set(80);
             plan();
         }
-        if (mc.gui.screen() instanceof PauseScreen) {
-            mc.gui.setScreen(null);
+        if (mc.screen instanceof PauseScreen) {
+            mc.setScreen(null);
         }
         if (miningTarget != null && mc.gameMode != null) {
             if (mc.level.getBlockState(miningTarget).isAir()) {
                 miningTarget = null;
             } else {
                 mc.gameMode.continueDestroyBlock(miningTarget, Direction.NORTH);
-                mc.player.swing(InteractionHand.MAIN_HAND, mc.player.getMainHandItem().getAttackAnimation(), false);
+                mc.player.swing(InteractionHand.MAIN_HAND);
             }
         }
-        mc.gui.toastManager().clear(); // no pop-ups (recipes, advancements, tutorial) in the pictures
+        mc.getToasts().clear(); // no pop-ups (recipes, advancements, tutorial) in the pictures
         if (clip != null) {
             capture(mc);
         }
@@ -125,18 +127,18 @@ public final class ClipRecorder {
 
     private static void createWorld(Minecraft mc) {
         String id = "clips_" + System.currentTimeMillis();
-        LevelSettings settings = new LevelSettings(id, GameType.CREATIVE,
-                new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT);
+        LevelSettings settings = new LevelSettings(id, GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
+                new GameRules(), WorldDataConfiguration.DEFAULT);
         mc.createWorldOpenFlows().createFreshLevel(id, settings, new WorldOptions(12345L, false, false),
                 registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
-                mc.gui.screen());
+                mc.screen);
     }
 
     // ------------------------------------------------------------------ recording
 
     private static void start(String name) {
         step("start " + name, 0, () -> {
-            Minecraft.getInstance().gui.hud.getChat().clearMessages(false);
+            Minecraft.getInstance().gui.getChat().clearMessages(false);
             clip = name;
             frame = 0;
         });
@@ -151,20 +153,21 @@ public final class ClipRecorder {
 
     private static void capture(Minecraft mc) {
         Path file = mc.gameDirectory.toPath().resolve("clips").resolve(clip).resolve(String.format("f%04d.png", frame++));
-        Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), image -> WRITER.execute(() -> {
+        NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget()); // read on the render thread, written in the background
+        WRITER.execute(() -> {
             try (image) {
                 Files.createDirectories(file.getParent());
                 image.writeToFile(file);
             } catch (Exception e) {
                 HammersEnchantments.LOGGER.warn("[Clips] cannot write {}", file, e);
             }
-        }));
+        });
     }
 
     private static void mine(BlockPos pos) {
         Minecraft mc = Minecraft.getInstance();
         mc.gameMode.startDestroyBlock(pos, Direction.NORTH);
-        mc.player.swing(InteractionHand.MAIN_HAND, mc.player.getMainHandItem().getAttackAnimation(), false);
+        mc.player.swing(InteractionHand.MAIN_HAND);
         miningTarget = pos;
     }
 
@@ -188,9 +191,9 @@ public final class ClipRecorder {
 
     private static void plan() {
         step("setup", 20, () -> {
-            command("gamerule send_command_feedback false");
-            command("gamerule advance_time false");
-            command("gamerule advance_weather false");
+            command("gamerule sendCommandFeedback false");
+            command("gamerule doDaylightCycle false");
+            command("gamerule doWeatherCycle false");
             command("time set 5000");
             command("weather clear");
             command("recipe give @s *");          // no "new recipe" pop-ups while recording
@@ -241,7 +244,7 @@ public final class ClipRecorder {
             command("setblock 105 -56 4 minecraft:coal_ore");
             command("setblock 97 -59 4 minecraft:andesite");
             command("clear @s");
-            command("item replace entity @s weapon.mainhand with minecraft:diamond_pickaxe[enchantments={\"hammersenchantments:vein_miner\":3}]");
+            command("item replace entity @s weapon.mainhand with minecraft:diamond_pickaxe[enchantments={levels:{\"hammersenchantments:vein_miner\":3}}]");
             command("tp @s 100.5 -60 0.5 0 -19");
             command("kill @e[type=item]");
             keys(false, true);
@@ -257,20 +260,20 @@ public final class ClipRecorder {
         // The player stands back so the whole tree is in the picture: a longer reach lets them chop the bottom log
         BlockPos trunk = new BlockPos(200, -60, 7);
         step("tree scene", 80, () -> {
-            command("gamerule random_tick_speed 3");
+            command("gamerule randomTickSpeed 3");
             command("place feature minecraft:oak 200 -60 7");
             command("place feature minecraft:birch 191 -60 17");
             command("place feature minecraft:oak 209 -60 19");
             command("clear @s");
-            command("item replace entity @s weapon.mainhand with minecraft:diamond_axe[enchantments={\"hammersenchantments:lumberjack\":3}]");
-            command("attribute @s minecraft:block_interaction_range base set 8");
+            command("item replace entity @s weapon.mainhand with minecraft:diamond_axe[enchantments={levels:{\"hammersenchantments:lumberjack\":3}}]");
+            command("attribute @s minecraft:player.block_interaction_range base set 8");
             command("tp @s 200.5 -60 0.5 0 -10");
             command("kill @e[type=item]");
             keys(false, true);
         });
         start("lumberjack");
         step("tree look", 24, () -> {
-            command("gamerule random_tick_speed 300"); // leaves of the felled tree decay quickly
+            command("gamerule randomTickSpeed 300"); // leaves of the felled tree decay quickly
             HammersEnchantments.LOGGER.info("[Clips] trunk before: {} logs", logs(trunk));
         });
         step("tree mine", 70, () -> mine(trunk));
@@ -281,7 +284,7 @@ public final class ClipRecorder {
         stop();
 
         step("finish", 20, () -> {
-            command("gamerule random_tick_speed 3");
+            command("gamerule randomTickSpeed 3");
             WRITER.shutdown();
             try {
                 WRITER.awaitTermination(2, TimeUnit.MINUTES);
