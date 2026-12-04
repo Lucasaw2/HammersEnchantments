@@ -11,7 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 
-/** Small helpers to read enchantment levels without needing registry access. */
+/** Small helpers to read enchantment levels without needing registry access. Disabled enchantments read as 0. */
 public final class EnchantUtil {
     private EnchantUtil() {
     }
@@ -22,6 +22,9 @@ public final class EnchantUtil {
 
     /** Works for anything that has components, e.g. the loot "tool" parameter. */
     public static int level(DataComponentGetter item, ResourceKey<Enchantment> key) {
+        if (!ModEnchantments.isEnabled(key)) {
+            return 0; // turned off in the config
+        }
         ItemEnchantments enchantments = item.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
         for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.entrySet()) {
             if (entry.getKey().is(key)) {

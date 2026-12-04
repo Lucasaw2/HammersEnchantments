@@ -1,4 +1,9 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "hammersenchantments:hammers_enabled"
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_material": {

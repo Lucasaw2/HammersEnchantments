@@ -1,18 +1,26 @@
 package io.github.lucasaw2.hammersenchantments;
 
+import io.github.lucasaw2.hammersenchantments.enchantment.ModEnchantments;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.common.ModConfigSpec;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Config files:
  * <ul>
  *     <li>client: config/hammersenchantments-client.toml</li>
- *     <li>gameplay (decided by the server, sent to players): &lt;world&gt;/serverconfig/hammersenchantments-synced.toml.
- *     Copy it to defaultconfigs/ in a modpack to apply it to every new world.</li>
+ *     <li>gameplay (decided by the server, sent to players): config/hammersenchantments-synced.toml
+ *     (a world can override it with &lt;world&gt;/serverconfig/hammersenchantments-synced.toml)</li>
+ *     <li>startup (read once when the game starts, before the recipes are loaded): config/hammersenchantments-startup.toml</li>
  * </ul>
  */
 public final class ModConfigs {
     public static final ModConfigSpec CLIENT_SPEC;
     public static final ModConfigSpec COMMON_SPEC;
+    public static final ModConfigSpec STARTUP_SPEC;
 
     // Client
     public static final ModConfigSpec.BooleanValue DISABLED_DURABILITY_TOOLTIP;
@@ -35,6 +43,11 @@ public final class ModConfigs {
     public static final ModConfigSpec.DoubleValue FORTUNE_LOOTING_XP_BONUS;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> ASCENSION_EXTRA_LOOT_TABLES;
     public static final ModConfigSpec.DoubleValue ASCENSION_EXTRA_CHANCE;
+
+    // Features that can be turned off (for modpacks)
+    public static final ModConfigSpec.BooleanValue ASCENSION_TOME_ENABLED;
+    private static final Map<ResourceKey<Enchantment>, ModConfigSpec.BooleanValue> ENCHANTMENTS_ENABLED = new LinkedHashMap<>();
+    public static final ModConfigSpec.BooleanValue HAMMERS_ENABLED;
 
     static {
         var client = new ModConfigSpec.Builder();
@@ -98,7 +111,44 @@ public final class ModConfigs {
                 .comment("Fortune (blocks) and Looting (mobs) give this much more XP per level: 0.15 = +15 % per level, 0 = vanilla")
                 .defineInRange("fortuneLootingXpBonus", 0.15D, 0.0D, 1.0D);
         common.pop();
+
+        common.comment("Turn parts of the mod off, for example in a modpack that already has some of these features.",
+                        "A disabled enchantment can no longer be obtained (enchanting table, villagers, loot, mob equipment, Ascension Tomes),",
+                        "is hidden from the creative menu and JEI, and has no effect, even on items that already have it.",
+                        "To remove the hammers, see config/hammersenchantments-startup.toml.")
+                .push("features");
+        ASCENSION_TOME_ENABLED = common
+                .comment("Ascension Tome: false = no more tomes in loot, and the tomes that already exist cannot be used in the anvil")
+                .define("ascensionTome", true);
+        common.comment("One line per enchantment of this mod: false = disabled").push("enchantments");
+        for (ResourceKey<Enchantment> key : ModEnchantments.ALL) {
+            ENCHANTMENTS_ENABLED.put(key, common.define(key.identifier().getPath(), true));
+        }
+        common.pop(2);
         COMMON_SPEC = common.build();
+
+        var startup = new ModConfigSpec.Builder();
+        HAMMERS_ENABLED = startup
+                .comment("Set to false for a pack that only wants the enchantments: every hammer and hammer core recipe is removed",
+                        "and they are hidden from the creative menu and JEI (hammers that already exist keep working).",
+                        "Read when the game starts: restart the game after changing it, and use the same value on the server and on the players' computers.")
+                .define("hammers", true);
+        STARTUP_SPEC = startup.build();
+    }
+
+    /** False when the enchantment was turned off in the [features.enchantments] section (always true for other mods). */
+    public static boolean enchantmentEnabled(ResourceKey<Enchantment> key) {
+        ModConfigSpec.BooleanValue value = ENCHANTMENTS_ENABLED.get(key);
+        return value == null || get(value);
+    }
+
+    /** Test helper: turns one enchantment on or off without touching the file. */
+    public static void setEnchantmentEnabled(ResourceKey<Enchantment> key, boolean enabled) {
+        ENCHANTMENTS_ENABLED.get(key).set(enabled);
+    }
+
+    public static boolean hammersEnabled() {
+        return STARTUP_SPEC.isLoaded() ? HAMMERS_ENABLED.getAsBoolean() : HAMMERS_ENABLED.getDefault();
     }
 
     /** Reads a synced value, falling back to its default when no world is loaded (main menu, tooltips...). */
