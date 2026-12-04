@@ -51,6 +51,15 @@ neoForge {
             programArguments.addAll('--width', '1280', '--height', '720')
         }
 
+        // Plays short scenes by itself and saves one frame per tick, for the GIFs of the CurseForge page (runs/clips)
+        recordClips {
+            client()
+            sourceSet = sourceSets.gametest
+            gameDirectory = project.file('runs/clips')
+            systemProperty 'hammersenchantments.clips', 'true'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+
         server {
             server()
             programArgument '--nogui'

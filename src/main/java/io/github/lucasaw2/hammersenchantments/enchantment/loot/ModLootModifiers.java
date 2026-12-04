@@ -137,7 +137,7 @@ public final class ModLootModifiers {
 
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
-            if (context.getRandom().nextFloat() < this.chance) {
+            if (ModEnchantments.isEnabled(this.enchantment) && context.getRandom().nextFloat() < this.chance) {
                 context.getResolver().get(this.enchantment)
                         .ifPresent(holder -> loot.add(EnchantmentHelper.createBook(new EnchantmentInstance(holder, this.level))));
             }
@@ -165,6 +165,9 @@ public final class ModLootModifiers {
 
         
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
+            if (!io.github.lucasaw2.hammersenchantments.ascension.Ascension.enabled()) {
+                return loot; // turned off in the config
+            }
             var table = context.getQueriedLootTableId();
             float chance = this.chances.getOrDefault(table, 0.0F);
             if (chance <= 0 && io.github.lucasaw2.hammersenchantments.ModConfigs.ASCENSION_EXTRA_LOOT_TABLES.get().contains(table.toString())) {

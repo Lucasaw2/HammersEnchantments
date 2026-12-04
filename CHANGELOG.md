@@ -3,6 +3,23 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [1.1.0] for Minecraft 26.2 – 2026-12-04
+
+Same changes as 1.1.0 for 26.3 (the gameplay config file is `config/hammersenchantments-server.toml` on 26.2).
+
+### Added
+* Config switches to turn parts of the mod off, for modpacks (section `[features]` of
+  `config/hammersenchantments-server.toml`):
+  * each of the 44 enchantments, one by one. A disabled enchantment can no longer be obtained (enchanting table,
+    villagers, loot, mob equipment, Ascension Tomes), is hidden from the creative menu and JEI, and has no effect.
+    Items that already have it keep it (nothing is deleted from the world) and it works again if turned back on;
+  * the Ascension Tome (`ascensionTome`): no more tomes in loot, and existing tomes can no longer be used.
+* New startup config `config/hammersenchantments-startup.toml`: `hammers = false` removes every hammer and core
+  recipe (and their recipe advancements) and hides them, for packs that only want the enchantments.
+* Russian translation. The Simplified Chinese, Brazilian Portuguese and Ukrainian translations now cover the whole
+  mod (enchantments, descriptions, Ascension Tome); the Ukrainian "Impact" hammers and cores got a clearer name.
+  Corrections from native speakers are welcome.
+
 ## [1.0.2] for Minecraft 26.2 – 2026-12-03
 
 ### Changed
