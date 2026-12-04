@@ -89,7 +89,7 @@ public final class ClipRecorder {
                 miningTarget = null;
             } else {
                 mc.gameMode.continueDestroyBlock(miningTarget, Direction.NORTH);
-                mc.player.swing(InteractionHand.MAIN_HAND, mc.player.getMainHandItem().getAttackAnimation(), false);
+                mc.player.swing(InteractionHand.MAIN_HAND);
             }
         }
         mc.gui.toastManager().clear(); // no pop-ups (recipes, advancements, tutorial) in the pictures
@@ -164,7 +164,7 @@ public final class ClipRecorder {
     private static void mine(BlockPos pos) {
         Minecraft mc = Minecraft.getInstance();
         mc.gameMode.startDestroyBlock(pos, Direction.NORTH);
-        mc.player.swing(InteractionHand.MAIN_HAND, mc.player.getMainHandItem().getAttackAnimation(), false);
+        mc.player.swing(InteractionHand.MAIN_HAND);
         miningTarget = pos;
     }
 
