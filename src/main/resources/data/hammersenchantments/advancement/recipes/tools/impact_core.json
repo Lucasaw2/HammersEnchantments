@@ -18,7 +18,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "hammersenchantments:impact_core"
+        "recipe": "hammersenchantments:impact_core"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

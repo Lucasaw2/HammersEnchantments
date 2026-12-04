@@ -39,7 +39,7 @@ public class HammersEnchantments implements ModInitializer {
     @Override
     public void onInitialize() {
         // SERVER = gameplay settings decided by the server (config/hammersenchantments-server.toml) and sent to every player.
-        // (The NeoForge 26.3 version uses the SYNCED type, which Forge Config API Port does not have: SERVER behaves the same.)
+        // (Same type as the NeoForge 26.2 version.)
         ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.SERVER, ModConfigs.COMMON_SPEC);
         ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.CLIENT, ModConfigs.CLIENT_SPEC);
         // STARTUP = read once when the game starts, before the recipes (used by the "hammers" switch)

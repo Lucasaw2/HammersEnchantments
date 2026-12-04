@@ -47,10 +47,8 @@ public final class TestKit {
     /** Removes the short invulnerability after a hit, so the next hit always counts. */
     public static void resetInvulnerability(Entity entity) {
         try {
+            // In 26.2 living entities use this same field as their damage cooldown
             INVULNERABLE_TIME.setInt(entity, 0);
-            if (entity instanceof LivingEntity living) {
-                living.damageCooldownTime = 0;
-            }
         } catch (IllegalAccessException e) {
             throw new IllegalStateException(e);
         }

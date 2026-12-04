@@ -18,7 +18,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "hammersenchantments:iron_destructor_hammer"
+        "recipe": "hammersenchantments:iron_destructor_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

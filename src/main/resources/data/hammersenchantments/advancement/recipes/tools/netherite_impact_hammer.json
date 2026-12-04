@@ -18,7 +18,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "hammersenchantments:netherite_impact_hammer"
+        "recipe": "hammersenchantments:netherite_impact_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -155,7 +155,7 @@ public final class ModLootModifiers {
     }
 
     static int toolLevel(LootContext context, ResourceKey<Enchantment> key) {
-        ItemInstance tool = context.getOptional(LootContextParams.TOOL);
+        ItemInstance tool = context.getOptionalParameter(LootContextParams.TOOL);
         return tool == null ? 0 : EnchantUtil.level(tool, key);
     }
 
@@ -208,8 +208,8 @@ public final class ModLootModifiers {
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context, Identifier tableId) {
             int level = toolLevel(context, ModEnchantments.BOUNTIFUL_HARVEST);
-            BlockState state = context.getOptional(LootContextParams.BLOCK_STATE);
-            Vec3 origin = context.getOptional(LootContextParams.ORIGIN);
+            BlockState state = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
+            Vec3 origin = context.getOptionalParameter(LootContextParams.ORIGIN);
             if (level <= 0 || state == null || origin == null || loot.isEmpty()
                     || !(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state)
                     || context.getRandom().nextFloat() >= 0.2F * level) {
@@ -245,7 +245,7 @@ public final class ModLootModifiers {
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context, Identifier tableId) {
             int level = toolLevel(context, ModEnchantments.SIFTING);
-            BlockState state = context.getOptional(LootContextParams.BLOCK_STATE);
+            BlockState state = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
             if (level <= 0 || state == null || !state.is(SIFTABLE) || context.getRandom().nextFloat() >= 0.04F * level) {
                 return loot;
             }

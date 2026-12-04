@@ -14,8 +14,9 @@ import org.spongepowered.asm.mixin.injection.At;
 /** Farmland trampling can be cancelled (Delicate Touch), like NeoForge's FarmlandTrampleEvent. */
 @Mixin(FarmlandBlock.class)
 public abstract class FarmlandBlockMixin {
-    @WrapWithCondition(method = "fallOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/FarmlandBlock;turnToBaseBlock(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V"))
-    private boolean hammersenchantments$trample(FarmlandBlock self, @Nullable Entity entity, BlockState state, Level level, BlockPos pos) {
+    // In 26.2 the vanilla method is the static turnToDirt (turnToBaseBlock in 26.3)
+    @WrapWithCondition(method = "fallOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/FarmlandBlock;turnToDirt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V"))
+    private boolean hammersenchantments$trample(@Nullable Entity entity, BlockState state, Level level, BlockPos pos) {
         return entity == null || !ModEvents.farmlandTrample(level, pos, entity);
     }
 }
