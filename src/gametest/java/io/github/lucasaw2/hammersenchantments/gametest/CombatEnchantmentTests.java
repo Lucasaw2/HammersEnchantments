@@ -194,6 +194,9 @@ public final class CombatEnchantmentTests {
     }
 
     static void undertow(GameTestHelper helper) {
+        // No rain at all: the test environment sets clear weather, but rain only fades out slowly, so stop it now
+        helper.getLevel().setRainLevel(0.0F);
+        helper.getLevel().setThunderLevel(0.0F);
         helper.setBlock(new BlockPos(5, 1, 8), Blocks.WATER);
         IronGolem wet = golem(helper, 5, 8);
         IronGolem dry = golem(helper, 1, 8);

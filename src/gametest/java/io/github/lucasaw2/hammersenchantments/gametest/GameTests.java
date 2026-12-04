@@ -16,7 +16,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
@@ -56,8 +55,9 @@ public final class GameTests implements ModInitializer {
             if (environments.isEmpty() || instances.isEmpty()) {
                 return;
             }
+            // Clear weather, or the rain could trigger rain-based effects (Undertow) where the tests expect none
             Holder<TestEnvironmentDefinition<?>> env = Registry.<TestEnvironmentDefinition<?>, TestEnvironmentDefinition<?>>registerForHolder(environments.get(), HammersEnchantments.id("default"),
-                    new TestEnvironmentDefinition.AllOf(List.of()));
+                    new TestEnvironmentDefinition.Weather(TestEnvironmentDefinition.Weather.Type.CLEAR));
             FUNCTIONS.keySet().forEach(id -> Registry.register(instances.get(), id, (GameTestInstance) new FunctionGameTestInstance(
                     ResourceKey.create(Registries.TEST_FUNCTION, id),
                     new TestData<>(env, ARENA, 100, 0, true))));
