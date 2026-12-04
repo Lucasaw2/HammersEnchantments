@@ -6,7 +6,7 @@
 | Loader | Minecraft | Also needs |
 |---|---|---|
 | **NeoForge** | 1.21.1, 26.2, 26.3 | — |
-| **Fabric** | 26.3 | **Fabric API**, **Forge Config API Port** |
+| **Fabric** | 26.2, 26.3 | **Fabric API**, **Forge Config API Port** |
 
 Same features, balance and translations on every version.
 

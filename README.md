@@ -2,7 +2,7 @@
 
 # Hammers & Enchantments
 
-A **vanilla+** Fabric mod for Minecraft **26.3** (this is the Fabric version; a NeoForge version also exists) that combines:
+A **vanilla+** Fabric mod for Minecraft **26.2** (this is the Fabric version; a NeoForge version also exists) that combines:
 
 1. **Hammers** that mine 3x3 up to 5x5x5 – a fork of [Just Hammers](https://github.com/nanite/JustHammers)
    by **ErrorMikey / Nanite**, reworked so every block of the area is mined exactly like a block you mine by hand:

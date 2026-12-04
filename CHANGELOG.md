@@ -3,6 +3,17 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [1.1.0] for Fabric (Minecraft 26.2) – 2026-12-04
+
+Same mod as 1.1.0 for Fabric (Minecraft 26.3) below, built for Minecraft 26.2: same hammers, enchantments,
+Ascension Tome, balance, config files and Fabric differences.
+
+* Requires Fabric Loader 0.20.1+, **Fabric API** (0.161.0+26.2 or newer) and **Forge Config API Port** (26.2.x).
+  JEI for Fabric (26.2) is optional.
+* File name: `hammers-enchantments-fabric-<version>+mc26.2.jar`.
+* The mod's data uses the Minecraft 26.2 format (same as the NeoForge 26.2 version): `"condition"` instead of
+  `"type"` in enchantment requirements, damage type tags without `#`, `"recipe"` in `recipe_unlocked` advancements.
+
 ## [1.1.0] for Fabric (Minecraft 26.3) – 2026-12-04
 
 First Fabric version. Same hammers, 44 enchantments, Ascension Tome, balance, config options and translations as
