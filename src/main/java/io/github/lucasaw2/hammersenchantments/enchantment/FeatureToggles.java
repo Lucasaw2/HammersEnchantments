@@ -24,7 +24,7 @@ import java.util.List;
  *     <li>disabled enchantments have no effect: their level reads as 0 for the vanilla effect components
  *     (this event) and for this mod's own effects ({@link EnchantUtil});</li>
  *     <li>they cannot be obtained: the enchanting table, villagers, loot and mob equipment skip them
- *     (mixins on EnchantmentHelper and EnchantRandomlyFunction), and so do the Ascension Tomes;</li>
+ *     (mixins on EnchantmentHelper, EnchantRandomlyFunction and the librarian book trade), and so do the Ascension Tomes;</li>
  *     <li>disabled things are hidden from the creative menu, and therefore from JEI.</li>
  * </ul>
  * Items that already have a disabled enchantment keep it (nothing is deleted from a world): it simply does nothing,
@@ -45,9 +45,27 @@ public final class FeatureToggles {
         }
     }
 
-    @SubscribeEvent
-    public static void hideFromCreativeMenu(BuildCreativeModeTabContentsEvent event) {
-        event.removeIf(FeatureToggles::isHidden, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+    /** The creative menu event is fired on the mod bus in NeoForge 21.1. */
+    @SuppressWarnings("removal") // explicit mod bus: works on every NeoForge 21.1 version
+    @EventBusSubscriber(modid = HammersEnchantments.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+    public static final class ModBusEvents {
+        private ModBusEvents() {
+        }
+
+        @SubscribeEvent
+        public static void hideFromCreativeMenu(BuildCreativeModeTabContentsEvent event) {
+            // NeoForge 21.1 has no removeIf: list the hidden entries first, then remove them from each list
+            for (ItemStack stack : List.copyOf(event.getParentEntries())) {
+                if (isHidden(stack)) {
+                    event.remove(stack, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+                }
+            }
+            for (ItemStack stack : List.copyOf(event.getSearchEntries())) {
+                if (isHidden(stack)) {
+                    event.remove(stack, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+                }
+            }
+        }
     }
 
     /** Disabled hammers, cores, Ascension Tomes and enchanted books of disabled enchantments. */

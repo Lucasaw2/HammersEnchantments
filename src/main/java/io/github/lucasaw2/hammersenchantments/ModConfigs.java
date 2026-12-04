@@ -122,7 +122,7 @@ public final class ModConfigs {
                 .define("ascensionTome", true);
         common.comment("One line per enchantment of this mod: false = disabled").push("enchantments");
         for (ResourceKey<Enchantment> key : ModEnchantments.ALL) {
-            ENCHANTMENTS_ENABLED.put(key, common.define(key.identifier().getPath(), true));
+            ENCHANTMENTS_ENABLED.put(key, common.define(key.location().getPath(), true));
         }
         common.pop(2);
         COMMON_SPEC = common.build();

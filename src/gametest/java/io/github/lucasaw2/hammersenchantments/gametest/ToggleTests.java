@@ -14,7 +14,13 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.item.EnchantedBookItem;
+import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -91,14 +97,30 @@ public final class ToggleTests {
     private static boolean offeredByTable(GameTestHelper helper, ItemStack item, ResourceKey<Enchantment> key) {
         for (int cost = 1; cost <= 80; cost++) {
             var results = EnchantmentHelper.getAvailableEnchantmentResults(cost, item, enchantments(helper).listElements().map(holder -> (Holder<Enchantment>) holder));
-            if (results.stream().anyMatch(instance -> instance.enchantment().is(key))) {
+            if (results.stream().anyMatch(instance -> instance.enchantment.is(key))) {
                 return true;
             }
         }
         return false;
     }
 
-    /** Enchanting table / enchant_with_levels, enchant_randomly (chests, fishing, librarian books) and the creative menu. */
+    /** Librarian book trade (1.21.1: picks an enchantment of the "tradeable" tag by itself, not through enchant_randomly). */
+    private static boolean soldByLibrarian(GameTestHelper helper, ResourceKey<Enchantment> key) {
+        var trade = new VillagerTrades.EnchantBookForEmeralds(1, EnchantmentTags.TRADEABLE);
+        Entity librarian = fakePlayer(helper, 5, 1, 5);
+        RandomSource random = RandomSource.create(42L);
+        for (int i = 0; i < 3000; i++) {
+            MerchantOffer offer = trade.getOffer(librarian, random);
+            ItemEnchantments stored = offer == null ? ItemEnchantments.EMPTY
+                    : offer.getResult().getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
+            if (stored.keySet().stream().anyMatch(holder -> holder.is(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Enchanting table / enchant_with_levels, enchant_randomly (chests, fishing), librarian books and the creative menu. */
     static void notObtainable(GameTestHelper helper) {
         Holder<Enchantment> veinMiner = enchantments(helper).getOrThrow(ModEnchantments.VEIN_MINER);
         ItemStack pickaxe = new ItemStack(Items.DIAMOND_PICKAXE);
@@ -106,17 +128,20 @@ public final class ToggleTests {
         LootContext context = new LootContext.Builder(new LootParams.Builder(helper.getLevel())
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
                 .create(LootContextParamSets.CHEST)).create(Optional.empty());
-        ItemStack book = EnchantmentHelper.createBook(new EnchantmentInstance(veinMiner, 1));
+        ItemStack book = EnchantedBookItem.createForEnchantment(new EnchantmentInstance(veinMiner, 1));
 
         check(helper, offeredByTable(helper, pickaxe, ModEnchantments.VEIN_MINER), "Vein Miner is never offered for a pickaxe");
         ItemStack randomBook = randomly.apply(new ItemStack(Items.BOOK), context);
         check(helper, randomBook.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY).getLevel(veinMiner) > 0, "enchant_randomly did not give Vein Miner");
         check(helper, !FeatureToggles.isHidden(book), "An enabled enchanted book is hidden");
+        check(helper, soldByLibrarian(helper, ModEnchantments.VEIN_MINER), "Librarians never sell Vein Miner");
 
         withDisabled(() -> {
             check(helper, !offeredByTable(helper, pickaxe, ModEnchantments.VEIN_MINER), "The enchanting table still offers a disabled enchantment");
             ItemStack disabledBook = randomly.apply(new ItemStack(Items.BOOK), context);
             check(helper, disabledBook.is(Items.BOOK), "enchant_randomly still gave a disabled enchantment: " + disabledBook);
+            check(helper, !soldByLibrarian(helper, ModEnchantments.VEIN_MINER), "A librarian still sells a disabled enchantment");
+            check(helper, soldByLibrarian(helper, Enchantments.EFFICIENCY), "Disabling Vein Miner stopped the librarians from selling Efficiency");
             check(helper, FeatureToggles.isHidden(book), "The book of a disabled enchantment is shown in the creative menu");
             check(helper, offeredByTable(helper, pickaxe, Enchantments.EFFICIENCY), "Disabling Vein Miner removed Efficiency too");
         }, ModEnchantments.VEIN_MINER);
@@ -180,11 +205,11 @@ public final class ToggleTests {
         boolean enabled = ModConfigs.hammersEnabled();
         var server = helper.getLevel().getServer();
         for (String name : new String[]{"diamond_hammer", "netherite_destructor_hammer", "destructor_core"}) {
-            boolean recipe = server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, HammersEnchantments.id(name))).isPresent();
+            boolean recipe = server.getRecipeManager().byKey(HammersEnchantments.id(name)).isPresent();
             boolean advancement = server.getAdvancements().get(HammersEnchantments.id("recipes/tools/" + name)) != null;
             check(helper, recipe == enabled && advancement == enabled, "hammers = " + enabled + " but recipe " + name + " loaded = " + recipe + ", advancement = " + advancement);
         }
-        check(helper, server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, HammersEnchantments.id("repair"))).isPresent(), "The hammer repair recipe is missing");
+        check(helper, server.getRecipeManager().byKey(HammersEnchantments.id("repair")).isPresent(), "The hammer repair recipe is missing");
         check(helper, FeatureToggles.isHidden(new ItemStack(HammerItems.DIAMOND_HAMMER.get())) != enabled, "hammers = " + enabled + " but the hammers are " + (enabled ? "hidden" : "shown"));
         check(helper, FeatureToggles.isHidden(new ItemStack(HammerItems.IMPACT_CORE.get())) != enabled, "hammers = " + enabled + " but the cores are " + (enabled ? "hidden" : "shown"));
         HammersEnchantments.LOGGER.info("[GameTest] Startup switch hammers = {}: recipes, advancements and creative menu match", enabled);

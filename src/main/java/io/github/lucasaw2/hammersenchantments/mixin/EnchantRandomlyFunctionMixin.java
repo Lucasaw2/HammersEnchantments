@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 import java.util.List;
 
-/** Disabled enchantments are never picked by "enchant_randomly": chest loot, fishing and librarian books. */
+/** Disabled enchantments are never picked by "enchant_randomly": chest loot and fishing (librarian books: see EnchantBookForEmeraldsMixin). */
 @Mixin(EnchantRandomlyFunction.class)
 public abstract class EnchantRandomlyFunctionMixin {
     @ModifyVariable(method = "run", at = @At("STORE"))
