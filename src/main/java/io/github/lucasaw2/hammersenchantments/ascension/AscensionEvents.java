@@ -11,10 +11,21 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
+import net.neoforged.neoforge.event.entity.player.AnvilCraftEvent;
+import io.github.lucasaw2.hammersenchantments.advancement.FeatTrigger;
+import io.github.lucasaw2.hammersenchantments.advancement.ModTriggers;
 
 @EventBusSubscriber(modid = HammersEnchantments.MOD_ID)
 public final class AscensionEvents {
     private AscensionEvents() {
+    }
+
+    /** Advancements: the player took an item raised by an Ascension Tome out of the anvil. */
+    @SubscribeEvent
+    public static void onAnvilTaken(AnvilCraftEvent.Post event) {
+        if (event.getRight().is(Ascension.TOME.get()) && Ascension.count(event.getOutput()) > 0) {
+            ModTriggers.feat(event.getEntity(), FeatTrigger.Feat.ASCENSION_TOME, Ascension.count(event.getOutput()));
+        }
     }
 
     @SubscribeEvent

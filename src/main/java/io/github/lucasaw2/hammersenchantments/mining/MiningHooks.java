@@ -1,5 +1,7 @@
 package io.github.lucasaw2.hammersenchantments.mining;
 
+import io.github.lucasaw2.hammersenchantments.advancement.FeatTrigger.Feat;
+import io.github.lucasaw2.hammersenchantments.advancement.ModTriggers;
 import io.github.lucasaw2.hammersenchantments.enchantment.EnchantUtil;
 import io.github.lucasaw2.hammersenchantments.enchantment.ModEnchantments;
 import io.github.lucasaw2.hammersenchantments.hammer.HammerItem;
@@ -35,13 +37,15 @@ public final class MiningHooks {
         if (player.isShiftKeyDown()) {
             int vein = EnchantUtil.level(tool, ModEnchantments.VEIN_MINER);
             if (vein > 0 && VeinMiner.isOre(state) && tool.isCorrectToolForDrops(state)) {
-                AreaMining.breakAll(player, pos, VeinMiner.findVein(level, pos, state, tool, VeinMiner.maxBlocks(vein)), AreaMining.Kind.VEIN, true);
+                int broken = AreaMining.breakAll(player, pos, VeinMiner.findVein(level, pos, state, tool, VeinMiner.maxBlocks(vein)), AreaMining.Kind.VEIN, true);
+                reportFeat(player, Feat.VEIN_MINER, broken);
                 return;
             }
 
             int lumber = EnchantUtil.level(tool, ModEnchantments.LUMBERJACK);
             if (lumber > 0 && Lumberjack.isLog(state)) {
-                AreaMining.breakAll(player, pos, Lumberjack.findTree(level, pos, state, Lumberjack.maxBlocks(lumber)), AreaMining.Kind.LUMBERJACK, true);
+                int broken = AreaMining.breakAll(player, pos, Lumberjack.findTree(level, pos, state, Lumberjack.maxBlocks(lumber)), AreaMining.Kind.LUMBERJACK, true);
+                reportFeat(player, Feat.LUMBERJACK, broken);
             }
             return;
         }
@@ -62,6 +66,16 @@ public final class MiningHooks {
         }
 
         Direction face = HammerAoe.targetedFace(player, pos);
-        AreaMining.breakAll(player, pos, HammerAoe.targets(level, pos, state, face, tool, radius, depth), kind, false);
+        int broken = AreaMining.breakAll(player, pos, HammerAoe.targets(level, pos, state, face, tool, radius, depth), kind, false);
+        if (kind == AreaMining.Kind.HAMMER) {
+            reportFeat(player, Feat.HAMMER_AREA, broken);
+        }
+    }
+
+    /** Advancements: the extra blocks plus the aimed block, which the game breaks right after. */
+    private static void reportFeat(ServerPlayer player, Feat feat, int extraBlocks) {
+        if (extraBlocks > 0) {
+            ModTriggers.feat(player, feat, extraBlocks + 1);
+        }
     }
 }

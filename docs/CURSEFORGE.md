@@ -93,10 +93,16 @@ A rare tome found in end-game structures (Ancient City, End City, Bastion, Woodl
 In an anvil it raises **one** enchantment of your item by one level, **even above the maximum** (Efficiency V → VI).
 Max **2 tomes per item**. Protection and single-level enchantments can't be raised. Modded structures can be added in the config.
 
+### 🏆 Advancements
+A new **Hammers & Enchantments** tab in the advancements screen (key **L**) with **14 advancements**: from your first hammer to the Netherite Destructor Hammer, breaking **125 blocks in one swing**, mining a whole vein, felling a 64-log tree, being saved by Last Stand, using Ascension Tomes, and collecting **all 44 enchantments**. The hammer advancements disappear when the hammers are turned off.
+
 ### ⚙️ Config & datapacks
 Everything important is configurable (`config/hammersenchantments-server.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
 
-**Modpack friendly**: every enchantment can be **turned off one by one**, as well as the Ascension Tome — a disabled enchantment can no longer be obtained, is hidden from the creative menu and JEI, and does nothing. Only want the enchantments? Set `hammers = false` in `config/hammersenchantments-startup.toml` to remove the hammers.
+**Modpack friendly**: every enchantment can be **turned off one by one**, as well as the Ascension Tome — a disabled enchantment can no longer be obtained, is hidden from the creative menu, JEI and EMI, and does nothing. Only want the enchantments? Set `hammers = false` in `config/hammersenchantments-startup.toml` to remove the hammers.
+
+### 🔌 Compatibility
+**JEI** (every version) and **EMI** (Minecraft 1.21.1 — EMI does not exist for 26.x yet) show one entry per Ascension Tome. Book descriptions are compatible with **Enchantment Descriptions**.
 
 ### 🌍 Languages
 English, Français, Italiano, Español, Deutsch, Русский, Українська, Português (Brasil), 简体中文. Descriptions compatible with **Enchantment Descriptions**.
@@ -109,7 +115,7 @@ English, Français, Italiano, Español, Deutsch, Русский, Українс�
 
 ## Description en français (si tu veux la mettre en dessous)
 
-**Hammers & Enchantments** ajoute des marteaux qui minent de 3x3 à 5x5x5 où **chaque bloc compte** (XP, Fortune, Toucher de soie et tous les enchantements s'appliquent à chaque bloc), **44 enchantements vanilla+** équilibrés pour le hardcore (Filon qui détecte les minerais moddés, Fonte automatique avec l'XP du four, Magnétisme, Dernier rempart...) et le **Tome d'ascension**, un objet rare qui monte un enchantement au-dessus de son maximum (2 par objet maximum). Traduit en français, anglais, italien, espagnol et allemand.
+**Hammers & Enchantments** ajoute des marteaux qui minent de 3x3 à 5x5x5 où **chaque bloc compte** (XP, Fortune, Toucher de soie et tous les enchantements s'appliquent à chaque bloc), **44 enchantements vanilla+** équilibrés pour le hardcore (Filon qui détecte les minerais moddés, Fonte automatique avec l'XP du four, Magnétisme, Dernier rempart...) et le **Tome d'ascension**, un objet rare qui monte un enchantement au-dessus de son maximum (2 par objet maximum). Un onglet de **14 progrès** (touche L) accompagne le tout. Traduit en français, anglais, italien, espagnol et allemand.
 
 ## Future versions (ideas)
 - Port to the next Minecraft versions (26.4+) as they come out; versions for older 1.21.x are possible but need backports of the data-driven enchantment format (1.21+ only).
