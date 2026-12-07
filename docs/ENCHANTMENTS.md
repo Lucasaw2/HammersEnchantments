@@ -100,3 +100,27 @@ A rare tome (Ancient City 4%, End City 6%, Bastion treasure 8%, Woodland Mansion
 plus any modded loot table listed in the config). In an anvil, it raises one enchantment the item already has by one
 level, even above the vanilla maximum (Efficiency V -> VI). Max 2 tomes per item, 25 levels each (configurable).
 Single-level enchantments and `#hammersenchantments:ascension_blacklist` (Protection) cannot be raised.
+
+## Advancements
+
+A **Hammers & Enchantments** tab in the advancements screen (key L), granted right away so it is always visible.
+Advancements are in `data/hammersenchantments/advancement/`; the "feat" ones use the mod's trigger
+`hammersenchantments:feat` (`feat`: `hammer_area`, `vein_miner`, `lumberjack`, `last_stand`, `vampirism`,
+`ascension_tome`, optional `amount`). The hammer advancements are hidden when `hammers = false` (startup config).
+
+| Advancement | How to get it | Frame |
+|---|---|---|
+| First Strike | Craft a hammer | |
+| Beating Heart | Craft a hammer core | |
+| Demolisher | Get a Destructor Hammer (5x5x5) | Goal |
+| Force of Nature | Get the Netherite Destructor Hammer | Challenge (100 XP) |
+| Construction Site | Break 125 blocks with a single hammer swing | Goal |
+| New Horizons | Get an item or a book with an enchantment of the mod | |
+| Forgotten Treasure | Get Vampirism, Last Stand, Vitality or Nightwalker | |
+| Saved by a Hair | Get protected by Last Stand | |
+| Bloodthirst | Heal yourself with Vampirism | |
+| Beyond the Maximum | Use an Ascension Tome in an anvil | Goal |
+| Summit | Put 2 Ascension Tomes on the same item | Challenge (100 XP) |
+| Whole Vein | Mine 32 blocks at once with Vein Miner | Goal |
+| Timber! | Fell a tree of 64 logs at once with Lumberjack | Goal |
+| Collector | Own all 44 enchantments of the mod, on items or books (progress shown) | Challenge (100 XP) |
