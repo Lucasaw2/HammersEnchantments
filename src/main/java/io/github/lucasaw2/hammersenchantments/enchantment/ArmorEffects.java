@@ -1,6 +1,8 @@
 package io.github.lucasaw2.hammersenchantments.enchantment;
 
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
+import io.github.lucasaw2.hammersenchantments.advancement.FeatTrigger;
+import io.github.lucasaw2.hammersenchantments.advancement.ModTriggers;
 import io.github.lucasaw2.hammersenchantments.ModConfigs;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -55,6 +57,7 @@ public final class ArmorEffects {
             player.setData(ModAttachments.LAST_STAND_READY_AT, now + cooldown);
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.4F, 1.6F);
             player.displayClientMessage(Component.translatable("hammersenchantments.message.last_stand"), true);
+            ModTriggers.feat(player, FeatTrigger.Feat.LAST_STAND, lastStand);
         }
 
         // Second Wind: a big hit gives a short burst of speed.

@@ -2,6 +2,7 @@ package io.github.lucasaw2.hammersenchantments;
 
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.MapCodec;
+import io.github.lucasaw2.hammersenchantments.advancement.ModTriggers;
 import io.github.lucasaw2.hammersenchantments.ascension.Ascension;
 import io.github.lucasaw2.hammersenchantments.enchantment.Crushing;
 import io.github.lucasaw2.hammersenchantments.enchantment.ModAttachments;
@@ -65,6 +66,7 @@ public class HammersEnchantments {
         CREATIVE_TABS.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
         CONDITIONS.register(modBus);
+        ModTriggers.TRIGGERS.register(modBus);
 
         // SERVER = gameplay settings decided by the server (config/, can be overridden per world in serverconfig/) and sent to every player
         container.registerConfig(ModConfig.Type.SERVER, ModConfigs.COMMON_SPEC);

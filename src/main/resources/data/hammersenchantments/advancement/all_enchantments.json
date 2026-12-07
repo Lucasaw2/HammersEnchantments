@@ -1,0 +1,1606 @@
+{
+  "parent": "hammersenchantments:new_enchantment",
+  "criteria": {
+    "auto_smelt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:auto_smelt"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "auto_smelt_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:auto_smelt"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "bountiful_harvest": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:bountiful_harvest"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "bountiful_harvest_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:bountiful_harvest"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "counterguard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:counterguard"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "counterguard_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:counterguard"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "crushing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:crushing"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "crushing_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:crushing"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "cushioning": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:cushioning"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "cushioning_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:cushioning"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "delicate_touch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:delicate_touch"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "delicate_touch_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:delicate_touch"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "disposal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:disposal"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "disposal_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:disposal"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "endurance": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:endurance"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "endurance_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:endurance"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "excavator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:excavator"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "excavator_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:excavator"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "executioner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:executioner"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "executioner_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:executioner"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "featherstep": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:featherstep"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "featherstep_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:featherstep"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "frostbite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:frostbite"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "frostbite_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:frostbite"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "frostguard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:frostguard"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "frostguard_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:frostguard"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "frostshot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:frostshot"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "frostshot_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:frostshot"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "glider": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:glider"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "glider_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:glider"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "hunters_mark": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:hunters_mark"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "hunters_mark_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:hunters_mark"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "last_stand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:last_stand"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "last_stand_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:last_stand"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "longshot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:longshot"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "longshot_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:longshot"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "lumberjack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:lumberjack"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "lumberjack_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:lumberjack"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "magnetism": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:magnetism"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "magnetism_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:magnetism"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "molten_skin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:molten_skin"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "molten_skin_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:molten_skin"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "momentum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:momentum"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "momentum_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:momentum"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "nightwalker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:nightwalker"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "nightwalker_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:nightwalker"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "precision": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:precision"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "precision_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:precision"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "quickdraw": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:quickdraw"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "quickdraw_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:quickdraw"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "reaper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:reaper"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "reaper_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:reaper"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:recovery"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "recovery_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:recovery"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "replenish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:replenish"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "replenish_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:replenish"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "retaliation": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:retaliation"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "retaliation_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:retaliation"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "ricochet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:ricochet"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "ricochet_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:ricochet"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "salvage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:salvage"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "salvage_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:salvage"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "second_wind": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:second_wind"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "second_wind_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:second_wind"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "selective": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:selective"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "selective_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:selective"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "sifting": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:sifting"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "sifting_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:sifting"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "stagger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:stagger"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "stagger_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:stagger"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "steadfast": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:steadfast"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "steadfast_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:steadfast"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "steady_aim": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:steady_aim"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "steady_aim_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:steady_aim"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "surefooted": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:surefooted"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "surefooted_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:surefooted"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "trailblazer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:trailblazer"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "trailblazer_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:trailblazer"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "undertow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:undertow"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "undertow_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:undertow"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "vampirism": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:vampirism"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "vampirism_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:vampirism"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "vein_miner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:vein_miner"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "vein_miner_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:vein_miner"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "vitality": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:vitality"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "vitality_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:vitality"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "wall_grip": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:wall_grip"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "wall_grip_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:wall_grip"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanting_table"
+    },
+    "title": {
+      "translate": "advancements.hammersenchantments.all_enchantments.title"
+    },
+    "description": {
+      "translate": "advancements.hammersenchantments.all_enchantments.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "auto_smelt",
+      "auto_smelt_book"
+    ],
+    [
+      "bountiful_harvest",
+      "bountiful_harvest_book"
+    ],
+    [
+      "counterguard",
+      "counterguard_book"
+    ],
+    [
+      "crushing",
+      "crushing_book"
+    ],
+    [
+      "cushioning",
+      "cushioning_book"
+    ],
+    [
+      "delicate_touch",
+      "delicate_touch_book"
+    ],
+    [
+      "disposal",
+      "disposal_book"
+    ],
+    [
+      "endurance",
+      "endurance_book"
+    ],
+    [
+      "excavator",
+      "excavator_book"
+    ],
+    [
+      "executioner",
+      "executioner_book"
+    ],
+    [
+      "featherstep",
+      "featherstep_book"
+    ],
+    [
+      "frostbite",
+      "frostbite_book"
+    ],
+    [
+      "frostguard",
+      "frostguard_book"
+    ],
+    [
+      "frostshot",
+      "frostshot_book"
+    ],
+    [
+      "glider",
+      "glider_book"
+    ],
+    [
+      "hunters_mark",
+      "hunters_mark_book"
+    ],
+    [
+      "last_stand",
+      "last_stand_book"
+    ],
+    [
+      "longshot",
+      "longshot_book"
+    ],
+    [
+      "lumberjack",
+      "lumberjack_book"
+    ],
+    [
+      "magnetism",
+      "magnetism_book"
+    ],
+    [
+      "molten_skin",
+      "molten_skin_book"
+    ],
+    [
+      "momentum",
+      "momentum_book"
+    ],
+    [
+      "nightwalker",
+      "nightwalker_book"
+    ],
+    [
+      "precision",
+      "precision_book"
+    ],
+    [
+      "quickdraw",
+      "quickdraw_book"
+    ],
+    [
+      "reaper",
+      "reaper_book"
+    ],
+    [
+      "recovery",
+      "recovery_book"
+    ],
+    [
+      "replenish",
+      "replenish_book"
+    ],
+    [
+      "retaliation",
+      "retaliation_book"
+    ],
+    [
+      "ricochet",
+      "ricochet_book"
+    ],
+    [
+      "salvage",
+      "salvage_book"
+    ],
+    [
+      "second_wind",
+      "second_wind_book"
+    ],
+    [
+      "selective",
+      "selective_book"
+    ],
+    [
+      "sifting",
+      "sifting_book"
+    ],
+    [
+      "stagger",
+      "stagger_book"
+    ],
+    [
+      "steadfast",
+      "steadfast_book"
+    ],
+    [
+      "steady_aim",
+      "steady_aim_book"
+    ],
+    [
+      "surefooted",
+      "surefooted_book"
+    ],
+    [
+      "trailblazer",
+      "trailblazer_book"
+    ],
+    [
+      "undertow",
+      "undertow_book"
+    ],
+    [
+      "vampirism",
+      "vampirism_book"
+    ],
+    [
+      "vein_miner",
+      "vein_miner_book"
+    ],
+    [
+      "vitality",
+      "vitality_book"
+    ],
+    [
+      "wall_grip",
+      "wall_grip_book"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

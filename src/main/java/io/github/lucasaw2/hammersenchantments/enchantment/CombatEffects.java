@@ -1,6 +1,8 @@
 package io.github.lucasaw2.hammersenchantments.enchantment;
 
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
+import io.github.lucasaw2.hammersenchantments.advancement.FeatTrigger;
+import io.github.lucasaw2.hammersenchantments.advancement.ModTriggers;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -188,6 +190,7 @@ public final class CombatEffects {
                 player.heal(1.0F * vampirism);
                 state.vampirismReadyAt = now + VAMPIRISM_COOLDOWN;
                 level.sendParticles(ParticleTypes.HEART, player.getX(), player.getEyeY() + 0.3D, player.getZ(), 1, 0.2D, 0.1D, 0.2D, 0.0D);
+                ModTriggers.feat(player, FeatTrigger.Feat.VAMPIRISM, vampirism);
             }
 
             int frostbite = level(weapon, ModEnchantments.FROSTBITE);
