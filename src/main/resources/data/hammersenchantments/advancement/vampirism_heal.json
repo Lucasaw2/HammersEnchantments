@@ -1,0 +1,27 @@
+{
+  "parent": "hammersenchantments:treasure_enchantment",
+  "criteria": {
+    "healed": {
+      "trigger": "hammersenchantments:feat",
+      "conditions": {
+        "feat": "vampirism"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:redstone"
+    },
+    "title": {
+      "translate": "advancements.hammersenchantments.vampirism_heal.title"
+    },
+    "description": {
+      "translate": "advancements.hammersenchantments.vampirism_heal.description"
+    }
+  },
+  "requirements": [
+    [
+      "healed"
+    ]
+  ]
+}

@@ -3,6 +3,21 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [1.2.0] for Minecraft 26.1.2 – 2026-12-07
+
+Same changes as 1.2.0 for 26.3 and 26.2.
+
+### Added
+* **Advancements**: a new "Hammers & Enchantments" tab (key L) with 14 advancements:
+  * hammers: First Strike (craft a hammer), Beating Heart (a core), Demolisher (a Destructor Hammer), Force of Nature
+    (the Netherite Destructor Hammer, challenge) and Construction Site (125 blocks in a single swing);
+  * enchantments: New Horizons (any enchantment of the mod), Forgotten Treasure (a treasure enchantment), Saved by a
+    Hair (Last Stand), Bloodthirst (Vampirism), Beyond the Maximum and Summit (one, then two Ascension Tomes on the
+    same item), Whole Vein (32 blocks with Vein Miner), Timber! (64 logs with Lumberjack) and Collector (all 44
+    enchantments, challenge).
+  * The hammer advancements are hidden when `hammers = false`. Translated in all 9 languages.
+  * New advancement trigger `hammersenchantments:feat` for datapacks, and enchantment tag `#hammersenchantments:all`.
+
 ## [1.1.1] for Minecraft 26.1.2 – 2026-12-04
 
 ### Fixed

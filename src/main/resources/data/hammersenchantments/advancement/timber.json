@@ -1,0 +1,31 @@
+{
+  "parent": "hammersenchantments:new_enchantment",
+  "criteria": {
+    "tree": {
+      "trigger": "hammersenchantments:feat",
+      "conditions": {
+        "feat": "lumberjack",
+        "amount": {
+          "min": 64
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_log"
+    },
+    "title": {
+      "translate": "advancements.hammersenchantments.timber.title"
+    },
+    "description": {
+      "translate": "advancements.hammersenchantments.timber.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "tree"
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hammersenchantments:hammers_enabled"
+    }
+  ],
+  "parent": "hammersenchantments:root",
+  "criteria": {
+    "hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#hammersenchantments:hammer"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "hammersenchantments:stone_hammer"
+    },
+    "title": {
+      "translate": "advancements.hammersenchantments.first_hammer.title"
+    },
+    "description": {
+      "translate": "advancements.hammersenchantments.first_hammer.description"
+    }
+  },
+  "requirements": [
+    [
+      "hammer"
+    ]
+  ]
+}

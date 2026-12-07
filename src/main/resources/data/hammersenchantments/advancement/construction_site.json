@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hammersenchantments:hammers_enabled"
+    }
+  ],
+  "parent": "hammersenchantments:destructor_hammer",
+  "criteria": {
+    "blocks": {
+      "trigger": "hammersenchantments:feat",
+      "conditions": {
+        "feat": "hammer_area",
+        "amount": {
+          "min": 125
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:cobblestone"
+    },
+    "title": {
+      "translate": "advancements.hammersenchantments.construction_site.title"
+    },
+    "description": {
+      "translate": "advancements.hammersenchantments.construction_site.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "blocks"
+    ]
+  ]
+}

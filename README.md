@@ -49,6 +49,13 @@ Some highlights: **Vein Miner** (detects modded ores), **Auto Smelt** (ores give
 Descriptions in English, French, Italian, Spanish, German, Russian, Ukrainian, Brazilian Portuguese and Simplified
 Chinese, compatible with *Enchantment Descriptions*.
 
+## Advancements
+
+A **Hammers & Enchantments** tab in the advancements screen (key L) with 14 advancements: hammers and cores, 125 blocks
+in one swing, a whole vein with Vein Miner, a 64-log tree with Lumberjack, Last Stand, Vampirism, Ascension Tomes and
+the collection of all 44 enchantments. The hammer advancements are hidden when `hammers = false`. Full list in
+[docs/ENCHANTMENTS.md](docs/ENCHANTMENTS.md#advancements).
+
 ## Configuration
 
 - Gameplay (decided by the server, sent to players): `config/hammersenchantments-server.toml`
@@ -71,7 +78,7 @@ Requirements: **Java 25** (Gradle downloads it automatically if missing).
 ```
 ./gradlew build                 # jar in build/libs/
 ./gradlew runClient             # play-test
-./gradlew runGameTestServer     # 64 automated in-game tests
+./gradlew runGameTestServer     # 68 automated in-game tests
 ./gradlew runClientAutoTest     # the client plays by itself: /enchant checks + screenshots
 ./gradlew runRecordClips        # the client plays short scenes and saves the frames,
 sh tools/make_gifs.sh           # ... turned into docs/gifs/*.gif (needs ffmpeg)
