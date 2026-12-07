@@ -1,0 +1,31 @@
+{
+  "parent": "hammersenchantments:new_enchantment",
+  "criteria": {
+    "vein": {
+      "trigger": "hammersenchantments:feat",
+      "conditions": {
+        "feat": "vein_miner",
+        "amount": {
+          "min": 32
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:raw_iron"
+    },
+    "title": {
+      "translate": "advancements.hammersenchantments.whole_vein.title"
+    },
+    "description": {
+      "translate": "advancements.hammersenchantments.whole_vein.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "vein"
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "parent": "hammersenchantments:new_enchantment",
+  "criteria": {
+    "item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": [
+                    "hammersenchantments:vampirism",
+                    "hammersenchantments:last_stand",
+                    "hammersenchantments:vitality",
+                    "hammersenchantments:nightwalker"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": [
+                    "hammersenchantments:vampirism",
+                    "hammersenchantments:last_stand",
+                    "hammersenchantments:vitality",
+                    "hammersenchantments:nightwalker"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancements.hammersenchantments.treasure_enchantment.title"
+    },
+    "description": {
+      "translate": "advancements.hammersenchantments.treasure_enchantment.description"
+    }
+  },
+  "requirements": [
+    [
+      "item",
+      "book"
+    ]
+  ]
+}

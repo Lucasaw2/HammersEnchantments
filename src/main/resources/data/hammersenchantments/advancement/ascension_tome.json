@@ -1,0 +1,31 @@
+{
+  "parent": "hammersenchantments:new_enchantment",
+  "criteria": {
+    "used": {
+      "trigger": "hammersenchantments:feat",
+      "conditions": {
+        "feat": "ascension_tome",
+        "amount": {
+          "min": 1
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "hammersenchantments:ascension_tome"
+    },
+    "title": {
+      "translate": "advancements.hammersenchantments.ascension_tome.title"
+    },
+    "description": {
+      "translate": "advancements.hammersenchantments.ascension_tome.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "used"
+    ]
+  ]
+}
