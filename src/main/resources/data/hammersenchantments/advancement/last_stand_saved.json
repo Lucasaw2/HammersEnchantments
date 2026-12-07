@@ -1,0 +1,27 @@
+{
+  "parent": "hammersenchantments:treasure_enchantment",
+  "criteria": {
+    "saved": {
+      "trigger": "hammersenchantments:feat",
+      "conditions": {
+        "feat": "last_stand"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "advancements.hammersenchantments.last_stand_saved.title"
+    },
+    "description": {
+      "translate": "advancements.hammersenchantments.last_stand_saved.description"
+    }
+  },
+  "requirements": [
+    [
+      "saved"
+    ]
+  ]
+}

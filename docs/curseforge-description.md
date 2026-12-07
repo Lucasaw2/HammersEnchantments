@@ -6,7 +6,7 @@
 | Loader | Minecraft | Also needs |
 |---|---|---|
 | **NeoForge** | 1.21.1, 26.2, 26.3 | — |
-| **Fabric** | 26.2, 26.3 | **Fabric API**, **Forge Config API Port** |
+| **Fabric** | 1.21.1, 26.2, 26.3 | **Fabric API**, **Forge Config API Port** |
 
 Same features, balance and translations on every version.
 
@@ -68,13 +68,16 @@ Max **2 tomes per item**. Protection and single-level enchantments can't be rais
 
 ![Ascension Tomes](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/creative_tab_en.png)
 
+### 🏆 Advancements
+A new **Hammers & Enchantments** tab in the advancements screen (key **L**) with **14 advancements**: from your first hammer to the Netherite Destructor Hammer, breaking **125 blocks in one swing**, mining a whole vein, felling a 64-log tree, being saved by Last Stand, using Ascension Tomes, and collecting **all 44 enchantments**. The hammer advancements disappear when the hammers are turned off.
+
 ### ⚙️ Config & datapacks
 Everything important is configurable (`config/hammersenchantments-server.toml` — named `hammersenchantments-synced.toml` on NeoForge 26.3) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
 
 **Modpack friendly**: every enchantment can be **turned off one by one**, as well as the Ascension Tome — a disabled enchantment can no longer be obtained, is hidden from the creative menu, JEI and EMI, and does nothing. Only want the enchantments? Set `hammers = false` in `config/hammersenchantments-startup.toml` to remove the hammers.
 
 ### 🔌 Compatibility
-**JEI** (every version, NeoForge and Fabric) and **EMI** (NeoForge 1.21.1 — EMI does not exist for 26.x yet) show one entry per Ascension Tome. Book descriptions are compatible with **Enchantment Descriptions**.
+**JEI** (every version, NeoForge and Fabric) and **EMI** (1.21.1, NeoForge and Fabric — EMI does not exist for 26.x yet) show one entry per Ascension Tome. Book descriptions are compatible with **Enchantment Descriptions**.
 
 ### 🌍 Languages
 English, Français, Italiano, Español, Deutsch, Русский, Українська, Português (Brasil), 简体中文.
