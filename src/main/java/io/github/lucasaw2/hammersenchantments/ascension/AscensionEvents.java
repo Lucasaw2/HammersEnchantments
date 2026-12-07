@@ -8,9 +8,19 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import io.github.lucasaw2.hammersenchantments.platform.event.AnvilUpdateEvent;
+import io.github.lucasaw2.hammersenchantments.advancement.FeatTrigger;
+import io.github.lucasaw2.hammersenchantments.advancement.ModTriggers;
+import net.minecraft.world.entity.player.Player;
 
 public final class AscensionEvents {
     private AscensionEvents() {
+    }
+
+    /** Advancements: the player took an item raised by an Ascension Tome out of the anvil (called by AnvilMenuMixin). */
+    public static void onAnvilTaken(Player player, ItemStack right, ItemStack output) {
+        if (right.is(Ascension.TOME.get()) && Ascension.count(output) > 0) {
+            ModTriggers.feat(player, FeatTrigger.Feat.ASCENSION_TOME, Ascension.count(output));
+        }
     }
 
     public static void onAnvil(AnvilUpdateEvent event) {

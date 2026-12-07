@@ -19,6 +19,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.IronGolem;
@@ -92,7 +97,11 @@ public final class TestKit {
      * (The 1.21.1 mock server player always counts as creative, so a NeoForge fake player is used instead.)
      */
     public static ServerPlayer playerLookingAtCenter(GameTestHelper helper, ItemStack tool) {
-        ServerPlayer player = fakePlayer(helper, 0, 0, 0);
+        return lookAtCenter(helper, fakePlayer(helper, 0, 0, 0), tool);
+    }
+
+    /** Puts `player` 4 blocks north of CENTER, looking straight at it, holding `tool`. */
+    public static ServerPlayer lookAtCenter(GameTestHelper helper, ServerPlayer player, ItemStack tool) {
         Vec3 target = Vec3.atCenterOf(helper.absolutePos(CENTER));
         double feetY = target.y - player.getEyeHeight();
         player.setPos(target.x, feetY, target.z - 4.0D);
@@ -145,6 +154,26 @@ public final class TestKit {
 
     public static ResourceKey<Enchantment> modEnchantment(String name) {
         return ResourceKey.create(Registries.ENCHANTMENT, HammersEnchantments.id(name));
+    }
+
+    /**
+     * A real survival player, connected like a client. Some NeoForge versions never give advancements to fake players,
+     * so the advancement tests use this one. Always remove it afterwards with {@link #leave}.
+     */
+    public static ServerPlayer survivalPlayer(GameTestHelper helper) {
+        CommonListenerCookie cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), "test-player"), false);
+        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), cookie.gameProfile(),
+                cookie.clientInformation());
+        Connection connection = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(connection);
+        helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
+        player.setGameMode(GameType.SURVIVAL);
+        player.setHealth(player.getMaxHealth());
+        return player;
+    }
+
+    public static void leave(GameTestHelper helper, ServerPlayer player) {
+        helper.getLevel().getServer().getPlayerList().remove(player);
     }
 
     /** A Fabric fake player (it has a dummy network connection, so effects and packets work). */

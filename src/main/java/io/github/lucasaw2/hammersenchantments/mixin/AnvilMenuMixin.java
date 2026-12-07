@@ -1,8 +1,10 @@
 package io.github.lucasaw2.hammersenchantments.mixin;
 
+import io.github.lucasaw2.hammersenchantments.ascension.AscensionEvents;
 import io.github.lucasaw2.hammersenchantments.platform.ModEvents;
 import io.github.lucasaw2.hammersenchantments.platform.event.AnvilUpdateEvent;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.DataSlot;
@@ -47,5 +49,11 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
         this.resultSlots.setItem(0, event.getOutput());
         this.cost.set(event.getXpCost());
         this.repairItemCountCost = event.getMaterialCost();
+    }
+
+    /** Advancements: the player takes the result, before the inputs are used up (like NeoForge's AnvilRepairEvent). */
+    @Inject(method = "onTake", at = @At("HEAD"))
+    private void hammersenchantments$anvilTaken(Player player, ItemStack carried, CallbackInfo ci) {
+        AscensionEvents.onAnvilTaken(player, this.inputSlots.getItem(1), carried);
     }
 }

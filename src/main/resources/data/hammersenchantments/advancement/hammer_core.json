@@ -1,0 +1,69 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hammersenchantments:hammers_enabled"
+    }
+  ],
+  "parent": "hammersenchantments:first_hammer",
+  "criteria": {
+    "impact_core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hammersenchantments:impact_core"
+          }
+        ]
+      }
+    },
+    "reinforced_core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hammersenchantments:reinforced_core"
+          }
+        ]
+      }
+    },
+    "reinforced_impact_core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hammersenchantments:reinforced_impact_core"
+          }
+        ]
+      }
+    },
+    "destructor_core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hammersenchantments:destructor_core"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "hammersenchantments:impact_core"
+    },
+    "title": {
+      "translate": "advancements.hammersenchantments.hammer_core.title"
+    },
+    "description": {
+      "translate": "advancements.hammersenchantments.hammer_core.description"
+    }
+  },
+  "requirements": [
+    [
+      "impact_core",
+      "reinforced_core",
+      "reinforced_impact_core",
+      "destructor_core"
+    ]
+  ]
+}

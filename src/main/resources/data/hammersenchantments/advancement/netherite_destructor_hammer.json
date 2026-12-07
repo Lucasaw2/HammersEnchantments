@@ -1,0 +1,40 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hammersenchantments:hammers_enabled"
+    }
+  ],
+  "parent": "hammersenchantments:destructor_hammer",
+  "criteria": {
+    "hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hammersenchantments:netherite_destructor_hammer"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "hammersenchantments:netherite_destructor_hammer"
+    },
+    "title": {
+      "translate": "advancements.hammersenchantments.netherite_destructor_hammer.title"
+    },
+    "description": {
+      "translate": "advancements.hammersenchantments.netherite_destructor_hammer.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "hammer"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -2,6 +2,7 @@ package io.github.lucasaw2.hammersenchantments;
 
 import com.mojang.logging.LogUtils;
 import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
+import io.github.lucasaw2.hammersenchantments.advancement.ModTriggers;
 import io.github.lucasaw2.hammersenchantments.ascension.Ascension;
 import io.github.lucasaw2.hammersenchantments.enchantment.Crushing;
 import io.github.lucasaw2.hammersenchantments.enchantment.ModAttachments;
@@ -51,6 +52,7 @@ public class HammersEnchantments implements ModInitializer {
         ModLootModifiers.init();
         Crushing.init();
         ResourceConditions.register(HammersEnabledCondition.TYPE);
+        ModTriggers.init();
 
         TAB = ModRegistry.register(BuiltInRegistries.CREATIVE_MODE_TAB, "main", () -> FabricItemGroup.builder()
                 .title(Component.translatable("itemGroup." + MOD_ID))

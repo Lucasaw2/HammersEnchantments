@@ -68,6 +68,9 @@ Max **2 tomes per item**. Protection and single-level enchantments can't be rais
 
 ![Ascension Tomes](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/creative_tab_en.png)
 
+### 🏆 Advancements
+A new **Hammers & Enchantments** tab in the advancements screen (key **L**) with **14 advancements**: from your first hammer to the Netherite Destructor Hammer, breaking **125 blocks in one swing**, mining a whole vein, felling a 64-log tree, being saved by Last Stand, using Ascension Tomes, and collecting **all 44 enchantments**. The hammer advancements disappear when the hammers are turned off.
+
 ### ⚙️ Config & datapacks
 Everything important is configurable (`config/hammersenchantments-server.toml` — named `hammersenchantments-synced.toml` on NeoForge 26.3) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
 
