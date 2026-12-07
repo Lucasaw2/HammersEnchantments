@@ -157,7 +157,6 @@ public final class TestKit {
         return ResourceKey.create(Registries.ENCHANTMENT, HammersEnchantments.id(name));
     }
 
-    /** A NeoForge fake player (it has a dummy network connection, so effects and packets work). */
     /**
      * A real survival player, connected like a client. Some NeoForge versions never give advancements to fake players,
      * so the advancement tests use this one. Always remove it afterwards with {@link #leave}.
@@ -178,6 +177,7 @@ public final class TestKit {
         helper.getLevel().getServer().getPlayerList().remove(player);
     }
 
+    /** A NeoForge fake player (it has a dummy network connection, so effects and packets work). */
     public static ServerPlayer fakePlayer(GameTestHelper helper, double x, double y, double z) {
         FakePlayer player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "test-fake"));
         BlockPos origin = helper.absolutePos(BlockPos.ZERO);
