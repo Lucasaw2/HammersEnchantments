@@ -487,6 +487,28 @@ public final class ClientAutoTest {
         step("inventory fr", 10, () -> selectTab(BuiltInRegistries.CREATIVE_MODE_TAB.getValueOrThrow(CreativeModeTabs.INVENTORY), -1));
         shot("08_livre_description_fr");
 
+        // 7. Advancement tab (key L): a few unlocked, the rest still to do
+        step("advancements grant", 20, () -> {
+            Minecraft.getInstance().gui.setScreen(null);
+            for (String name : List.of("first_hammer", "hammer_core", "destructor_hammer", "new_enchantment", "ascension_tome", "timber")) {
+                command("advancement grant @s only hammersenchantments:" + name);
+            }
+        });
+        step("advancements open", 20, () -> {
+            Minecraft mc = Minecraft.getInstance();
+            var advancements = mc.player.connection.getAdvancements();
+            mc.gui.setScreen(new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(advancements));
+            advancements.setSelectedTab(advancements.get(HammersEnchantments.id("root")), true);
+        });
+        step("check advancements", 5, () -> {
+            var advancements = Minecraft.getInstance().player.connection.getAdvancements();
+            long shown = advancements.tree().nodes().stream()
+                    .filter(node -> node.holder().id().getNamespace().equals(HammersEnchantments.MOD_ID) && node.holder().value().display().isPresent())
+                    .count();
+            check(shown == 15, "Advancement tab shows " + shown + " advancements (expected 15)");
+        });
+        shot("09_progres_fr");
+
         // Done
         step("finish", 40, () -> {
             Minecraft.getInstance().gui.setScreen(null);
