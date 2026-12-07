@@ -1,0 +1,81 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hammersenchantments:hammers_enabled"
+    }
+  ],
+  "parent": "hammersenchantments:hammer_core",
+  "criteria": {
+    "stone_destructor_hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hammersenchantments:stone_destructor_hammer"
+          }
+        ]
+      }
+    },
+    "iron_destructor_hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hammersenchantments:iron_destructor_hammer"
+          }
+        ]
+      }
+    },
+    "gold_destructor_hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hammersenchantments:gold_destructor_hammer"
+          }
+        ]
+      }
+    },
+    "diamond_destructor_hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hammersenchantments:diamond_destructor_hammer"
+          }
+        ]
+      }
+    },
+    "netherite_destructor_hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hammersenchantments:netherite_destructor_hammer"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "hammersenchantments:iron_destructor_hammer"
+    },
+    "title": {
+      "translate": "advancements.hammersenchantments.destructor_hammer.title"
+    },
+    "description": {
+      "translate": "advancements.hammersenchantments.destructor_hammer.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "stone_destructor_hammer",
+      "iron_destructor_hammer",
+      "gold_destructor_hammer",
+      "diamond_destructor_hammer",
+      "netherite_destructor_hammer"
+    ]
+  ]
+}
