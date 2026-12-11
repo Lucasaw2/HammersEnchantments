@@ -3,6 +3,12 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [1.2.0] for Minecraft 26.4 – 2026-12-11
+
+### Changed
+* Ported to Minecraft 26.4 (NeoForge 26.4, still in beta: works from 26.4.0.0-beta). Same features, balance and
+  texts as 1.2.0 for 26.3. The 26.3 version continues on the `mc/26.3` branch.
+
 ## [1.2.0] – 2026-12-07
 
 ### Added

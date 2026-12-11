@@ -91,7 +91,8 @@ public final class ArmorEffects {
 
         // Recovery: extra natural regeneration when well fed. Disabled in hardcore worlds by default.
         int recovery = level(player, EquipmentSlot.HEAD, ModEnchantments.RECOVERY);
-        if (recovery > 0 && player.isHurt() && player.getFoodData().getFoodLevel() >= 18
+        boolean hurt = player.getHealth() > 0.0F && player.getHealth() < player.getMaxHealth();
+        if (recovery > 0 && hurt && player.getFoodData().getFoodLevel() >= 18
                 && level.getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION)
                 && !(ModConfigs.get(ModConfigs.RECOVERY_DISABLED_IN_HARDCORE) && level.getLevelData().isHardcore())) {
             int interval = 200 - 40 * recovery; // 160 / 120 / 80 ticks

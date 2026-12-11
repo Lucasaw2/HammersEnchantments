@@ -35,7 +35,6 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayDeque;
@@ -454,15 +453,16 @@ public final class ClientAutoTest {
                 "Auto Smelt on again: iron ore dropped an iron ingot"));
 
         // 6. Creative tab and tooltips, English then French
-        step("creative tab en", 20, () -> {
+        // (creative mode first: the creative screen only builds itself once the client knows about it)
+        step("creative mode", 20, () -> {
             command("gamemode creative");
             command("item replace entity @s armor.feet with minecraft:air");
             command("clear @s");
             for (String book : BOOKS) {
                 command("give @s minecraft:enchanted_book[stored_enchantments={\"hammersenchantments:" + book + "\":" + BOOK_LEVELS.get(book) + "}]");
             }
-            openScreen();
         });
+        step("creative tab en", 20, ClientAutoTest::openScreen);
         step("select tab en", 10, () -> selectTab(HammersEnchantments.TAB.get(), 29));
         shot("05_creative_tab_tome_tooltip_en");
         step("hover hammer", 10, () -> hoverSlot(17));
@@ -551,17 +551,20 @@ public final class ClientAutoTest {
     }
 
     private static void selectTab(CreativeModeTab tab, int hoverSlot) {
-        if (!(Minecraft.getInstance().gui.screen() instanceof CreativeModeInventoryScreen screen)) {
+        if (!(Minecraft.getInstance().gui.screen() instanceof CreativeModeInventoryScreen)) {
             fail("creative screen is not open");
             return;
         }
+        // 26.4: the screen only switches between the tabs of the page it shows (the mod's tab is on page 2), and it
+        // opens on the page of the last selected tab. So remember the tab, then reopen the screen.
         try {
-            Method select = CreativeModeInventoryScreen.class.getDeclaredMethod("selectTab", CreativeModeTab.class);
-            select.setAccessible(true);
-            select.invoke(screen, tab);
+            Field selected = CreativeModeInventoryScreen.class.getDeclaredField("selectedTab");
+            selected.setAccessible(true);
+            selected.set(null, tab);
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException(e);
         }
+        openScreen();
         if (hoverSlot >= 0) {
             hoverSlot(hoverSlot);
         } else {

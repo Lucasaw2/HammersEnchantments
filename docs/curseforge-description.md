@@ -2,6 +2,14 @@
 
 **Hammers & Enchantments** brings two things to vanilla+ survival (and especially hardcore): hammers where every block counts, and 44 hand-made enchantments.
 
+### 📦 Versions
+| Loader | Minecraft | Also needs |
+|---|---|---|
+| **NeoForge** | 1.21.1, 26.1.2, 26.2, 26.3, 26.4 (beta) | — |
+| **Fabric** | 1.21.1, 26.2, 26.3, 26.4 | **Fabric API**, **Forge Config API Port** |
+
+Same features, balance and translations on every version.
+
 ### ⛏️ Hammers that respect your enchantments
 Mine **3x3, 3x3x3, 5x5, 5x5x3 or 5x5x5** areas with stone, iron, gold, diamond and netherite hammers.
 Unlike most hammer mods, **every block of the area is mined exactly like a block you mine by hand**:
