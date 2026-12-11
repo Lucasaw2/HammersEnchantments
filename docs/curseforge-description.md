@@ -72,12 +72,12 @@ Max **2 tomes per item**. Protection and single-level enchantments can't be rais
 A new **Hammers & Enchantments** tab in the advancements screen (key **L**) with **14 advancements**: from your first hammer to the Netherite Destructor Hammer, breaking **125 blocks in one swing**, mining a whole vein, felling a 64-log tree, being saved by Last Stand, using Ascension Tomes, and collecting **all 44 enchantments**. The hammer advancements disappear when the hammers are turned off.
 
 ### ⚙️ Config & datapacks
-Everything important is configurable (`config/hammersenchantments-synced.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
+Everything important is configurable (`config/hammersenchantments-synced.toml` — named `hammersenchantments-server.toml` on NeoForge before Minecraft 26.3 and on Fabric before 26.4) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
 
 **Modpack friendly**: every enchantment can be **turned off one by one**, as well as the Ascension Tome — a disabled enchantment can no longer be obtained, is hidden from the creative menu, JEI and EMI, and does nothing. Only want the enchantments? Set `hammers = false` in `config/hammersenchantments-startup.toml` to remove the hammers.
 
 ### 🔌 Compatibility
-**JEI** (every version) and **EMI** (Minecraft 1.21.1 — EMI does not exist for 26.x yet) show one entry per Ascension Tome. Book descriptions are compatible with **Enchantment Descriptions**.
+**JEI** (every version, NeoForge and Fabric) and **EMI** (1.21.1, NeoForge and Fabric — EMI does not exist for 26.x yet) show one entry per Ascension Tome. Book descriptions are compatible with **Enchantment Descriptions**.
 
 ### 🌍 Languages
 English, Français, Italiano, Español, Deutsch, Русский, Українська, Português (Brasil), 简体中文.
