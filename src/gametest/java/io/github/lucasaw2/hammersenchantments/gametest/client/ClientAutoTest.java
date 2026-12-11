@@ -448,15 +448,16 @@ public final class ClientAutoTest {
                 "Auto Smelt on again: iron ore dropped an iron ingot"));
 
         // 6. Creative tab and tooltips, English then French
-        step("creative tab en", 20, () -> {
+        // (creative mode first: the creative screen only builds itself once the client knows about it)
+        step("creative mode", 20, () -> {
             command("gamemode creative");
             command("item replace entity @s armor.feet with minecraft:air");
             command("clear @s");
             for (String book : BOOKS) {
                 command("give @s minecraft:enchanted_book[stored_enchantments={\"hammersenchantments:" + book + "\":" + BOOK_LEVELS.get(book) + "}]");
             }
-            openScreen();
         });
+        step("creative tab en", 20, ClientAutoTest::openScreen);
         step("select tab en", 10, () -> selectTab(HammersEnchantments.TAB.get(), 29));
         shot("05_creative_tab_tome_tooltip_en");
         step("hover hammer", 10, () -> hoverSlot(17));

@@ -3,6 +3,18 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [1.2.0] for Fabric (Minecraft 26.4) – 2026-12-11
+
+### Changed
+* Ported to Minecraft 26.4 (Fabric API 0.169.2+26.4 or newer, Forge Config API Port 26.4.0 or newer). Same
+  features, balance and texts as 1.2.0 for Fabric (Minecraft 26.3). The 26.3 version continues on the `fabric/26.3`
+  branch.
+
+### Config
+* The gameplay config file is now `config/hammersenchantments-synced.toml` (it was `hammersenchantments-server.toml`),
+  the same name as on NeoForge: Forge Config API Port 26.4 renamed this config type. Same options. To keep your
+  settings, copy them from the old file into the new one.
+
 ## [1.2.0] for Fabric (Minecraft 26.3) – 2026-12-07
 
 Same changes as 1.2.0 for NeoForge 26.3 (the hammer advancements use Fabric's `fabric:load_conditions`, like the

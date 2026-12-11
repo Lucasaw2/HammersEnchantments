@@ -1,7 +1,7 @@
 package io.github.lucasaw2.hammersenchantments;
 
 import com.mojang.logging.LogUtils;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
 import io.github.lucasaw2.hammersenchantments.advancement.ModTriggers;
 import io.github.lucasaw2.hammersenchantments.ascension.Ascension;
 import io.github.lucasaw2.hammersenchantments.enchantment.Crushing;
@@ -23,7 +23,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import org.slf4j.Logger;
 
 /**
@@ -39,9 +39,8 @@ public class HammersEnchantments implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        // SERVER = gameplay settings decided by the server (config/hammersenchantments-server.toml) and sent to every player.
-        // (The NeoForge 26.3 version uses the SYNCED type, which Forge Config API Port does not have: SERVER behaves the same.)
-        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.SERVER, ModConfigs.COMMON_SPEC);
+        // SYNCED = gameplay settings decided by the server (config/hammersenchantments-synced.toml) and sent to every player.
+        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.SYNCED, ModConfigs.COMMON_SPEC);
         ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.CLIENT, ModConfigs.CLIENT_SPEC);
         // STARTUP = read once when the game starts, before the recipes (used by the "hammers" switch)
         ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.STARTUP, ModConfigs.STARTUP_SPEC);

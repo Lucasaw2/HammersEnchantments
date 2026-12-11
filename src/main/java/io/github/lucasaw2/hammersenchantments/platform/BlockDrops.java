@@ -49,7 +49,7 @@ public final class BlockDrops {
         int[] xp = new int[1];
         CAPTURED_XP.set(xp);
         try {
-            state.spawnAfterBreak(level, pos, tool, true);
+            state.spawnAfterBreak(level, pos, tool, true, breaker);
         } finally {
             CAPTURED_XP.set(previous);
         }

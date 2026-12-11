@@ -26,7 +26,7 @@ public abstract class BlockMixin {
             at = @At("HEAD"), cancellable = true)
     private static void hammersenchantments$dropResources(BlockState state, Level level, BlockPos pos, CallbackInfo ci) {
         if (level instanceof ServerLevel serverLevel) {
-            BlockDrops.drop(serverLevel, pos, state, null, Block.getDrops(state, serverLevel, pos, null), null, ItemStack.EMPTY);
+            BlockDrops.drop(serverLevel, pos, state, null, Block.getDrops(state, serverLevel, pos, null, null, ItemStack.EMPTY), null, ItemStack.EMPTY);
             ci.cancel();
         }
     }
@@ -35,7 +35,7 @@ public abstract class BlockMixin {
             at = @At("HEAD"), cancellable = true)
     private static void hammersenchantments$dropResources(BlockState state, LevelAccessor level, BlockPos pos, @Nullable BlockEntity blockEntity, CallbackInfo ci) {
         if (level instanceof ServerLevel serverLevel) {
-            BlockDrops.drop(serverLevel, pos, state, blockEntity, Block.getDrops(state, serverLevel, pos, blockEntity), null, ItemStack.EMPTY);
+            BlockDrops.drop(serverLevel, pos, state, blockEntity, Block.getDrops(state, serverLevel, pos, blockEntity, null, ItemStack.EMPTY), null, ItemStack.EMPTY);
             ci.cancel();
         }
     }

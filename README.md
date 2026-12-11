@@ -2,7 +2,7 @@
 
 # Hammers & Enchantments
 
-A **vanilla+** Fabric mod for Minecraft **26.3** (this is the Fabric version; a NeoForge version also exists) that combines:
+A **vanilla+** Fabric mod for Minecraft **26.4** (this is the Fabric version; a NeoForge version also exists) that combines:
 
 1. **Hammers** that mine 3x3 up to 5x5x5 – a fork of [Just Hammers](https://github.com/nanite/JustHammers)
    by **ErrorMikey / Nanite**, reworked so every block of the area is mined exactly like a block you mine by hand:
@@ -58,8 +58,8 @@ the collection of all 44 enchantments. The hammer advancements are hidden when `
 
 ## Configuration
 
-- Gameplay (decided by the server, sent to players): `config/hammersenchantments-server.toml`
-  (a world can override it with `<world>/serverconfig/hammersenchantments-server.toml`).
+- Gameplay (decided by the server, sent to players): `config/hammersenchantments-synced.toml`
+  (a world can override it with `<world>/serverconfig/hammersenchantments-synced.toml`).
 - **Turn parts of the mod off** in its `[features]` section: the Ascension Tome, and each of the 44 enchantments one by
   one. A disabled enchantment can no longer be obtained (enchanting table, villagers, loot, mob equipment, tomes), is
   hidden from the creative menu and JEI, and has no effect, even on items that already have it. Nothing is deleted from
