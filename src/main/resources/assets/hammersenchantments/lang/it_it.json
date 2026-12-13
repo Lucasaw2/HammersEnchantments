@@ -121,6 +121,14 @@
   "enchantment.hammersenchantments.sifting.desc": "Scavare terra, sabbia o ghiaia può far trovare selce, argilla, pepite o semi (4% di probabilità per livello).",
   "enchantment.hammersenchantments.endurance": "Tenacia",
   "enchantment.hammersenchantments.endurance.desc": "Scavare ripetutamente lo stesso blocco consuma sempre meno durabilità (fino a -15% per livello).",
+  "enchantment.hammersenchantments.abundance": "Abbondanza",
+  "enchantment.hammersenchantments.abundance.desc": "Tosare una pecora può dare più lana: fino a una lana in più per livello.",
+  "enchantment.hammersenchantments.area_shearing": "Tosatura ad area",
+  "enchantment.hammersenchantments.area_shearing.desc": "Tosa anche le pecore intorno a quella che tosi (2,5 blocchi al livello I, 4,5 al livello II). Ogni pecora in più costa 1 punto di durabilità.",
+  "enchantment.hammersenchantments.rainbow": "Arcobaleno",
+  "enchantment.hammersenchantments.rainbow.desc": "Ogni lana ottenuta tosando prende un colore casuale, qualunque sia il colore della pecora.",
+  "enchantment.hammersenchantments.shepherds_wisdom": "Saggezza del pastore",
+  "enchantment.hammersenchantments.shepherds_wisdom.desc": "Ogni pecora tosata dà un po' di esperienza (da 1 a 2 al livello I, da 2 a 4 al livello II), abbastanza per alimentare Ripristino.",
 
   "enchantment.hammersenchantments.trailblazer": "Apripista",
   "enchantment.hammersenchantments.trailblazer.desc": "Scatti il 3% più veloce per livello.",
@@ -171,5 +179,5 @@
   "advancements.hammersenchantments.timber.title": "Che legnata!",
   "advancements.hammersenchantments.timber.description": "Abbatti un albero di 64 tronchi in una volta con Boscaiolo",
   "advancements.hammersenchantments.all_enchantments.title": "Collezionista",
-  "advancements.hammersenchantments.all_enchantments.description": "Possiedi tutti i 44 incantesimi di Hammers & Enchantments, su oggetti o libri"
+  "advancements.hammersenchantments.all_enchantments.description": "Possiedi tutti i 48 incantesimi di Hammers & Enchantments, su oggetti o libri"
 }
