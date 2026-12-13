@@ -3,6 +3,19 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [1.3.0] – 2026-12-13
+
+### Added
+* 4 enchantments for **shears** (48 enchantments in total), in the enchanting table, from villagers and in loot:
+  * **Abundance** (I-III): shearing a sheep gives 0 to 1 more wool per level;
+  * **Area Shearing** (I-II): also shears the sheep around the target (2.5 / 4.5 blocks), 1 durability per extra
+    sheep;
+  * **Rainbow** (I): every sheared wool gets a random color;
+  * **Shepherd's Wisdom** (I-II): each sheared sheep gives a little XP (1-2 / 2-4), enough to keep Mending going.
+  * Abundance and Rainbow also work with shears in a dispenser. Shears from other mods work too (`#c:tools/shear`).
+  * Each one can be turned off in the config like the others, and they are translated in all 9 languages.
+* The Collector advancement now asks for all 48 enchantments.
+
 ## [1.2.0] for Minecraft 26.4 – 2026-12-11
 
 ### Changed

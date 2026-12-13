@@ -121,6 +121,14 @@
   "enchantment.hammersenchantments.sifting.desc": "Excavar tierra, arena o grava puede revelar pedernal, arcilla, pepitas o semillas (4 % de probabilidad por nivel).",
   "enchantment.hammersenchantments.endurance": "Aguante",
   "enchantment.hammersenchantments.endurance.desc": "Picar el mismo bloque una y otra vez cuesta cada vez menos durabilidad (hasta -15 % por nivel).",
+  "enchantment.hammersenchantments.abundance": "Abundancia",
+  "enchantment.hammersenchantments.abundance.desc": "Esquilar una oveja puede dar más lana: hasta una lana más por nivel.",
+  "enchantment.hammersenchantments.area_shearing": "Esquila en área",
+  "enchantment.hammersenchantments.area_shearing.desc": "También esquila las ovejas alrededor de la que esquilas (2,5 bloques en el nivel I, 4,5 en el nivel II). Cada oveja extra cuesta 1 de durabilidad.",
+  "enchantment.hammersenchantments.rainbow": "Arcoíris",
+  "enchantment.hammersenchantments.rainbow.desc": "Cada lana obtenida al esquilar toma un color aleatorio, sea cual sea el color de la oveja.",
+  "enchantment.hammersenchantments.shepherds_wisdom": "Sabiduría del pastor",
+  "enchantment.hammersenchantments.shepherds_wisdom.desc": "Cada oveja esquilada da un poco de experiencia (de 1 a 2 en el nivel I, de 2 a 4 en el nivel II), suficiente para mantener Reparación.",
 
   "enchantment.hammersenchantments.trailblazer": "Pionero",
   "enchantment.hammersenchantments.trailblazer.desc": "Corres un 3 % más rápido por nivel.",
@@ -171,5 +179,5 @@
   "advancements.hammersenchantments.timber.title": "¡Árbol va!",
   "advancements.hammersenchantments.timber.description": "Tala un árbol de 64 troncos de una vez con Leñador",
   "advancements.hammersenchantments.all_enchantments.title": "Coleccionista",
-  "advancements.hammersenchantments.all_enchantments.description": "Reúne los 44 encantamientos de Hammers & Enchantments, en objetos o libros"
+  "advancements.hammersenchantments.all_enchantments.description": "Reúne los 48 encantamientos de Hammers & Enchantments, en objetos o libros"
 }

@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "hammersenchantments:abundance",
+    "hammersenchantments:area_shearing",
     "hammersenchantments:auto_smelt",
     "hammersenchantments:bountiful_harvest",
     "hammersenchantments:counterguard",
@@ -24,6 +26,7 @@
     "hammersenchantments:momentum",
     "hammersenchantments:precision",
     "hammersenchantments:quickdraw",
+    "hammersenchantments:rainbow",
     "hammersenchantments:reaper",
     "hammersenchantments:recovery",
     "hammersenchantments:replenish",
@@ -32,6 +35,7 @@
     "hammersenchantments:salvage",
     "hammersenchantments:second_wind",
     "hammersenchantments:selective",
+    "hammersenchantments:shepherds_wisdom",
     "hammersenchantments:sifting",
     "hammersenchantments:stagger",
     "hammersenchantments:steadfast",

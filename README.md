@@ -8,7 +8,7 @@ and `fabric/*` branches):
 1. **Hammers** that mine 3x3 up to 5x5x5 – a fork of [Just Hammers](https://github.com/nanite/JustHammers)
    by **ErrorMikey / Nanite**, reworked so every block of the area is mined exactly like a block you mine by hand:
    XP, Fortune, Silk Touch and every enchantment apply to **each** block.
-2. **44 new enchantments**, written from scratch and balanced for hardcore survival
+2. **48 new enchantments**, written from scratch and balanced for hardcore survival
    ([full list](docs/ENCHANTMENTS.md)).
 3. The **Ascension Tome**, a rare loot item that pushes one enchantment one level above its maximum.
 
@@ -54,14 +54,14 @@ Chinese, compatible with *Enchantment Descriptions*.
 
 A **Hammers & Enchantments** tab in the advancements screen (key L) with 14 advancements: hammers and cores, 125 blocks
 in one swing, a whole vein with Vein Miner, a 64-log tree with Lumberjack, Last Stand, Vampirism, Ascension Tomes and
-the collection of all 44 enchantments. The hammer advancements are hidden when `hammers = false`. Full list in
+the collection of all 48 enchantments. The hammer advancements are hidden when `hammers = false`. Full list in
 [docs/ENCHANTMENTS.md](docs/ENCHANTMENTS.md#advancements).
 
 ## Configuration
 
 - Gameplay (decided by the server, sent to players): `config/hammersenchantments-synced.toml`
   (a world can override it with `<world>/serverconfig/hammersenchantments-synced.toml`).
-- **Turn parts of the mod off** in its `[features]` section: the Ascension Tome, and each of the 44 enchantments one by
+- **Turn parts of the mod off** in its `[features]` section: the Ascension Tome, and each of the 48 enchantments one by
   one. A disabled enchantment can no longer be obtained (enchanting table, villagers, loot, mob equipment, tomes), is
   hidden from the creative menu and JEI, and has no effect, even on items that already have it. Nothing is deleted from
   the world: turn it back on and it works again.

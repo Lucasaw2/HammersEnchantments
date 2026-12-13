@@ -20,7 +20,7 @@ Hammers & Enchantments
 `hammers-enchantments` -> https://modrinth.com/mod/hammers-enchantments (free on 2026-12-11)
 
 ## Summary (no formatting, must not repeat the name)
-3x3 to 5x5x5 hammers where every block counts (XP, Fortune, Silk Touch) and 44 vanilla+ enchantments: Vein Miner for modded ores, Auto Smelt with furnace XP, Magnetism, Last Stand and the rare Ascension Tome.
+3x3 to 5x5x5 hammers where every block counts (XP, Fortune, Silk Touch) and 48 vanilla+ enchantments: Vein Miner for modded ores, Auto Smelt with furnace XP, Magnetism, Last Stand and the rare Ascension Tome.
 
 ## Icon
 `src/main/resources/logo.png` (512x512)
@@ -57,7 +57,7 @@ On the older form: Client side = Required, Server side = Required.
 ## Gallery
 | File | Title | Description |
 |---|---|---|
-| `docs/banner.png` (**Featured**) | Hammers & Enchantments | Hammers where every block counts, 44 enchantments and the Ascension Tome |
+| `docs/banner.png` (**Featured**) | Hammers & Enchantments | Hammers where every block counts, 48 enchantments and the Ascension Tome |
 | `docs/gifs/hammer.gif` | Destructor Hammer | Mining a 5x5x5 area: every block gives its drops and its XP |
 | `docs/gifs/vein_miner.gif` | Vein Miner | Sneak and mine one ore: the whole vein comes out |
 | `docs/gifs/lumberjack.gif` | Lumberjack | Sneak and chop one log: the whole tree falls |

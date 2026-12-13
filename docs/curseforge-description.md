@@ -1,6 +1,6 @@
 ![Hammers & Enchantments](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/banner.png)
 
-**Hammers & Enchantments** brings two things to vanilla+ survival (and especially hardcore): hammers where every block counts, and 44 hand-made enchantments.
+**Hammers & Enchantments** brings two things to vanilla+ survival (and especially hardcore): hammers where every block counts, and 48 hand-made enchantments.
 
 ### 📦 Versions
 | Loader | Minecraft | Also needs |
@@ -25,7 +25,7 @@ Hammer-only enchantments: **Crushing** (cobblestone → gravel → sand), **Disp
 
 ![Destructor Hammer mining 5x5x5](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/gifs/hammer.gif)
 
-### ✨ 44 vanilla+ enchantments
+### ✨ 48 vanilla+ enchantments
 Balanced for hardcore, available in the enchanting table, from villagers and in loot (the strongest ones are treasure only).
 
 | Category | Enchantments |
@@ -34,6 +34,7 @@ Balanced for hardcore, available in the enchanting table, from villagers and in 
 | Ranged | Hunter's Mark, Ricochet, Longshot, Frostshot, Salvage, Quickdraw, Steady Aim |
 | Armour | Last Stand, Second Wind, Molten Skin, Frostguard, Cushioning, Steadfast, Vitality, Recovery, Featherstep, Surefooted, Delicate Touch |
 | Tools | Vein Miner, Auto Smelt, Magnetism, Replenish, Excavator, Lumberjack, Bountiful Harvest, Sifting, Endurance |
+| Shears | Abundance, Area Shearing, Rainbow, Shepherd's Wisdom |
 | Movement | Trailblazer, Wall Grip, Nightwalker, Glider |
 | Shield & trident | Counterguard, Undertow |
 | Hammers | Crushing, Disposal, Selective |
@@ -69,7 +70,7 @@ Max **2 tomes per item**. Protection and single-level enchantments can't be rais
 ![Ascension Tomes](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/screenshots/creative_tab_en.png)
 
 ### 🏆 Advancements
-A new **Hammers & Enchantments** tab in the advancements screen (key **L**) with **14 advancements**: from your first hammer to the Netherite Destructor Hammer, breaking **125 blocks in one swing**, mining a whole vein, felling a 64-log tree, being saved by Last Stand, using Ascension Tomes, and collecting **all 44 enchantments**. The hammer advancements disappear when the hammers are turned off.
+A new **Hammers & Enchantments** tab in the advancements screen (key **L**) with **14 advancements**: from your first hammer to the Netherite Destructor Hammer, breaking **125 blocks in one swing**, mining a whole vein, felling a 64-log tree, being saved by Last Stand, using Ascension Tomes, and collecting **all 48 enchantments**. The hammer advancements disappear when the hammers are turned off.
 
 ### ⚙️ Config & datapacks
 Everything important is configurable (`config/hammersenchantments-synced.toml` — named `hammersenchantments-server.toml` on NeoForge before Minecraft 26.3 and on Fabric before 26.4) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
