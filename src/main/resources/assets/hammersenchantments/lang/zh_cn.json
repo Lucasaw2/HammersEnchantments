@@ -121,6 +121,14 @@
   "enchantment.hammersenchantments.sifting.desc": "挖掘泥土、沙子或沙砾时可能找到燧石、黏土、金属粒或种子（每级4%几率）。",
   "enchantment.hammersenchantments.endurance": "耐力",
   "enchantment.hammersenchantments.endurance.desc": "连续挖掘同种方块时消耗的耐久度越来越少（每级最多-15%）。",
+  "enchantment.hammersenchantments.abundance": "丰饶",
+  "enchantment.hammersenchantments.abundance.desc": "剪羊毛时可能获得更多羊毛：每级最多多一块羊毛。",
+  "enchantment.hammersenchantments.area_shearing": "范围剪毛",
+  "enchantment.hammersenchantments.area_shearing.desc": "同时剪下你所剪的羊周围的羊（I级2.5格，II级4.5格）。每多剪一只羊消耗1点耐久度。",
+  "enchantment.hammersenchantments.rainbow": "彩虹",
+  "enchantment.hammersenchantments.rainbow.desc": "剪下的每块羊毛都会变成随机颜色，与羊的颜色无关。",
+  "enchantment.hammersenchantments.shepherds_wisdom": "牧羊人的智慧",
+  "enchantment.hammersenchantments.shepherds_wisdom.desc": "每剪一只羊获得少量经验（I级1-2点，II级2-4点），足以维持经验修补。",
 
   "enchantment.hammersenchantments.trailblazer": "开拓者",
   "enchantment.hammersenchantments.trailblazer.desc": "每级疾跑速度加快3%。",
@@ -171,5 +179,5 @@
   "advancements.hammersenchantments.timber.title": "顺山倒！",
   "advancements.hammersenchantments.timber.description": "用伐木工一次砍倒由64块原木组成的树",
   "advancements.hammersenchantments.all_enchantments.title": "收藏家",
-  "advancements.hammersenchantments.all_enchantments.description": "拥有Hammers & Enchantments的全部44种附魔（附在物品或书上均可）"
+  "advancements.hammersenchantments.all_enchantments.description": "拥有Hammers & Enchantments的全部48种附魔（附在物品或书上均可）"
 }

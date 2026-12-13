@@ -121,6 +121,14 @@
   "enchantment.hammersenchantments.sifting.desc": "Beim Graben von Erde, Sand oder Kies findest du manchmal Feuerstein, Ton, Nuggets oder Samen (4 % Chance pro Stufe).",
   "enchantment.hammersenchantments.endurance": "Ausdauer",
   "enchantment.hammersenchantments.endurance.desc": "Wird derselbe Block immer wieder abgebaut, kostet das immer weniger Haltbarkeit (bis zu -15 % pro Stufe).",
+  "enchantment.hammersenchantments.abundance": "Fülle",
+  "enchantment.hammersenchantments.abundance.desc": "Das Scheren eines Schafs kann mehr Wolle geben: bis zu eine Wolle mehr pro Stufe.",
+  "enchantment.hammersenchantments.area_shearing": "Flächenschur",
+  "enchantment.hammersenchantments.area_shearing.desc": "Schert auch die Schafe um das geschorene Schaf herum (2,5 Blöcke auf Stufe I, 4,5 auf Stufe II). Jedes weitere Schaf kostet 1 Haltbarkeit.",
+  "enchantment.hammersenchantments.rainbow": "Regenbogen",
+  "enchantment.hammersenchantments.rainbow.desc": "Jede geschorene Wolle bekommt eine zufällige Farbe, egal welche Farbe das Schaf hat.",
+  "enchantment.hammersenchantments.shepherds_wisdom": "Weisheit des Hirten",
+  "enchantment.hammersenchantments.shepherds_wisdom.desc": "Jedes geschorene Schaf gibt etwas Erfahrung (1–2 auf Stufe I, 2–4 auf Stufe II), genug, um Reparatur zu versorgen.",
 
   "enchantment.hammersenchantments.trailblazer": "Wegbereiter",
   "enchantment.hammersenchantments.trailblazer.desc": "Du sprintest pro Stufe 3 % schneller.",
@@ -171,5 +179,5 @@
   "advancements.hammersenchantments.timber.title": "Baum fällt!",
   "advancements.hammersenchantments.timber.description": "Fälle mit Holzfäller einen Baum aus 64 Stämmen auf einmal",
   "advancements.hammersenchantments.all_enchantments.title": "Sammler",
-  "advancements.hammersenchantments.all_enchantments.description": "Besitze alle 44 Verzauberungen von Hammers & Enchantments, auf Gegenständen oder Büchern"
+  "advancements.hammersenchantments.all_enchantments.description": "Besitze alle 48 Verzauberungen von Hammers & Enchantments, auf Gegenständen oder Büchern"
 }

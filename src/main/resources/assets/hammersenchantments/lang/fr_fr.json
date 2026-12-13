@@ -121,6 +121,14 @@
   "enchantment.hammersenchantments.sifting.desc": "Creuser de la terre, du sable ou du gravier peut donner du silex, de l'argile, des pépites ou des graines (4 % de chance par niveau).",
   "enchantment.hammersenchantments.endurance": "Endurance",
   "enchantment.hammersenchantments.endurance.desc": "Miner le même bloc encore et encore use de moins en moins l'outil (jusqu'à -15 % par niveau).",
+  "enchantment.hammersenchantments.abundance": "Abondance",
+  "enchantment.hammersenchantments.abundance.desc": "Tondre un mouton peut donner plus de laine : jusqu'à une laine de plus par niveau.",
+  "enchantment.hammersenchantments.area_shearing": "Tonte de zone",
+  "enchantment.hammersenchantments.area_shearing.desc": "Tond aussi les moutons autour de celui que vous tondez (2,5 blocs au niveau I, 4,5 au niveau II). Chaque mouton en plus coûte 1 point de durabilité.",
+  "enchantment.hammersenchantments.rainbow": "Arc-en-ciel",
+  "enchantment.hammersenchantments.rainbow.desc": "Chaque laine obtenue en tondant prend une couleur aléatoire, quelle que soit la couleur du mouton.",
+  "enchantment.hammersenchantments.shepherds_wisdom": "Sagesse du berger",
+  "enchantment.hammersenchantments.shepherds_wisdom.desc": "Chaque mouton tondu rapporte un peu d'expérience (1 à 2 au niveau I, 2 à 4 au niveau II), de quoi entretenir Raccommodage.",
 
   "enchantment.hammersenchantments.trailblazer": "Éclaireur",
   "enchantment.hammersenchantments.trailblazer.desc": "Tu sprintes 3 % plus vite par niveau.",
@@ -171,5 +179,5 @@
   "advancements.hammersenchantments.timber.title": "Timber !",
   "advancements.hammersenchantments.timber.description": "Abattre un arbre de 64 bûches d'un coup avec Bûcheron",
   "advancements.hammersenchantments.all_enchantments.title": "Collectionneur",
-  "advancements.hammersenchantments.all_enchantments.description": "Posséder les 44 enchantements de Hammers & Enchantments, sur des objets ou des livres"
+  "advancements.hammersenchantments.all_enchantments.description": "Posséder les 48 enchantements de Hammers & Enchantments, sur des objets ou des livres"
 }

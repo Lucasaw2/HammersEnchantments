@@ -20,6 +20,7 @@ public final class EnchantmentGameTests {
     static void init() {
         GameTests.add("all_enchantments_load", EnchantmentGameTests::allEnchantmentsLoad);
         ToolEnchantmentTests.init();
+        ShearsEnchantmentTests.init();
         CombatEnchantmentTests.init();
         ArmorEnchantmentTests.init();
         AscensionTests.init();

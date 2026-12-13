@@ -121,6 +121,14 @@
   "enchantment.hammersenchantments.sifting.desc": "Cavar terra, areia ou cascalho pode render sílex, argila, pepitas ou sementes (4% de chance por nível).",
   "enchantment.hammersenchantments.endurance": "Tenacidade",
   "enchantment.hammersenchantments.endurance.desc": "Minerar o mesmo tipo de bloco várias vezes seguidas gasta cada vez menos durabilidade (até -15% por nível).",
+  "enchantment.hammersenchantments.abundance": "Abundância",
+  "enchantment.hammersenchantments.abundance.desc": "Tosquiar uma ovelha pode dar mais lã: até uma lã a mais por nível.",
+  "enchantment.hammersenchantments.area_shearing": "Tosquia em Área",
+  "enchantment.hammersenchantments.area_shearing.desc": "Também tosquia as ovelhas ao redor da que você tosquia (2,5 blocos no nível I, 4,5 no nível II). Cada ovelha extra custa 1 de durabilidade.",
+  "enchantment.hammersenchantments.rainbow": "Arco-íris",
+  "enchantment.hammersenchantments.rainbow.desc": "Cada lã obtida ao tosquiar ganha uma cor aleatória, seja qual for a cor da ovelha.",
+  "enchantment.hammersenchantments.shepherds_wisdom": "Sabedoria do Pastor",
+  "enchantment.hammersenchantments.shepherds_wisdom.desc": "Cada ovelha tosquiada dá um pouco de experiência (1 a 2 no nível I, 2 a 4 no nível II), o suficiente para manter o Remendo.",
 
   "enchantment.hammersenchantments.trailblazer": "Desbravador",
   "enchantment.hammersenchantments.trailblazer.desc": "Corra 3% mais rápido por nível.",
@@ -171,5 +179,5 @@
   "advancements.hammersenchantments.timber.title": "Madeira!",
   "advancements.hammersenchantments.timber.description": "Derrube uma árvore de 64 troncos de uma vez com Lenhador",
   "advancements.hammersenchantments.all_enchantments.title": "Colecionador",
-  "advancements.hammersenchantments.all_enchantments.description": "Tenha todos os 44 encantamentos de Hammers & Enchantments, em itens ou livros"
+  "advancements.hammersenchantments.all_enchantments.description": "Tenha todos os 48 encantamentos de Hammers & Enchantments, em itens ou livros"
 }
