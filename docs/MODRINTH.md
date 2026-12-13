@@ -9,7 +9,7 @@ Field values are in English (Modrinth requires an English description).
 3. Dans **Settings** : icône, **Description** (colle `docs/modrinth-description.md`), **Links**, **License**, **Tags**,
    **Environment**, **Content disclosures**.
 4. Dans **Gallery** : ajoute les images de la liste plus bas (la bannière en "Featured").
-5. Dans **Versions** : **Create version** pour chaque jar du tableau plus bas (seulement la 1.2.0, pas les anciennes).
+5. Dans **Versions** : **Create version** pour chaque jar du tableau plus bas (seulement la dernière version, 1.3.0, pas les anciennes).
 6. Clique sur **Submit for review**. Un modérateur vérifie la page avant qu'elle soit publique (souvent quelques jours).
 7. Optionnel : pour être payé (revenus publicitaires), active la monétisation dans les réglages de ton compte Modrinth.
 
@@ -73,15 +73,15 @@ The jars are in `C:\DEV\HammersEnchantments-jars\` (the CI jars of the GitHub re
 
 | Jar (in that folder) | Version name | Version number | Channel | Loader | Game version |
 |---|---|---|---|---|---|
-| `NeoForge\MC 26.4\hammers-enchantments-neoforge-1.2.0+mc26.4.jar` | Hammers & Enchantments 1.2.0 (26.4) | 1.2.0+mc26.4-neoforge | **Beta** | NeoForge | 26.4 |
-| `NeoForge\MC 26.3\hammers-enchantments-neoforge-1.2.0+mc26.3.jar` | Hammers & Enchantments 1.2.0 (26.3) | 1.2.0+mc26.3-neoforge | Release | NeoForge | 26.3 |
-| `NeoForge\MC 26.2\hammers-enchantments-neoforge-1.2.0+mc26.2.jar` | Hammers & Enchantments 1.2.0 (26.2) | 1.2.0+mc26.2-neoforge | Release | NeoForge | 26.2 |
-| `NeoForge\MC 26.1.2\hammers-enchantments-neoforge-1.2.0+mc26.1.2.jar` | Hammers & Enchantments 1.2.0 (26.1.2) | 1.2.0+mc26.1.2-neoforge | Release | NeoForge | 26.1.2 |
-| `NeoForge\MC 1.21.1\hammers-enchantments-neoforge-1.2.0+mc1.21.1.jar` | Hammers & Enchantments 1.2.0 (1.21.1) | 1.2.0+mc1.21.1-neoforge | Release | NeoForge | 1.21.1 |
-| `Fabric\MC 26.4\hammers-enchantments-fabric-1.2.0+mc26.4.jar` | Hammers & Enchantments 1.2.0 FABRIC (26.4) | 1.2.0+mc26.4-fabric | Release | Fabric | 26.4 |
-| `Fabric\MC 26.3\hammers-enchantments-fabric-1.2.0+mc26.3.jar` | Hammers & Enchantments 1.2.0 FABRIC (26.3) | 1.2.0+mc26.3-fabric | Release | Fabric | 26.3 |
-| `Fabric\MC 26.2\hammers-enchantments-fabric-1.2.0+mc26.2.jar` | Hammers & Enchantments 1.2.0 FABRIC (26.2) | 1.2.0+mc26.2-fabric | Release | Fabric | 26.2 |
-| `Fabric\MC 1.21.1\hammers-enchantments-fabric-1.2.0+mc1.21.1.jar` | Hammers & Enchantments 1.2.0 FABRIC (1.21.1) | 1.2.0+mc1.21.1-fabric | Release | Fabric | 1.21.1 |
+| `NeoForge\MC 26.4\hammers-enchantments-neoforge-1.3.0+mc26.4.jar` | Hammers & Enchantments 1.3.0 (26.4) | 1.3.0+mc26.4-neoforge | **Beta** | NeoForge | 26.4 |
+| `NeoForge\MC 26.3\hammers-enchantments-neoforge-1.3.0+mc26.3.jar` | Hammers & Enchantments 1.3.0 (26.3) | 1.3.0+mc26.3-neoforge | Release | NeoForge | 26.3 |
+| `NeoForge\MC 26.2\hammers-enchantments-neoforge-1.3.0+mc26.2.jar` | Hammers & Enchantments 1.3.0 (26.2) | 1.3.0+mc26.2-neoforge | Release | NeoForge | 26.2 |
+| `NeoForge\MC 26.1.2\hammers-enchantments-neoforge-1.3.0+mc26.1.2.jar` | Hammers & Enchantments 1.3.0 (26.1.2) | 1.3.0+mc26.1.2-neoforge | Release | NeoForge | 26.1.2 |
+| `NeoForge\MC 1.21.1\hammers-enchantments-neoforge-1.3.0+mc1.21.1.jar` | Hammers & Enchantments 1.3.0 (1.21.1) | 1.3.0+mc1.21.1-neoforge | Release | NeoForge | 1.21.1 |
+| `Fabric\MC 26.4\hammers-enchantments-fabric-1.3.0+mc26.4.jar` | Hammers & Enchantments 1.3.0 FABRIC (26.4) | 1.3.0+mc26.4-fabric | Release | Fabric | 26.4 |
+| `Fabric\MC 26.3\hammers-enchantments-fabric-1.3.0+mc26.3.jar` | Hammers & Enchantments 1.3.0 FABRIC (26.3) | 1.3.0+mc26.3-fabric | Release | Fabric | 26.3 |
+| `Fabric\MC 26.2\hammers-enchantments-fabric-1.3.0+mc26.2.jar` | Hammers & Enchantments 1.3.0 FABRIC (26.2) | 1.3.0+mc26.2-fabric | Release | Fabric | 26.2 |
+| `Fabric\MC 1.21.1\hammers-enchantments-fabric-1.3.0+mc1.21.1.jar` | Hammers & Enchantments 1.3.0 FABRIC (1.21.1) | 1.3.0+mc1.21.1-fabric | Release | Fabric | 1.21.1 |
 
 NeoForge 26.4 is **Beta** only because NeoForge 26.4 itself is still in beta: switch to Release once it is stable.
 
@@ -94,7 +94,7 @@ NeoForge 26.4 is **Beta** only because NeoForge 26.4 itself is still in beta: sw
 
 ### Changelog (same text for every version)
 ```
-First release on Modrinth. Version 1.2.0 adds 14 advancements in a new "Hammers & Enchantments" tab (key L), from your first hammer to collecting all 44 enchantments.
+Version 1.3.0 adds 4 enchantments for shears (48 enchantments in total): Abundance (more wool), Area Shearing (shears the sheep around), Rainbow (random wool colors) and Shepherd's Wisdom (a little XP per sheep).
 Full changelog: https://github.com/Lucasaw2/HammersEnchantments/blob/main/CHANGELOG.md
 ```
 For later versions, copy that version's section of `CHANGELOG.md`.
