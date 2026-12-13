@@ -121,6 +121,14 @@
   "enchantment.hammersenchantments.sifting.desc": "Під час копання ґрунту, піску чи гравію можна знайти кремінь, глину, самородки або насіння (шанс 4% за рівень).",
   "enchantment.hammersenchantments.endurance": "Витривалість",
   "enchantment.hammersenchantments.endurance.desc": "Добування однакових блоків раз у раз витрачає дедалі менше міцності (до -15% за рівень).",
+  "enchantment.hammersenchantments.abundance": "Достаток",
+  "enchantment.hammersenchantments.abundance.desc": "Стриження вівці може дати більше вовни: до однієї вовни більше за рівень.",
+  "enchantment.hammersenchantments.area_shearing": "Масове стриження",
+  "enchantment.hammersenchantments.area_shearing.desc": "Також стриже овець навколо тієї, яку ви стрижете (2,5 блока на рівні I, 4,5 на рівні II). Кожна додаткова вівця коштує 1 од. міцності.",
+  "enchantment.hammersenchantments.rainbow": "Веселка",
+  "enchantment.hammersenchantments.rainbow.desc": "Кожна вовна, отримана стриженням, набуває випадкового кольору, незалежно від кольору вівці.",
+  "enchantment.hammersenchantments.shepherds_wisdom": "Мудрість пастуха",
+  "enchantment.hammersenchantments.shepherds_wisdom.desc": "Кожна підстрижена вівця дає трохи досвіду (1–2 на рівні I, 2–4 на рівні II) — цього вистачає для чар «Лагодження».",
 
   "enchantment.hammersenchantments.trailblazer": "Першопроходець",
   "enchantment.hammersenchantments.trailblazer.desc": "Ви бігаєте на 3% швидше за рівень.",
@@ -171,5 +179,5 @@
   "advancements.hammersenchantments.timber.title": "Стережись!",
   "advancements.hammersenchantments.timber.description": "Зрубайте дерево з 64 колод за один раз чарами «Лісоруб»",
   "advancements.hammersenchantments.all_enchantments.title": "Колекціонер",
-  "advancements.hammersenchantments.all_enchantments.description": "Зберіть усі 44 зачарування Hammers & Enchantments на предметах або книгах"
+  "advancements.hammersenchantments.all_enchantments.description": "Зберіть усі 48 зачарування Hammers & Enchantments на предметах або книгах"
 }

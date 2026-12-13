@@ -4,6 +4,7 @@ import io.github.lucasaw2.hammersenchantments.ascension.AscensionEvents;
 import io.github.lucasaw2.hammersenchantments.enchantment.ArmorEffects;
 import io.github.lucasaw2.hammersenchantments.enchantment.CombatEffects;
 import io.github.lucasaw2.hammersenchantments.enchantment.FeatureToggles;
+import io.github.lucasaw2.hammersenchantments.enchantment.ShearsEffects;
 import io.github.lucasaw2.hammersenchantments.enchantment.ToolEffects;
 import io.github.lucasaw2.hammersenchantments.enchantment.XpBonusEffects;
 import io.github.lucasaw2.hammersenchantments.mining.MiningEvents;
@@ -20,6 +21,7 @@ import io.github.lucasaw2.hammersenchantments.platform.event.LivingExperienceDro
 import io.github.lucasaw2.hammersenchantments.platform.event.LivingFallEvent;
 import io.github.lucasaw2.hammersenchantments.platform.event.LivingIncomingDamageEvent;
 import io.github.lucasaw2.hammersenchantments.platform.event.LivingShieldBlockEvent;
+import io.github.lucasaw2.hammersenchantments.platform.event.PlayerInteractEvent;
 import io.github.lucasaw2.hammersenchantments.platform.event.PlayerTickEvent;
 import io.github.lucasaw2.hammersenchantments.platform.event.VanillaGameEvent;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -28,6 +30,7 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -108,6 +111,11 @@ public final class ModEvents {
     }
 
     // ------------------------------------------------------------------ Players and items
+
+    /** NeoForge PlayerInteractEvent.EntityInteract: a player right-clicks an entity. */
+    public static void entityInteract(Player player, Entity target, InteractionHand hand) {
+        ShearsEffects.onEntityInteract(new PlayerInteractEvent.EntityInteract(player, target, hand));
+    }
 
     public static void attack(Player player, Entity target) {
         CombatEffects.onAttack(new AttackEntityEvent(player, target));

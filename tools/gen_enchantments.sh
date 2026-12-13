@@ -98,6 +98,13 @@ ench bountiful_harvest 3 2 4 10 10 40 10 "#minecraft:hoes" "$MAIN" "$(ex bountif
 ench sifting           3 2 4 10 10 40 10 "#minecraft:shovels" "$MAIN" "$(ex sifting)" "$NONE"
 ench endurance         3 2 2  5  8 55  8 "#minecraft:enchantable/mining" "$MAIN" "" "$NONE"
 
+# ---------------------------------------------------------------- Shears (Java effects)
+SHEARS='#hammersenchantments:enchantable/shears'
+ench abundance        3 2 4 10 10 40 10 "$SHEARS" "$MAIN" "" "$NONE"
+ench area_shearing    2 2 4 10 20 60 20 "$SHEARS" "$MAIN" "" "$NONE"
+ench rainbow          1 2 2 10  0 40  0 "$SHEARS" "$MAIN" "" "$NONE"
+ench shepherds_wisdom 2 2 4 10 20 60 20 "$SHEARS" "$MAIN" "" "$NONE"
+
 # ---------------------------------------------------------------- Movement
 ench trailblazer  3 2 2 10 10 25 10 "#minecraft:enchantable/foot_armor" '["feet"]' "" \
   "{\"minecraft:location_changed\": [{\"effect\": {\"type\": \"minecraft:attribute\", \"id\": \"hammersenchantments:enchantment.trailblazer\", \"attribute\": \"minecraft:generic.movement_speed\", \"amount\": $(lin 0.03 0.03), \"operation\": \"add_multiplied_base\"}, \"requirements\": {\"condition\": \"minecraft:all_of\", \"terms\": [{\"condition\": \"minecraft:entity_properties\", \"entity\": \"this\", \"predicate\": {\"flags\": {\"is_sprinting\": true, \"is_flying\": false, \"is_swimming\": false}}}, {\"condition\": \"minecraft:inverted\", \"term\": {\"condition\": \"minecraft:entity_properties\", \"entity\": \"this\", \"predicate\": {\"vehicle\": {}}}}]}}]}"
@@ -168,6 +175,16 @@ tag hammersenchantments/tags/enchantment/exclusive_set/crushing minecraft:silk_t
 tag hammersenchantments/tags/item/enchantable/ranged "#minecraft:enchantable/bow" "#minecraft:enchantable/crossbow"
 tag hammersenchantments/tags/item/enchantable/elytra minecraft:elytra
 tag hammersenchantments/tags/item/enchantable/shield minecraft:shield
+# Shears: vanilla shears + modded ones through the common tag (optional, so it never fails to load)
+cat > "$RES/hammersenchantments/tags/item/enchantable/shears.json" <<'EOF'
+{
+  "replace": false,
+  "values": [
+    "minecraft:shears",
+    {"id": "#c:tools/shear", "required": false}
+  ]
+}
+EOF
 
 # Damage types
 tag hammersenchantments/tags/damage_type/elytra_impact minecraft:fly_into_wall
