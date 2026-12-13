@@ -1,6 +1,70 @@
 {
   "parent": "hammersenchantments:new_enchantment",
   "criteria": {
+    "abundance": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:abundance"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "abundance_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:abundance"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "area_shearing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:area_shearing"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "area_shearing_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:area_shearing"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
     "auto_smelt": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -801,6 +865,38 @@
         ]
       }
     },
+    "rainbow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:rainbow"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "rainbow_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:rainbow"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
     "reaper": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1050,6 +1146,38 @@
               "minecraft:stored_enchantments": [
                 {
                   "enchantments": "hammersenchantments:selective"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "shepherds_wisdom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "hammersenchantments:shepherds_wisdom"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "shepherds_wisdom_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "hammersenchantments:shepherds_wisdom"
                 }
               ]
             }
@@ -1424,6 +1552,14 @@
   },
   "requirements": [
     [
+      "abundance",
+      "abundance_book"
+    ],
+    [
+      "area_shearing",
+      "area_shearing_book"
+    ],
+    [
       "auto_smelt",
       "auto_smelt_book"
     ],
@@ -1524,6 +1660,10 @@
       "quickdraw_book"
     ],
     [
+      "rainbow",
+      "rainbow_book"
+    ],
+    [
       "reaper",
       "reaper_book"
     ],
@@ -1554,6 +1694,10 @@
     [
       "selective",
       "selective_book"
+    ],
+    [
+      "shepherds_wisdom",
+      "shepherds_wisdom_book"
     ],
     [
       "sifting",

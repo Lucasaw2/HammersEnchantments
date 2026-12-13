@@ -60,6 +60,11 @@ public final class ModEnchantments {
     public static final ResourceKey<Enchantment> BOUNTIFUL_HARVEST = key("bountiful_harvest");
     public static final ResourceKey<Enchantment> SIFTING = key("sifting");
     public static final ResourceKey<Enchantment> ENDURANCE = key("endurance");
+    // Shears
+    public static final ResourceKey<Enchantment> ABUNDANCE = key("abundance");
+    public static final ResourceKey<Enchantment> AREA_SHEARING = key("area_shearing");
+    public static final ResourceKey<Enchantment> RAINBOW = key("rainbow");
+    public static final ResourceKey<Enchantment> SHEPHERDS_WISDOM = key("shepherds_wisdom");
     // Movement
     public static final ResourceKey<Enchantment> TRAILBLAZER = key("trailblazer");
     public static final ResourceKey<Enchantment> WALL_GRIP = key("wall_grip");

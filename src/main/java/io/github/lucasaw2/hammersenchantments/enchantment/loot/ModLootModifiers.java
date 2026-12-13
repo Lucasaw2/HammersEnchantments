@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import io.github.lucasaw2.hammersenchantments.enchantment.EnchantUtil;
 import io.github.lucasaw2.hammersenchantments.enchantment.ModEnchantments;
+import io.github.lucasaw2.hammersenchantments.enchantment.ShearsEffects;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -30,6 +31,8 @@ import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 /**
@@ -43,6 +46,7 @@ public final class ModLootModifiers {
 
     public static final Supplier<MapCodec<BountifulHarvest>> BOUNTIFUL_HARVEST = SERIALIZERS.register("bountiful_harvest", () -> BountifulHarvest.CODEC);
     public static final Supplier<MapCodec<Sifting>> SIFTING = SERIALIZERS.register("sifting", () -> Sifting.CODEC);
+    public static final Supplier<MapCodec<Shearing>> SHEARING = SERIALIZERS.register("shearing", () -> Shearing.CODEC);
     public static final Supplier<MapCodec<AddEnchantedBook>> ADD_ENCHANTED_BOOK = SERIALIZERS.register("add_enchanted_book", () -> AddEnchantedBook.CODEC);
     public static final Supplier<MapCodec<AddAscensionTome>> ADD_ASCENSION_TOME = SERIALIZERS.register("add_ascension_tome", () -> AddAscensionTome.CODEC);
 
@@ -77,6 +81,30 @@ public final class ModLootModifiers {
             ItemStack product = loot.stream().filter(stack -> !stack.is(seed)).findFirst().orElse(loot.getFirst());
             loot.add(product.copyWithCount(1));
             return loot;
+        }
+
+        @Override
+        public MapCodec<? extends IGlobalLootModifier> codec() {
+            return CODEC;
+        }
+    }
+
+    /** Abundance and Rainbow on the wool of a sheared sheep (loot table minecraft:shearing/sheep). */
+    public static final class Shearing extends LootModifier {
+        public static final MapCodec<Shearing> CODEC = RecordCodecBuilder.mapCodec(instance -> codecStart(instance).apply(instance, Shearing::new));
+
+        public Shearing(LootItemCondition[] conditions, int priority) {
+            super(conditions, priority);
+        }
+
+        @Override
+        protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
+            ItemInstance tool = context.getOptionalParameter(LootContextParams.TOOL);
+            if (tool == null) {
+                return loot;
+            }
+            List<ItemStack> result = ShearsEffects.modifyWool(loot, tool, context.getRandom());
+            return result == loot ? loot : new ObjectArrayList<>(result);
         }
 
         @Override
