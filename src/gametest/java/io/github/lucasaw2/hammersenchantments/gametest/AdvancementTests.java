@@ -73,7 +73,7 @@ public final class AdvancementTests {
         }
         check(helper, missing.isEmpty(), "Advancements not loaded as expected: " + missing);
         AdvancementHolder collector = advancement(helper, "all_enchantments");
-        check(helper, collector.value().requirements().size() == 44, "Collector should count 44 enchantments, counts "
+        check(helper, collector.value().requirements().size() == 48, "Collector should count 48 enchantments, counts "
                 + collector.value().requirements().size());
         helper.succeed();
     }
@@ -111,7 +111,7 @@ public final class AdvancementTests {
         helper.succeed();
     }
 
-    /** Item advancements: hammers, cores, any mod enchantment, treasure enchantments and the 44-enchantment collection. */
+    /** Item advancements: hammers, cores, any mod enchantment, treasure enchantments and the 48-enchantment collection. */
     static void inventory(GameTestHelper helper) {
         // A connected player: hammers and cores also unlock recipes, which are sent to the player
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
@@ -142,7 +142,7 @@ public final class AdvancementTests {
             enchant(helper, stack, all.get(i), 1);
             give(player, stack);
         }
-        check(helper, done(helper, player, "all_enchantments"), "All 44 enchantments should unlock Collector");
+        check(helper, done(helper, player, "all_enchantments"), "All 48 enchantments should unlock Collector");
 
         if (ModConfigs.hammersEnabled()) {
             check(helper, !done(helper, player, "first_hammer"), "First Strike unlocked without a hammer");

@@ -6,7 +6,7 @@ Everything to paste when creating the project on https://authors.curseforge.com 
 Hammers & Enchantments
 
 ## Summary (max 250 characters)
-3x3 to 5x5x5 hammers where every block counts (XP, Fortune, Silk Touch...) + 44 hand-made vanilla+ enchantments: Vein Miner that finds modded ores, Auto Smelt with furnace XP, Magnetism, Last Stand... and the rare Ascension Tome.
+3x3 to 5x5x5 hammers where every block counts (XP, Fortune, Silk Touch...) + 48 hand-made vanilla+ enchantments: Vein Miner that finds modded ores, Auto Smelt with furnace XP, Magnetism, Last Stand... and the rare Ascension Tome.
 
 ## Categories
 Main: **Armor, Tools, and Weapons** — also: **Magic**, **Miscellaneous** (enchantments), **Utility & QoL**
@@ -64,7 +64,7 @@ Unlike most hammer mods, **every block of the area is mined exactly like a block
 
 Hammer-only enchantments: **Crushing** (cobblestone → gravel → sand), **Disposal** (no more cobblestone spam), **Selective** (only the block you aim at).
 
-### ✨ 44 vanilla+ enchantments
+### ✨ 48 vanilla+ enchantments
 Balanced for hardcore, available in the enchanting table, from villagers and in loot (the strongest ones are treasure only).
 
 | Category | Enchantments |
@@ -73,6 +73,7 @@ Balanced for hardcore, available in the enchanting table, from villagers and in 
 | Ranged | Hunter's Mark, Ricochet, Longshot, Frostshot, Salvage, Quickdraw, Steady Aim |
 | Armour | Last Stand, Second Wind, Molten Skin, Frostguard, Cushioning, Steadfast, Vitality, Recovery, Featherstep, Surefooted, Delicate Touch |
 | Tools | Vein Miner, Auto Smelt, Magnetism, Replenish, Excavator, Lumberjack, Bountiful Harvest, Sifting, Endurance |
+| Shears | Abundance, Area Shearing, Rainbow, Shepherd's Wisdom |
 | Movement | Trailblazer, Wall Grip, Nightwalker, Glider |
 | Shield & trident | Counterguard, Undertow |
 | Hammers | Crushing, Disposal, Selective |
@@ -94,7 +95,7 @@ In an anvil it raises **one** enchantment of your item by one level, **even abov
 Max **2 tomes per item**. Protection and single-level enchantments can't be raised. Modded structures can be added in the config.
 
 ### 🏆 Advancements
-A new **Hammers & Enchantments** tab in the advancements screen (key **L**) with **14 advancements**: from your first hammer to the Netherite Destructor Hammer, breaking **125 blocks in one swing**, mining a whole vein, felling a 64-log tree, being saved by Last Stand, using Ascension Tomes, and collecting **all 44 enchantments**. The hammer advancements disappear when the hammers are turned off.
+A new **Hammers & Enchantments** tab in the advancements screen (key **L**) with **14 advancements**: from your first hammer to the Netherite Destructor Hammer, breaking **125 blocks in one swing**, mining a whole vein, felling a 64-log tree, being saved by Last Stand, using Ascension Tomes, and collecting **all 48 enchantments**. The hammer advancements disappear when the hammers are turned off.
 
 ### ⚙️ Config & datapacks
 Everything important is configurable (`config/hammersenchantments-synced.toml`) and most balance is in datapack-editable JSON (enchantments, crushing table, tags).
@@ -115,7 +116,7 @@ English, Français, Italiano, Español, Deutsch, Русский, Українс�
 
 ## Description en français (si tu veux la mettre en dessous)
 
-**Hammers & Enchantments** ajoute des marteaux qui minent de 3x3 à 5x5x5 où **chaque bloc compte** (XP, Fortune, Toucher de soie et tous les enchantements s'appliquent à chaque bloc), **44 enchantements vanilla+** équilibrés pour le hardcore (Filon qui détecte les minerais moddés, Fonte automatique avec l'XP du four, Magnétisme, Dernier rempart...) et le **Tome d'ascension**, un objet rare qui monte un enchantement au-dessus de son maximum (2 par objet maximum). Un onglet de **14 progrès** (touche L) accompagne le tout. Traduit en français, anglais, italien, espagnol et allemand.
+**Hammers & Enchantments** ajoute des marteaux qui minent de 3x3 à 5x5x5 où **chaque bloc compte** (XP, Fortune, Toucher de soie et tous les enchantements s'appliquent à chaque bloc), **48 enchantements vanilla+** équilibrés pour le hardcore (Filon qui détecte les minerais moddés, Fonte automatique avec l'XP du four, Magnétisme, Dernier rempart...) et le **Tome d'ascension**, un objet rare qui monte un enchantement au-dessus de son maximum (2 par objet maximum). Un onglet de **14 progrès** (touche L) accompagne le tout. Traduit en français, anglais, italien, espagnol et allemand.
 
 ## Future versions (ideas)
 - Port to the next Minecraft versions (26.4+) as they come out; versions for older 1.21.x are possible but need backports of the data-driven enchantment format (1.21+ only).
