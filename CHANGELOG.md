@@ -16,6 +16,10 @@ upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the
   * Each one can be turned off in the config like the others, and they are translated in all 9 languages.
 * The Collector advancement now asks for all 48 enchantments.
 
+### Fixed
+* The mod now only loads on Minecraft 1.21.1. Before, Fabric also accepted it on 1.21.2 to 1.21.11, where it
+  cannot work (the game crashed instead of showing a clear message).
+
 ## [1.2.0] for Fabric (Minecraft 1.21.1) – 2026-12-07
 
 Same changes as 1.2.0 for NeoForge 1.21.1 (the hammer advancements use Fabric's `fabric:load_conditions`, like
