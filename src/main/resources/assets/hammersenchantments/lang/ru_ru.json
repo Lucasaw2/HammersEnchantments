@@ -121,6 +121,14 @@
   "enchantment.hammersenchantments.sifting.desc": "При раскопке земли, песка или гравия можно найти кремень, глину, кусочки металлов или семена (шанс 4% за уровень).",
   "enchantment.hammersenchantments.endurance": "Выносливость",
   "enchantment.hammersenchantments.endurance.desc": "Добыча одинаковых блоков раз за разом тратит всё меньше прочности (до -15% за уровень).",
+  "enchantment.hammersenchantments.abundance": "Изобилие",
+  "enchantment.hammersenchantments.abundance.desc": "Стрижка овцы может дать больше шерсти: до одной шерсти больше за уровень.",
+  "enchantment.hammersenchantments.area_shearing": "Массовая стрижка",
+  "enchantment.hammersenchantments.area_shearing.desc": "Также стрижёт овец вокруг той, которую вы стрижёте (2,5 блока на уровне I, 4,5 на уровне II). Каждая дополнительная овца стоит 1 ед. прочности.",
+  "enchantment.hammersenchantments.rainbow": "Радуга",
+  "enchantment.hammersenchantments.rainbow.desc": "Каждая состриженная шерсть получает случайный цвет, независимо от цвета овцы.",
+  "enchantment.hammersenchantments.shepherds_wisdom": "Мудрость пастуха",
+  "enchantment.hammersenchantments.shepherds_wisdom.desc": "Каждая остриженная овца даёт немного опыта (1–2 на уровне I, 2–4 на уровне II) — этого хватает для чар «Починка».",
 
   "enchantment.hammersenchantments.trailblazer": "Первопроходец",
   "enchantment.hammersenchantments.trailblazer.desc": "Бег на 3% быстрее за уровень.",
@@ -171,5 +179,5 @@
   "advancements.hammersenchantments.timber.title": "Поберегись!",
   "advancements.hammersenchantments.timber.description": "Срубите дерево из 64 брёвен за один раз чарами «Лесоруб»",
   "advancements.hammersenchantments.all_enchantments.title": "Коллекционер",
-  "advancements.hammersenchantments.all_enchantments.description": "Соберите все 44 зачарования из Hammers & Enchantments на предметах или книгах"
+  "advancements.hammersenchantments.all_enchantments.description": "Соберите все 48 зачарования из Hammers & Enchantments на предметах или книгах"
 }

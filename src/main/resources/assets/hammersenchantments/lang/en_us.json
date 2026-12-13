@@ -121,6 +121,14 @@
   "enchantment.hammersenchantments.sifting.desc": "Digging dirt, sand or gravel may find flint, clay, nuggets or seeds (4% chance per level).",
   "enchantment.hammersenchantments.endurance": "Endurance",
   "enchantment.hammersenchantments.endurance.desc": "Mining the same block over and over costs less and less durability (up to -15% per level).",
+  "enchantment.hammersenchantments.abundance": "Abundance",
+  "enchantment.hammersenchantments.abundance.desc": "Shearing a sheep may give more wool: up to one more wool per level.",
+  "enchantment.hammersenchantments.area_shearing": "Area Shearing",
+  "enchantment.hammersenchantments.area_shearing.desc": "Also shears the sheep around the one you shear (2.5 blocks at level I, 4.5 at level II). Each extra sheep costs 1 durability.",
+  "enchantment.hammersenchantments.rainbow": "Rainbow",
+  "enchantment.hammersenchantments.rainbow.desc": "Every wool you shear gets a random color, whatever the color of the sheep.",
+  "enchantment.hammersenchantments.shepherds_wisdom": "Shepherd's Wisdom",
+  "enchantment.hammersenchantments.shepherds_wisdom.desc": "Each sheared sheep gives a little XP (1-2 at level I, 2-4 at level II), enough to keep Mending going.",
 
   "enchantment.hammersenchantments.trailblazer": "Trailblazer",
   "enchantment.hammersenchantments.trailblazer.desc": "Sprint 3% faster per level.",
@@ -171,5 +179,5 @@
   "advancements.hammersenchantments.timber.title": "Timber!",
   "advancements.hammersenchantments.timber.description": "Fell a tree of 64 logs at once with Lumberjack",
   "advancements.hammersenchantments.all_enchantments.title": "Collector",
-  "advancements.hammersenchantments.all_enchantments.description": "Own all 44 enchantments of Hammers & Enchantments, on items or books"
+  "advancements.hammersenchantments.all_enchantments.description": "Own all 48 enchantments of Hammers & Enchantments, on items or books"
 }

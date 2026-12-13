@@ -1,0 +1,4 @@
+{
+  "type": "hammersenchantments:shearing",
+  "loot_table": "minecraft:shearing/sheep"
+}
