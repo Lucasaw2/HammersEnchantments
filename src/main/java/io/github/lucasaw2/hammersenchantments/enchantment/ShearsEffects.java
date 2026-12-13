@@ -1,23 +1,20 @@
 package io.github.lucasaw2.hammersenchantments.enchantment;
 
-import io.github.lucasaw2.hammersenchantments.HammersEnchantments;
 import io.github.lucasaw2.hammersenchantments.platform.event.PlayerInteractEvent;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 import java.util.ArrayList;
@@ -32,8 +29,6 @@ import static io.github.lucasaw2.hammersenchantments.enchantment.EnchantUtil.lev
  * sheep is still sheared by Minecraft itself.
  */
 public final class ShearsEffects {
-    /** Vanilla and modded shears (#c:tools/shear). */
-    public static final TagKey<Item> SHEARS = TagKey.create(Registries.ITEM, HammersEnchantments.id("enchantable/shears"));
     private static final DyeColor[] COLORS = DyeColor.values();
 
     private ShearsEffects() {
@@ -79,7 +74,7 @@ public final class ShearsEffects {
             return;
         }
         ItemStack tool = event.getItemStack();
-        if (!tool.is(SHEARS)) {
+        if (!tool.is(Items.SHEARS)) { // like vanilla: only these shears shear a sheep held by a player
             return;
         }
         int wisdom = level(tool, ModEnchantments.SHEPHERDS_WISDOM);
