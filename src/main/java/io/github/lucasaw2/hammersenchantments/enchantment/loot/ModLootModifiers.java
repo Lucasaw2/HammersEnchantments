@@ -14,6 +14,7 @@ import io.github.lucasaw2.hammersenchantments.ModConfigs;
 import io.github.lucasaw2.hammersenchantments.ascension.Ascension;
 import io.github.lucasaw2.hammersenchantments.enchantment.EnchantUtil;
 import io.github.lucasaw2.hammersenchantments.enchantment.ModEnchantments;
+import io.github.lucasaw2.hammersenchantments.enchantment.ShearsEffects;
 import io.github.lucasaw2.hammersenchantments.mixin.LootContextAccessor;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
@@ -69,6 +70,7 @@ public final class ModLootModifiers {
     private static final Map<Identifier, MapCodec<? extends Modifier>> TYPES = new LinkedHashMap<>();
     public static final MapCodec<BountifulHarvest> BOUNTIFUL_HARVEST = type("bountiful_harvest", BountifulHarvest.CODEC);
     public static final MapCodec<Sifting> SIFTING = type("sifting", Sifting.CODEC);
+    public static final MapCodec<Shearing> SHEARING = type("shearing", Shearing.CODEC);
     public static final MapCodec<AddEnchantedBook> ADD_ENCHANTED_BOOK = type("add_enchanted_book", AddEnchantedBook.CODEC);
     public static final MapCodec<AddAscensionTome> ADD_ASCENSION_TOME = type("add_ascension_tome", AddAscensionTome.CODEC);
 
@@ -220,6 +222,30 @@ public final class ModLootModifiers {
             ItemStack product = loot.stream().filter(stack -> !stack.is(seed)).findFirst().orElse(loot.getFirst());
             loot.add(product.copyWithCount(1));
             return loot;
+        }
+
+        @Override
+        protected MapCodec<? extends Modifier> codec() {
+            return CODEC;
+        }
+    }
+
+    /** Abundance and Rainbow on the wool of a sheared sheep (loot table minecraft:shearing/sheep). */
+    public static final class Shearing extends Modifier {
+        public static final MapCodec<Shearing> CODEC = RecordCodecBuilder.mapCodec(instance -> codecStart(instance).apply(instance, Shearing::new));
+
+        public Shearing(Optional<Holder<LootItemCondition>> condition, Optional<Identifier> lootTable, int priority) {
+            super(condition, lootTable, priority);
+        }
+
+        @Override
+        protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context, Identifier tableId) {
+            ItemInstance tool = context.getOptionalParameter(LootContextParams.TOOL);
+            if (tool == null) {
+                return loot;
+            }
+            List<ItemStack> result = ShearsEffects.modifyWool(loot, tool, context.getRandom());
+            return result == loot ? loot : new ObjectArrayList<>(result);
         }
 
         @Override
