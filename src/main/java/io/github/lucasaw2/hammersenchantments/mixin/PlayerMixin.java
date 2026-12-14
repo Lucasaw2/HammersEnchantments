@@ -40,8 +40,12 @@ public abstract class PlayerMixin {
         ModEvents.attack((Player) (Object) this, target);
     }
 
-    /** Players do not call LivingEntity.actuallyHurt: same capture as in LivingEntityMixin (after absorption hearts). */
-    @ModifyExpressionValue(method = "actuallyHurt", at = @At(value = "INVOKE", target = "getDamageAfterMagicAbsorb(Lnet/minecraft/world/damagesource/DamageSource;F)F"))
+    /**
+     * Players do not call LivingEntity.actuallyHurt: same capture as in LivingEntityMixin (after absorption hearts).
+     * The target names its owner class (Player): without it, the name is not remapped in the release jar and the game
+     * crashes on start ("Scanned 0 target(s)").
+     */
+    @ModifyExpressionValue(method = "actuallyHurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getDamageAfterMagicAbsorb(Lnet/minecraft/world/damagesource/DamageSource;F)F"))
     private float hammersenchantments$captureInflicted(float damage) {
         ((DamageTracker) this).hammersenchantments$setInflicted(Math.max(damage - ((Player) (Object) this).getAbsorptionAmount(), 0.0F));
         return damage;

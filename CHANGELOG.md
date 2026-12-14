@@ -3,6 +3,12 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [Unreleased] for Fabric (Minecraft 1.21.1)
+
+### Fixed
+* The game no longer crashes on startup ("PlayerMixin ... Scanned 0 target(s)"): one mixin target was not remapped in
+  the release jar. Every earlier Fabric 1.21.1 version (1.1.1 to 1.3.1) had this crash.
+
 ## [1.3.1] for Fabric (Minecraft 1.21.1) – 2026-12-14
 
 ### Changed

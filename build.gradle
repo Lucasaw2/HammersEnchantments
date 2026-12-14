@@ -122,6 +122,17 @@ dependencies {
     } else {
         modLocalRuntime "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
     }
+
+    // Libraries of the production run below
+    productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    productionRuntimeMods "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
+}
+
+// Starts the real game with the release jar (remapJar), like a player, and opens the world runs/production/saves/production.
+// Minecraft 1.21.1 is obfuscated: a mixin target that is not remapped only crashes here, never in the dev runs.
+tasks.register('runProductionClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    runDir = file('runs/production')
+    programArgs.addAll('--quickPlaySingleplayer', 'production')
 }
 
 // Fills ${...} placeholders in fabric.mod.json
