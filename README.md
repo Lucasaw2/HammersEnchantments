@@ -75,7 +75,7 @@ the collection of all 48 enchantments. The hammer advancements are hidden when `
 
 ## Installation
 
-Fabric Loader 0.20.1+ with **Fabric API** and **Forge Config API Port** (both required). JEI or EMI is optional.
+Fabric Loader 0.19.5+ with **Fabric API** and **Forge Config API Port** (both required). JEI or EMI is optional.
 Differences with the NeoForge version are listed in the [CHANGELOG](CHANGELOG.md).
 
 ## Building
