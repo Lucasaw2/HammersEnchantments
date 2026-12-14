@@ -3,7 +3,7 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
-## [Unreleased] for Fabric (Minecraft 26.3)
+## [1.3.1] for Fabric (Minecraft 26.3) – 2026-12-14
 
 ### Changed
 * Works with Fabric Loader 0.19.5 and newer (it needed 0.20.1 before).
