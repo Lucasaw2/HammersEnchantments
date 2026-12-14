@@ -3,6 +3,11 @@
 All notable changes compared to the original **Just Hammers** (ErrorMikey / Nanite, GPLv3,
 upstream commit `faa8833`, version 26.3.0.1) are listed here, as required by the GPLv3.
 
+## [Unreleased] for Minecraft 1.21.1
+
+### Fixed
+* The mod logo now shows in the in-game Mods screen.
+
 ## [1.3.0] for Minecraft 1.21.1 – 2026-12-13
 
 ### Added
