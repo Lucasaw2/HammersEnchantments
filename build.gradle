@@ -60,6 +60,15 @@ neoForge {
             programArguments.addAll('--width', '1280', '--height', '720')
         }
 
+        // Takes one picture of each hammer and core recipe in a crafting table, for the CurseForge page (runs/recipes)
+        recordRecipes {
+            client()
+            sourceSet = sourceSets.gametest
+            gameDirectory = project.file('runs/recipes')
+            systemProperty 'hammersenchantments.recipes', 'true'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+
         server {
             server()
             programArgument '--nogui'

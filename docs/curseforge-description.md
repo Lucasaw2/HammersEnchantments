@@ -33,13 +33,61 @@ Hammer-only enchantments: **Crushing** (cobblestone → gravel → sand), **Disp
 | Reinforced Impact Hammer | 5x5x3 | 3 blocks + **Reinforced Impact Core** + 2 sticks |
 | Destructor Hammer | 5x5x5 | 3 blocks + **Destruction Core** + 2 sticks |
 
-Shape: top row material – stick – material; middle row stick in the center and material on the right; bottom row stick in the center. The bigger hammers put their core in the center of the top row, instead of the stick.
+<details>
+<summary>📷 Hammer recipes (pictures)</summary>
 
-The cores are made one from another (the item in the center, a block on each side, the top and bottom rows full of redstone):
+**Stone Hammer** (smooth stone, not cobblestone — iron, gold, diamond and netherite work the same way)
+
+![Stone Hammer recipe](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/recipes/stone_hammer.png)
+
+**Iron Hammer**
+
+![Iron Hammer recipe](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/recipes/iron_hammer.png)
+
+**Iron Impact Hammer** (3x3x3)
+
+![Iron Impact Hammer recipe](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/recipes/iron_impact_hammer.png)
+
+**Iron Reinforced Hammer** (5x5)
+
+![Iron Reinforced Hammer recipe](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/recipes/iron_reinforced_hammer.png)
+
+**Iron Reinforced Impact Hammer** (5x5x3)
+
+![Iron Reinforced Impact Hammer recipe](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/recipes/iron_reinforced_impact_hammer.png)
+
+**Iron Destructor Hammer** (5x5x5)
+
+![Iron Destructor Hammer recipe](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/recipes/iron_destructor_hammer.png)
+
+</details>
+
+The cores are made one from another:
 - **Impact Core**: Netherite Hammer + iron block + gold block + 6 redstone dust
 - **Reinforced Core**: Impact Core + 2 gold blocks + 6 redstone blocks
 - **Reinforced Impact Core**: Reinforced Core + diamond block + gold block + 6 redstone blocks
 - **Destruction Core**: Reinforced Impact Core + 2 diamond blocks + 6 redstone blocks
+
+<details>
+<summary>📷 Core recipes (pictures)</summary>
+
+**Impact Core**
+
+![Impact Core recipe](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/recipes/impact_core.png)
+
+**Reinforced Core**
+
+![Reinforced Core recipe](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/recipes/reinforced_core.png)
+
+**Reinforced Impact Core**
+
+![Reinforced Impact Core recipe](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/recipes/reinforced_impact_core.png)
+
+**Destruction Core**
+
+![Destruction Core recipe](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/recipes/destruction_core.png)
+
+</details>
 
 ![Destructor Hammer mining 5x5x5](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/gifs/hammer.gif)
 

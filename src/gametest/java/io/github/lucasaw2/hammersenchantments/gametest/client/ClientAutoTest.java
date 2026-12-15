@@ -588,7 +588,7 @@ public final class ClientAutoTest {
         moveMouse(left + 9 + slot * 18 + 8, top + 112 + 8);
     }
 
-    private static void moveMouse(int guiX, int guiY) {
+    static void moveMouse(int guiX, int guiY) {
         Minecraft mc = Minecraft.getInstance();
         double scale = (double) mc.getWindow().getScreenWidth() / mc.getWindow().getGuiScaledWidth();
         try {
