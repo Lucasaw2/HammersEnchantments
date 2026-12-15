@@ -23,6 +23,24 @@ Unlike most hammer mods, **every block of the area is mined exactly like a block
 
 Hammer-only enchantments: **Crushing** (cobblestone → gravel → sand), **Disposal** (no more cobblestone spam), **Selective** (only the block you aim at).
 
+**Crafting** — all in the crafting table; JEI, EMI and the recipe book show every recipe:
+
+| Hammer | Area | Ingredients |
+|---|---|---|
+| Hammer | 3x3 | 3 smooth stone (not cobblestone), iron ingots, gold ingots, diamonds or netherite ingots + 3 sticks |
+| Impact Hammer | 3x3x3 | 3 blocks of the material (smooth stone for stone) + **Impact Core** + 2 sticks |
+| Reinforced Hammer | 5x5 | 3 blocks + **Reinforced Core** + 2 sticks |
+| Reinforced Impact Hammer | 5x5x3 | 3 blocks + **Reinforced Impact Core** + 2 sticks |
+| Destructor Hammer | 5x5x5 | 3 blocks + **Destruction Core** + 2 sticks |
+
+Shape: top row material – stick – material; middle row stick in the center and material on the right; bottom row stick in the center. The bigger hammers put their core in the center of the top row, instead of the stick.
+
+The cores are made one from another (the item in the center, a block on each side, the top and bottom rows full of redstone):
+- **Impact Core**: Netherite Hammer + iron block + gold block + 6 redstone dust
+- **Reinforced Core**: Impact Core + 2 gold blocks + 6 redstone blocks
+- **Reinforced Impact Core**: Reinforced Core + diamond block + gold block + 6 redstone blocks
+- **Destruction Core**: Reinforced Impact Core + 2 diamond blocks + 6 redstone blocks
+
 ![Destructor Hammer mining 5x5x5](https://raw.githubusercontent.com/Lucasaw2/HammersEnchantments/main/docs/gifs/hammer.gif)
 
 ### ✨ 48 vanilla+ enchantments
